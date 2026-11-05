@@ -16,6 +16,7 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 - Status bar one-liner names the exact fields Claude Code provides (effort, context, 5-hour and 7-day limits) and asks for a script that needs nothing installed. Tested on a simulated fresh Windows (PowerShell only): the bar comes out as described.
 - The first permission mode is now called **Manual** in Claude Code (it was "default"). Handbook and cheatsheet updated.
 - Bypass isn't in the `Shift`+`Tab` loop unless Claude Code was started with a special option: the handbook now says so.
+- `/rewind` undoes the conversation and the files Claude edited, not what shell commands did: the handbook no longer promises more.
 - Pasting a screenshot: `Ctrl`+`V` on Mac, `Alt`+`V` on Windows.
 - Effort: `medium` is the default on the current models (was described as the author's personal choice).
 
