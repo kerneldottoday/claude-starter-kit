@@ -26,10 +26,11 @@ You don't need an account to read or copy anything here. You'll only need one la
 | `3-missions/` | Your first three missions | Part 6 |
 | `4-stacks/` | Which tools to add, depending on what you want to do | Part 6 |
 | `CHEATSHEET.md` | One page with everything that matters | Keep it open |
+| `handbook/` | The source of the book, to fix, translate or personalise it | Only if you're curious |
 
 ## Order of play
 
-1. Install Claude Code (handbook, Part 2)
+1. Install Claude Code (handbook, Part 2). `claude` not found afterwards? → `1-setup/0-IF-CLAUDE-IS-NOT-FOUND.md`
 2. `1-setup/1-IMPORT-FROM-CHATGPT.md` → paste into ChatGPT or Gemini, copy the answer
 3. `1-setup/2-SETUP-PROMPT.md` → paste into Claude Code
 4. `2-status-bar/STATUS-BAR.md`
@@ -40,5 +41,18 @@ You don't need an account to read or copy anything here. You'll only need one la
 Ask Claude first: describe what you see, paste the error. It's very good at that.
 Still stuck? Write to **contact@kernel.today**.
 
----
-Photos in the handbook: Unsplash (free license), credited at the end of the book.
+## Helping a friend get started?
+
+You can print them a copy of the handbook **written for them**: their name in the dedication, their city and hobbies in the examples, your contact on the help page. Copy `handbook/editions/example-sam.json`, change the sentences, and run `python build.py --edition their-name.local.json`. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Contributing
+
+Got stuck somewhere? That's the most useful thing you can tell us: open an issue with the **I'm stuck** form. Fixes, translations and new missions are welcome too, see [CONTRIBUTING.md](CONTRIBUTING.md). What's planned: [docs/ROADMAP.md](docs/ROADMAP.md). What changed: [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Handbook, prompts and texts: [CC BY 4.0](LICENSE) (share and adapt, credit "Claude Starter Kit by Kernel"). Build scripts: [MIT](LICENSE-CODE). Photos: Unsplash License, credited at the end of the book.
+
+*Independent project, not made or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.*
+
+Lire en français : [README.fr.md](README.fr.md)

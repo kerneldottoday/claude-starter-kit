@@ -1,0 +1,9 @@
+# handbook build
+handbook/img/
+handbook/_build/
+handbook/_*.html
+__pycache__/
+.pytest_cache/
+# personal editions stay on your computer
+*.local.json
+editions-private/

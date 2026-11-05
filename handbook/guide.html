@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Handbook for New Claude Users</title>
+<link rel="stylesheet" href="style.css"></head>
+<body class="{{OS}} {{FLAVOUR}}">
+
+<!-- ============ FRONT MATTER ============ -->
+<section class="page dedication">
+  {{DEDICATION}}
+</section>
+
+<section class="page">
+  <h1>Preface</h1>
+  <p>A few years ago, talking to a computer meant typing very precise words in a very precise order, and being punished for every comma out of place. That era is ending. Today you can describe what you want, in your own words, and a program called Claude Code will go and do it: write the document, sort the folder, build the little app, put the website online.</p>
+  <p>It still feels a bit like magic, and a bit like being handed the keys to a car you've never driven. This book is the friend in the passenger seat. It won't teach you to code. It will teach you to <em>direct</em>: to explain clearly, check the result, and keep your work safe from one day to the next.</p>
+  <p>There are no stupid questions in here, mostly because Claude will happily answer all of them. Ask it everything. That's the whole trick.</p>
+  <p>Welcome aboard. Let's make beautiful things.</p>
+  <p class="signature">— Yankel</p>
+
+  <h1 style="margin-top:1.2em">How to Use This Book</h1>
+  <p>Read it in order the first time. It takes about an hour, plus the time to actually do things, which is the fun part.</p>
+  <ul>
+    <li><strong>Grey boxes</strong> are things you type. Don't retype long ones: copy them from the <strong>Starter Kit</strong> (Part 4 explains where it lives).</li>
+    <li><strong>Dashed boxes</strong> are tips from people who learned things the hard way, so you don't have to.</li>
+    <li>This is the <strong>{{EDITION}} edition</strong>. If you're on the other kind of computer, grab the other PDF from the Starter Kit.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <h1>Table of Contents</h1>
+  <ul class="toc">
+    <li><span>Part 1</span><div>Welcome to AI<small>AI in five minutes · Why Anthropic, why Claude Code</small></div></li>
+    <li><span>Part 2</span><div>Settling In<small>Before you start · The terminal in two minutes · Installing · What if I break something?</small></div></li>
+    <li><span>Part 3</span><div>How Claude Thinks<small>Tokens · The tape · Memory · Your allowance · Why you save</small></div></li>
+    <li><span>Part 4</span><div>Your Home Base<small>GitHub in two minutes · Packing your suitcase · The interview · save and RESUME</small></div></li>
+    <li><span>Part 5</span><div>Your Cockpit<small>The status bar · Commands · Effort and ultrathink · The other modes</small></div></li>
+    <li><span>Part 6</span><div>Choose Your Own Adventure<small>Three missions · What else can I build? · Your stack</small></div></li>
+    <li><span>Part 7</span><div>Epilogue<small>When things don't work · Who to call · Where will you take it?</small></div></li>
+    <li><span>&nbsp;</span><div>Glossary · Cheat Sheet · Credits</div></li>
+  </ul>
+</section>
+
+<!-- ============ PART 1 ============ -->
+<section class="page part-opener">
+  <span class="tab t-pink"></span>
+  <div class="label">Part 1</div>
+  <h1>Welcome to AI</h1>
+  <img src="img/part1.jpg" alt="">
+  <div class="fig">Fig. 1-1 — The internet, as experienced by a language model.</div>
+</section>
+
+<section class="page">
+  <h1>AI in Five Minutes</h1>
+  <p><strong>AI</strong> (artificial intelligence) is a big word for a simple idea: programs that learn patterns from examples instead of following rules written by hand.</p>
+  <p>The AIs you chat with are a particular kind called <strong>LLMs</strong>, large language models. An LLM has read a gigantic amount of text: books, websites, code, conversations. From all that reading it learned how language works so well that it can explain, summarize, translate, write and reason. It doesn't "look things up" in a database. It works more like a very well-read person answering from experience, which is why it can be brilliant and, once in a while, confidently wrong. (So: check things that matter.)</p>
+  <p>ChatGPT, Gemini and Claude are all LLMs. They mostly differ in personality, in what they're best at, and in what they're allowed to <em>do</em>.</p>
+
+  <h2>Chatbot vs. agent</h2>
+  <p>Here's the part that changes everything. A <strong>chatbot</strong> talks. You ask, it answers, and then <em>you</em> copy the answer somewhere and do the work.</p>
+  <p>An <strong>agent</strong> acts. It has hands. Claude Code runs on your computer, in a folder you choose, and it can read your files, create new ones, run programs, fix its own mistakes and show you the result. You say "turn these 12 photos into a travel journal PDF" and, a minute later, the PDF exists.</p>
+  <table>
+    <tr><th></th><th>Chatbot (ChatGPT, Gemini in the browser)</th><th>Agent (Claude Code)</th></tr>
+    <tr><td>Where</td><td>A website or an app</td><td>Your computer, in a folder</td></tr>
+    <tr><td>Does</td><td>Answers</td><td>Answers <em>and</em> does the work</td></tr>
+    <tr><td>Remembers</td><td>What the company stores for you</td><td>What's written in your files (you're in control)</td></tr>
+    <tr><td>Best for</td><td>Quick questions</td><td>Making things</td></tr>
+  </table>
+
+  <h1 style="page-break-before:always">Why Anthropic, Why Claude Code</h1>
+  <p><strong>Anthropic</strong> is the company that makes Claude. It was founded in 2021 by researchers whose main obsession is making AI safe and trustworthy. That shows up in small ways you'll appreciate: Claude tends to say when it isn't sure, asks before doing risky things, and is unusually good at writing clearly.</p>
+  <p><strong>Claude Code</strong> is Anthropic's agent. It started as a tool for programmers and turned out to be useful to everyone who has a computer and ideas. Programmers love it because it writes good code. You'll love it because you never have to look at the code if you don't want to.</p>
+  <div class="box"><p><b class="lead">You don't have to break up with ChatGPT.</b> Keep using it for quick questions if you like it. Claude Code is for when you want something <em>made</em>. In Part 4 we'll even move what ChatGPT knows about you over to Claude, in two copy-pastes.</p></div>
+  <pre class="ascii"><span class="w">  CHATBOT</span>                              <span class="w">AGENT</span> <span class="g">(Claude Code)</span>
+ <span class="b">┌────────────────────────┐</span>         <span class="o">┌────────────────────────┐</span>
+ <span class="b">│</span> you: make my journal   <span class="b">│</span>         <span class="o">│</span> you: make my journal   <span class="o">│</span>
+ <span class="b">│</span> bot: sure! here's text <span class="b">│</span>         <span class="o">│</span> <span class="o">▐▛███▜▌</span> on it.         <span class="o">│</span>
+ <span class="b">└───────────┬────────────┘</span>         <span class="o">└───────────┬────────────┘</span>
+             <span class="g">│ you copy, paste,</span>                 <span class="g">│ writes · runs · checks</span>
+             <span class="g">│ format, export...</span>                <span class="g">▼</span>
+             <span class="g">▼</span>                         <span class="y">┌──────────────────┐</span>
+       <span class="r">(you do the work)</span>               <span class="y">│ journal.pdf   ✓  │</span>
+                                       <span class="y">└──────────────────┘</span></pre>
+  <div class="fig">Fig. 1-2 — Same request, different evening.</div>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section class="page part-opener">
+  <span class="tab t-red"></span>
+  <div class="label">Part 2</div>
+  <h1>Settling In</h1>
+  <img src="img/part2.jpg" alt="">
+  <div class="fig">Fig. 2-1 — Every journey starts with a few steps. These ones are well signposted.</div>
+</section>
+
+<section class="page">
+  <h1>Before You Start</h1>
+  <h2>1. A Claude plan</h2>
+  <p>Claude Code needs a paid Claude plan: <strong>Pro</strong> is the starting point (Max, Ultra, Team and Enterprise work too). The free plan does <strong>not</strong> include Claude Code. Current prices are on <a>claude.com/pricing</a>. Start with Pro; upgrade only if you keep hitting the limit (Part 3 explains what that means).</p>
+  <h2>2. Your computer</h2>
+  <p class="mac">A Mac with <strong>macOS 13 (Ventura) or newer</strong>. Check: Apple menu (top left) → About This Mac.</p>
+  <p class="win"><strong>Windows 10 (version 1809 or later) or Windows 11</strong>. Check: Start → type <em>winver</em> → Enter.</p>
+  <p>At least 4 GB of memory and an internet connection. That's it.</p>
+  <h2>3. Ten quiet minutes</h2>
+  <p>Seriously. Installing is easy, but the first time you see a terminal you'll want to read slowly.</p>
+
+  <h1 style="margin-top:1em">The Terminal in Two Minutes</h1>
+  <p>The <strong>terminal</strong> is a window where you talk to your computer by typing instead of clicking. It looks old-fashioned, black and a little intimidating. It's actually the most direct line to your machine, and Claude Code lives there.</p>
+  <div class="mac">
+    <p><strong>Open it:</strong> press <code>⌘ Cmd</code> + <code>Space</code>, type <em>Terminal</em>, press Enter.</p>
+    <p><strong>Paste:</strong> <code>⌘ Cmd</code> + <code>V</code>. <strong>Run:</strong> press Enter.</p>
+  </div>
+  <div class="win">
+    <p><strong>Open it:</strong> press the Windows key, type <em>PowerShell</em>, press Enter. (Not "PowerShell ISE", not "Command Prompt".) You'll see <code>PS C:\Users\you&gt;</code>: the <code>PS</code> means you're in the right place.</p>
+    <p><strong>Paste:</strong> <code>Ctrl</code> + <code>V</code> (or right-click). <strong>Run:</strong> press Enter.</p>
+  </div>
+  <div class="box"><p><b class="lead">Nothing happens when you type a password?</b> That's normal in a terminal: it hides it, not even dots. Type it blind and press Enter.</p></div>
+</section>
+
+<section class="page">
+  <h1>Installing Claude Code</h1>
+  <h2>Step 1 — Paste one line</h2>
+  <p>In the terminal, paste this and press Enter:</p>
+  <pre class="mac">curl -fsSL https://claude.ai/install.sh | bash</pre>
+  <pre class="win">irm https://claude.ai/install.ps1 | iex</pre>
+  <p>It stays silent for a minute while it downloads. That's fine. When it's done, <strong>close the terminal and open a new one</strong> (so it notices the new program).</p>
+  <div class="win box blue"><p><b class="lead">Recommended extra for Windows:</b> install <strong>Git for Windows</strong> (git-scm.com → Download for Windows → next, next, next). Claude Code works without it, but it works better with it. You can also ask Claude to install it for you later.</p></div>
+  <h2>Step 2 — Check it's there</h2>
+  <pre>claude --version</pre>
+  <p>If you see a version number, congratulations: Claude Code is installed.</p>
+  <div class="box"><p><b class="lead">It says <span class="mac">“command not found”</span><span class="win">“'claude' is not recognized”</span>?</b> Claude Code is installed; your terminal just doesn't know where to look yet. The installer even says so in its last lines. Paste these two lines (they're also in the Kit: <code>1-setup/0-IF-CLAUDE-IS-NOT-FOUND.md</code>), press Enter, close the terminal, open a new one and try again. You only do this once.</p>
+  <pre class="mac">echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</pre>
+  <pre class="win">$p = [Environment]::GetEnvironmentVariable('PATH', 'User')
+[Environment]::SetEnvironmentVariable('PATH', "$p;$env:USERPROFILE\.local\bin", 'User')</pre></div>
+  <h2>Step 3 — Your first conversation</h2>
+  <pre class="mac">mkdir -p ~/Claude-test &amp;&amp; cd ~/Claude-test &amp;&amp; claude</pre>
+  <pre class="win">mkdir $HOME\Claude-test -Force; cd $HOME\Claude-test; claude</pre>
+  <p>(That creates a practice folder, walks into it and starts Claude.) The first time, a browser window opens: <strong>log in with your Claude account</strong> and come back to the terminal. Claude asks whether you trust this folder: you do, press Enter.</p>
+  <p>Now type, in plain English:</p>
+  <pre>Hi! Create a file called hello.txt with a short poem about rain in Tokyo, then open it.</pre>
+  <p>Claude will tell you what it plans to do and <strong>ask permission</strong> before creating the file. Press Enter to say yes. A moment later, a poem exists on your computer that didn't before. You just directed your first agent.</p>
+  <pre class="ascii mac"><span class="g">┌─ Terminal ──────────────────────────────────────────── </span><span class="r">●</span> <span class="y">●</span> <span class="b">●</span><span class="g"> ┐</span>
+<span class="g">│</span> <span class="b">~/Claude-test $</span> claude --version
+<span class="g">│</span> <span class="y">2.x.x (Claude Code)</span>
+<span class="g">│</span> <span class="b">~/Claude-test $</span> claude
+<span class="g">│</span>
+<span class="g">│</span>   <span class="o"> ▐▛███▜▌ </span>  <span class="w">Claude Code</span>
+<span class="g">│</span>   <span class="o">▝▜█████▛▘</span>  <span class="g">~/Claude-test</span>
+<span class="g">│</span>   <span class="o">  ▘▘ ▝▝  </span>
+<span class="g">│</span> <span class="p">&gt;</span> Write a short poem about rain in Tokyo<span class="p">_</span>
+<span class="g">└──────────────────────────────────────────────────────────────┘</span></pre>
+  <pre class="ascii win"><span class="g">┌─ PowerShell ────────────────────────────────────────── </span><span class="r">●</span> <span class="y">●</span> <span class="b">●</span><span class="g"> ┐</span>
+<span class="g">│</span> <span class="b">PS C:\Users\you\Claude-test&gt;</span> claude --version
+<span class="g">│</span> <span class="y">2.x.x (Claude Code)</span>
+<span class="g">│</span> <span class="b">PS C:\Users\you\Claude-test&gt;</span> claude
+<span class="g">│</span>
+<span class="g">│</span>   <span class="o"> ▐▛███▜▌ </span>  <span class="w">Claude Code</span>
+<span class="g">│</span>   <span class="o">▝▜█████▛▘</span>  <span class="g">C:\Users\you\Claude-test</span>
+<span class="g">│</span>   <span class="o">  ▘▘ ▝▝  </span>
+<span class="g">│</span> <span class="p">&gt;</span> Write a short poem about rain in Tokyo<span class="p">_</span>
+<span class="g">└──────────────────────────────────────────────────────────────┘</span></pre>
+  <div class="fig">Fig. 2-2 — What success looks like. The little orange creature is Claude Code's mascot. Say hi.</div>
+</section>
+
+<section class="page">
+  <h1>What If I Break Something?</h1>
+  <p>Short answer: it's hard, and almost everything can be undone. Claude Code is built to ask before it acts, and you control how much it asks. That control fits in one key combination you should know by heart:</p>
+  <p style="text-align:center;font-size:16pt;margin:0.5em 0"><code style="font-size:14pt">Shift</code> + <code style="font-size:14pt">Tab</code></p>
+  <p>Each press switches the <strong>permission mode</strong>, shown at the bottom of the screen. For your first weeks, you only need one:</p>
+  <div class="box"><p><b class="lead">Manual mode — the one to use now.</b> It's where Claude Code starts; the bottom of the screen says <code>⏸ manual mode on</code>. Claude reads freely, but asks before changing a file or running anything. You see exactly what it's about to do. Enter = yes, Esc = no. Slower? A little. Safe? Very. Stay here until approving starts to feel boring: that's the sign you're ready for Part 5.</p></div>
+  <pre class="ascii"><span class="r"> ━┳━━━━━┳━     ━┳━━━━━┳━     ━┳━━━━━┳━     ━┳━━━━━┳━     ━┳━━━━━┳━</span>
+<span class="r">  ┃     ┃       ┃     ┃       ┃     ┃       ┃     ┃       ┃     ┃</span>
+<span class="r">  ┃     ┃       ┃     ┃       ┃     ┃       ┃     ┃       ┃     ┃</span>
+ <span class="w"> manual  </span>    <span class="g">accept edits</span>     <span class="g">plan</span>          <span class="g">auto</span>         <span class="g">bypass</span>
+ <span class="y">▲ you, now</span>                                  <span class="g">next step</span>    <span class="g">much later</span>
+<span class="g">      ─────────────── Shift + Tab walks you through them ──────────────►</span></pre>
+  <div class="fig">Fig. 2-3 — Permission modes are gates. Shift + Tab walks you through the first four; bypass has its own locked door (Part 5).</div>
+  <h2>Your four safety nets</h2>
+  <ul>
+    <li><strong>Esc</strong> stops Claude immediately, mid-sentence, mid-action.</li>
+    <li><strong>Esc Esc</strong> (or <code>/rewind</code>) goes back in time: the conversation <em>and</em> the files it changed.</li>
+    <li><strong>The _trash folder.</strong> Your house rules (Part 4) tell Claude to move things there instead of deleting them.</li>
+    <li><strong>Read before you approve.</strong> If you don't understand what it's about to do, type "explain that first". It will.</li>
+  </ul>
+  <h2>And the rule that saves everyone</h2>
+  <p>Work inside your <code>Claude</code> folder. Claude Code works in the folder where you start it. Start it in your home base, not in the middle of your whole computer.</p>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section class="page part-opener">
+  <span class="tab t-blue"></span>
+  <div class="label">Part 3</div>
+  <h1>How Claude Thinks</h1>
+  <img src="img/part3.jpg" alt="">
+  <div class="fig">Fig. 3-1 — Claude's memory, technically speaking.</div>
+</section>
+
+<section class="page">
+  <h1>Tokens, Tapes and Memory</h1>
+  <p>The only slightly technical chapter, and the one that saves you the most.</p>
+  <h2>Tokens</h2>
+  <p>Claude doesn't read words; it reads <strong>tokens</strong>, small pieces of words. Roughly, 1,000 tokens ≈ 750 English words. Everything is measured in tokens: what you write, what Claude writes, the files it reads.</p>
+  <h2>The tape (your context)</h2>
+  <p>Picture a conversation with Claude as a <strong>cassette tape</strong>. Everything said and read during the session is recorded on it. That tape is called the <strong>context</strong>, and it's all Claude can "see" right now. Recent models have very long tapes, up to a million tokens, about ten novels.</p>
+  <div class="cassette">
+    <div>The context</div><div>The length of the tape</div>
+    <div>Tokens</div><div>The seconds recorded on it</div>
+    <div>Every reply</div><div>Claude rewinds and listens to the <em>whole</em> tape again</div>
+    <div>/compact</div><div>Recording a summary over the tape (you lose details)</div>
+    <div>save</div><div>Labelling the tape and putting it on the shelf</div>
+    <div>RESUME</div><div>Putting the tape back in the player</div>
+  </div>
+  <pre class="ascii"><span class="o">  ╔══════════════════════════════════════════════════╗</span>
+<span class="o">  ║</span>  <span class="w">MY PROJECT · "trip-book"                </span><span class="g">side A</span>  <span class="o">║</span>
+<span class="o">  ║</span>     <span class="g">┌────────────────────────────────────┐</span>     <span class="o">║</span>
+<span class="o">  ║</span>     <span class="g">│</span>  <span class="w">(O)</span>  <span class="p">▓▓▓▓▓▓▓▓</span><span class="g">░░░░░░░░░░░░░░░░░░</span>  <span class="w">(O)</span>  <span class="g">│</span>     <span class="o">║</span>
+<span class="o">  ║</span>     <span class="g">└────────────────────────────────────┘</span>     <span class="o">║</span>
+<span class="o">  ║</span>  <span class="p">ctx 120k / 1M</span>  <span class="g">recorded so far</span>      <span class="y">▶ PLAY</span>   <span class="o">║</span>
+<span class="o">  ╚═════╲______________________________________╱═════╝</span></pre>
+  <div class="fig">Fig. 3-2 — The context, as a tape. The pink part is what Claude replays every time it answers.</div>
+  <p>Notice the third line. Each time Claude answers, it re-reads the entire tape. A long conversation therefore costs more and more with every message, and gets a little foggier too. Long tapes are not free.</p>
+  <h2>Memory lives in files</h2>
+  <p>Close a session and the tape is gone. What survives are <strong>files</strong>: Claude reads <code>CLAUDE.md</code> (your house rules) at every start, and writes everything else worth remembering into files. Part 4 sets this up.</p>
+</section>
+
+<section class="page">
+  <h1>Your Allowance</h1>
+  <p>Your plan gives you an allowance that refills on two clocks:</p>
+  <ul>
+    <li>a <strong>5-hour window</strong>: use a lot in one burst and you may have to wait for it to refill;</li>
+    <li>a <strong>weekly limit</strong>: the total for the week.</li>
+  </ul>
+  <p>Type <code>/usage</code> to see where you are. Your status bar (Part 5) will show it permanently. Long tapes eat the allowance fastest, because every message replays them.</p>
+
+  <h1 style="margin-top:1em">Why You Save</h1>
+  <p>Put Part 3 together and the routine writes itself:</p>
+  <ol>
+    <li>You work on a project. The tape fills up.</li>
+    <li>When it gets long (your status bar says "save" in yellow or red), you type <strong><code>save</code></strong>. Claude writes down what you did, where you are, and what's next, in that project's notes.</li>
+    <li>You type <code>/clear</code>. Fresh, empty tape. Cheap again, sharp again.</li>
+    <li>You type <strong><code>RESUME</code></strong> and the project name. Claude reads the notes and carries on as if nothing happened.</li>
+  </ol>
+  <div class="box"><p><b class="lead">Save often. It's free; amnesia isn't.</b> Also save before closing the terminal, before a break, and whenever something good just happened. Tomorrow-you will be grateful.</p></div>
+  <pre class="ascii"> <span class="p">[ tape full ]</span> <span class="g">──</span> <span class="y">save</span> <span class="g">──►</span>  <span class="o">┌─ the shelf ────────────────────────────┐</span>
+                          <span class="o">│</span> <span class="w">▌trip-book</span>  <span class="b">▌my-system</span>  <span class="r">▌my-website</span> <span class="o">│</span>
+ <span class="w">/clear</span> <span class="g">───► fresh tape</span>      <span class="o">└──────────────┬─────────────────────────┘</span>
+                                         <span class="g">│</span>
+ <span class="y">RESUME TRIP-BOOK</span> <span class="g">◄──────────────────────┘ the tape comes back off the shelf</span></pre>
+  <div class="fig">Fig. 3-3 — The whole routine. Tapes on a shelf never get lost.</div>
+</section>
+
+<!-- ============ PART 4 ============ -->
+<section class="page part-opener">
+  <span class="tab t-yellow"></span>
+  <div class="label">Part 4</div>
+  <h1>Your Home Base</h1>
+  <img src="img/part4.jpg" alt="" style="object-position:center 30%">
+  <div class="fig">Fig. 4-1 — Home base. Lights on, door open.</div>
+</section>
+
+<section class="page">
+  <h1>GitHub in Two Minutes</h1>
+  <p><strong>GitHub</strong> is a website where people keep folders of files and share them. Each folder is a <strong>repository</strong>, "repo" for short. All the long prompts in this book live in a repo called the <strong>Starter Kit</strong>:</p>
+  <pre>{{KIT_URL}}</pre>
+  <p>Open it in your browser. No account needed. Click a file, then the <strong>Copy raw file</strong> button (two little squares, top right), and paste where this book tells you. Copying from there keeps every line intact; copying from a PDF doesn't.</p>
+  <p class="small">You'll create your own GitHub account later, only if you want to put a website online (Mission 3).</p>
+
+  <h1 style="margin-top:1em">Step 1 — Pack Your Suitcase</h1>
+  <p>ChatGPT or Gemini already know things about you. Let's bring them along.</p>
+  <ol>
+    <li>In the Kit, open <code>1-setup/1-IMPORT-FROM-CHATGPT.md</code> and copy the prompt.</li>
+    <li>Paste it into ChatGPT (or Gemini). It writes a profile of you.</li>
+    <li><strong>Read it and delete anything you'd rather not share</strong>: health, money, other people's private business.</li>
+    <li>Copy what's left. Keep it handy for step 2.</li>
+  </ol>
+</section>
+
+<section class="page">
+  <h1>Step 2 — Build Your Home Base</h1>
+  <p>Create your real folder and start Claude inside it:</p>
+  <pre class="mac">mkdir -p ~/Claude &amp;&amp; cd ~/Claude &amp;&amp; claude</pre>
+  <pre class="win">mkdir $HOME\Claude -Force; cd $HOME\Claude; claude</pre>
+  <p>Then copy <code>1-setup/2-SETUP-PROMPT.md</code> from the Kit and paste it. One prompt, five steps. Claude will:</p>
+  <ol>
+    <li>build your folders and write your house rules (<code>CLAUDE.md</code>);</li>
+    <li>ask for your suitcase from step 1, and file it as <code>memory/me.md</code>;</li>
+    <li><strong>interview you</strong>, about ten minutes, to really get to know you;</li>
+    <li>write your personal roadmap: three missions and the tools that fit <em>you</em>;</li>
+    <li>teach you <code>save</code> and <code>RESUME</code>, and do your first save with you.</li>
+  </ol>
+  <h2>What the interview looks like</h2>
+  <pre><span class="c">Claude:</span> Round 1 of 4. Answer with "ok" or correct me.
+  1. What should I call you?   [Your first name?]
+  2. Work: what's your job?    [Your profile says creative work — right?]
+  3. Computers, 1 to 5?        [2: comfortable, not technical?]
+  4. Biggest worry about this? [Breaking something?]</pre>
+  <p>Be honest, especially about your worries and your fun projects. The better Claude knows you, the better every future answer gets, from the very first day.</p>
+  <h2>What you end up with</h2>
+  <pre>Claude/
+├── CLAUDE.md          <span class="c">← house rules, read every session</span>
+├── memory/
+│   ├── me.md          <span class="c">← who you are</span>
+│   ├── my-roadmap.md  <span class="c">← your missions + your tools</span>
+│   └── INDEX.md       <span class="c">← one line per project</span>
+├── projects/          <span class="c">← the actual work</span>
+├── inbox/             <span class="c">← drop photos and documents here</span>
+└── _trash/            <span class="c">← nothing gets deleted, it lands here</span></pre>
+</section>
+
+<section class="page">
+  <h1>Your Daily Routine</h1>
+  <p>Four magic words, written into your house rules:</p>
+  <table>
+    <tr><th>You type</th><th>Claude</th></tr>
+    <tr><td><code>new project trip-book</code></td><td>Creates the folder, the notes, the line in the index</td></tr>
+    <tr><td><code>save</code></td><td>Writes where you are and what's next, then tells you the keyword</td></tr>
+    <tr><td><code>RESUME TRIP-BOOK</code></td><td>Reads the notes, tells you in 3 lines where you are, carries on</td></tr>
+    <tr><td><code>interview me again</code></td><td>Updates what it knows about you</td></tr>
+  </table>
+  <h2>A typical day</h2>
+  <pre class="mac">cd ~/Claude &amp;&amp; claude
+<span class="k">RESUME TRIP-BOOK</span>
+<span class="c">… you work …</span>
+<span class="k">save</span>
+/clear
+<span class="k">RESUME TRIP-BOOK</span>     <span class="c">← fresh tape, same project</span>
+<span class="c">… you work …</span>
+<span class="k">save</span>
+/exit</pre>
+  <pre class="win">cd $HOME\Claude; claude
+<span class="k">RESUME TRIP-BOOK</span>
+<span class="c">… you work …</span>
+<span class="k">save</span>
+/clear
+<span class="k">RESUME TRIP-BOOK</span>     <span class="c">← fresh tape, same project</span>
+<span class="c">… you work …</span>
+<span class="k">save</span>
+/exit</pre>
+  <div class="box"><p><b class="lead">Forgot the keyword?</b> Just ask: "what are my projects?" Claude reads <code>memory/INDEX.md</code> and lists them.</p></div>
+</section>
+
+<!-- ============ PART 5 ============ -->
+<section class="page part-opener">
+  <span class="tab t-night"></span>
+  <div class="label">Part 5</div>
+  <h1>Your Cockpit</h1>
+  <img src="img/part5.jpg" alt="">
+  <div class="fig">Fig. 5-1 — You don't need to understand the engine to read the dashboard.</div>
+</section>
+
+<section class="page">
+  <h1>The Status Bar</h1>
+  <p>Pilots don't guess their fuel level. Neither should you. A <strong>status bar</strong> is one line at the bottom of Claude Code that shows how full the tape is and how much allowance you have left. It costs nothing. Here's Yankel's, the one you'll copy:</p>
+  <pre class="ascii"><span class="w">Opus 5.5 medium</span><span class="g"> │ </span><span class="b">ctx 120k/1M</span><span class="g"> │ </span><span class="y">5h 99% 4h33</span><span class="g"> │ </span><span class="o">7d 100% 6d19h Δ-2%</span><span class="g"> │ </span><span class="p">save 30%</span>
+<span class="g">└──────┬──────┘   └────┬────┘   └────┬────┘   └────────┬───────┘   └───┬──┘</span>
+<span class="g">   the brain       the tape      5h refill         your week     time to save?</span></pre>
+  <table>
+    <tr><td><code>Opus 5.5 medium</code></td><td>The model, and how hard it's thinking (effort)</td></tr>
+    <tr><td><code>📁 Claude main</code></td><td>Your folder (and the git branch, if any)</td></tr>
+    <tr><td><code>ctx 120k/1M</code></td><td>The tape: 120,000 tokens used out of 1,000,000</td></tr>
+    <tr><td><code>5h 99% 4h33</code></td><td>5-hour allowance: 99% left, refills in 4h33</td></tr>
+    <tr><td><code>7d 100% 6d19h</code></td><td>Weekly allowance: 100% left, resets in 6 days 19 h</td></tr>
+    <tr><td><code>Δ-2%</code></td><td>Your pace. Negative = spending slower than the week passes. Good.</td></tr>
+    <tr><td><code>save 30%</code></td><td>How close you are to "time to save". 100% = now.</td></tr>
+  </table>
+  <p><strong>Install it:</strong> copy the one-liner from <code>2-status-bar/STATUS-BAR.md</code> in the Kit and paste it in Claude Code. It starts with <code>/statusline</code> and describes the bar in plain English; Claude builds it with what's already on your computer, nothing to install. It asks before touching its settings file: say yes.</p>
+
+  <h1 style="margin-top:1em">Commands</h1>
+  <p>Anything starting with <code>/</code> is a command for Claude Code itself. The ones you'll actually use:</p>
+  <table>
+    <tr><td><code>/help</code></td><td>Lists everything</td><td><code>/context</code></td><td>How full the tape is</td></tr>
+    <tr><td><code>/clear</code></td><td>Fresh tape (save first!)</td><td><code>/usage</code></td><td>Your allowance</td></tr>
+    <tr><td><code>/compact</code></td><td>Summarize to free room</td><td><code>/model</code></td><td>Change model</td></tr>
+    <tr><td><code>/resume</code></td><td>Reopen a past chat</td><td><code>/rewind</code></td><td>Undo (chat + files)</td></tr>
+    <tr><td><code>/effort</code></td><td>How hard it thinks</td><td><code>/doctor</code></td><td>Checks your install</td></tr>
+  </table>
+  <p class="small">Also: type <code>@</code> then a file name to point at a file; drag an image into the terminal, or paste a screenshot with <span class="mac"><code>Ctrl</code> + <code>V</code></span><span class="win"><code>Alt</code> + <code>V</code></span>, to show it to Claude.</p>
+</section>
+
+<section class="page">
+  <h1>Effort and Ultrathink</h1>
+  <p>Claude can answer fast, or stop and think hard. You choose with <code>/effort</code>:</p>
+  <table>
+    <tr><th>Level</th><th>Feels like</th><th>Use it for</th></tr>
+    <tr><td><code>low</code></td><td>A quick reply between two meetings</td><td>Renaming, small edits, simple questions</td></tr>
+    <tr><td><code>medium</code></td><td>A thoughtful colleague</td><td><strong>Most of the time</strong> (the default)</td></tr>
+    <tr><td><code>high</code> / <code>xhigh</code></td><td>Sitting down with a notebook</td><td>Planning a project, tricky problems</td></tr>
+    <tr><td><code>max</code></td><td>A weekend retreat</td><td>Rarely. It's slow and eats allowance.</td></tr>
+  </table>
+  <p>And a shortcut for a single message: write the word <strong><code>ultrathink</code></strong> anywhere in it. Claude thinks extra deep for that answer only, then goes back to normal. Perfect for "ultrathink: help me plan my website".</p>
+
+  <h1 style="page-break-before:always">The Other Modes</h1>
+  <p>Remember <code>Shift</code> + <code>Tab</code>? Once approving every little change gets boring (usually after a few weeks), meet the rest of the family:</p>
+  <table>
+    <tr><th>Mode</th><th>Claude…</th><th>When</th></tr>
+    <tr><td><strong>manual</strong></td><td>asks before every change</td><td>Your first weeks</td></tr>
+    <tr><td><strong>accept edits</strong></td><td>edits files on its own, asks for the rest</td><td>Working inside a project you trust</td></tr>
+    <tr><td><strong>plan</strong></td><td>only reads and proposes a plan</td><td>Before anything big: plan, read, then go</td></tr>
+    <tr><td><strong>auto</strong></td><td>does everything, with safety checks running in the background</td><td>Your next step, once comfortable</td></tr>
+    <tr><td><strong>bypass</strong></td><td>does everything, no questions, no checks</td><td>See below</td></tr>
+  </table>
+  <div class="box"><p><b class="lead">About bypass.</b> Yankel works in bypass mode all day. He also has years of habits, backups everywhere and knows exactly what he's asking for. Anthropic's own documentation recommends bypass only in isolated environments, because nothing stands between a misunderstanding and your files. For you, the grown-up version is <strong>auto</strong>: nearly as smooth, with a guardian angel. Bypass can wait until you'd be bored reading this box. (It isn't even in the Shift + Tab loop: Claude Code has to be started with a special option to unlock it. That's on purpose.)</p></div>
+</section>
+
+<!-- ============ PART 6 ============ -->
+<section class="page part-opener">
+  <span class="tab t-red"></span>
+  <div class="label">Part 6</div>
+  <h1>Choose Your Own Adventure</h1>
+  <img src="img/part6.jpg" alt="">
+  <div class="fig">Fig. 6-1 — A lot of lights, a lot of possible projects.</div>
+</section>
+
+<section class="page">
+  <h1>Your First Three Missions</h1>
+  <pre class="ascii"><span class="r">            ▲</span>                          <span class="b">┌┐</span>
+<span class="b">   ┌──┐    ╱█╲     ┌───┐        ┌┐      ││     ┌──┐      ┌─┐</span>
+<span class="b">┌──┤</span><span class="y">▒▒</span><span class="b">├─┐  ███   ┌┤</span><span class="y">▒ ▒</span><span class="b">├┐  ┌───┤├──┐ ┌┤│</span><span class="y">▒</span><span class="b">├─┐ ┌┤</span><span class="y">▒▒</span><span class="b">├┐  ┌──┤</span><span class="p">▒</span><span class="b">├──┐</span>
+<span class="b">│</span><span class="y">▒ ▒</span><span class="b">│</span><span class="y">▒▒</span><span class="b">│</span><span class="y">▒</span><span class="b">│ █</span><span class="r">▒</span><span class="b">█   │</span><span class="y">▒  ▒▒</span><span class="b">│  │</span><span class="y">▒ ▒ ▒ ▒</span><span class="b">│ ││</span><span class="y">▒ ▒</span><span class="b">│ │</span><span class="y">▒▒ ▒</span><span class="b">│  │</span><span class="y">▒  ▒ ▒</span><span class="b">│</span>
+<span class="g">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="w">   ① MY FIRST PDF         ② MY SYSTEM           ③ MY WEBSITE</span></pre>
+  <p>Your roadmap (<code>memory/my-roadmap.md</code>) already adapted these to you after the interview. The full prompts are in the Kit, folder <code>3-missions/</code>. Do them in order, one per session, and <code>save</code> at the end of each.</p>
+  <h2>Mission 1 — My first PDF</h2>
+  <p>Drop 5 to 15 photos you love in <code>inbox/</code> (a trip, a hobby, a cat). Claude turns them into a beautiful PDF journal with captions in your voice. Then you play art director: "shorter captions", "darker, like a night in Tokyo", "swap pages 3 and 5".</p>
+  <h2>Mission 2 — My personal system</h2>
+  <p>Claude asks you three questions about how you organize your week, then builds an app <em>only for you</em>: one file that opens in your browser, no account, no subscription. It's the moment people realise software isn't reserved for engineers anymore.</p>
+  <h2>Mission 3 — My first website</h2>
+  <p>Your Mission 1 content becomes a one-page website. First on your computer. Then, bonus, online with a real link: Claude walks you through creating free GitHub and Vercel accounts, one step at a time.</p>
+
+  <h1 style="page-break-before:always">What Else Can I Build?</h1>
+  <p>If you can describe it, you can probably have it. Start with "Build me…".</p>
+  <table>
+    <tr><td><strong>Mini-apps</strong></td><td>planner, habit tracker, trip budget, reading list, moodboard</td></tr>
+    <tr><td><strong>Widgets</strong></td><td>countdown to your next holiday, a "today" card with 3 priorities</td></tr>
+    <tr><td><strong>Little scripts</strong></td><td>rename 300 photos by date, tidy your Downloads, a PDF of your notes every Sunday</td></tr>
+    <tr><td><strong>Documents</strong></td><td>CV, portfolio, recipe book, invitations, slides</td></tr>
+    <tr><td><strong>Shortcuts</strong></td><td>a desktop icon that opens your planner, a command that starts your day</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h1>Your Stack</h1>
+  <p>A <strong>stack</strong> is just the set of tools you use together. The golden rule: <strong>start with nothing</strong>. Claude Code plus your computer already does a lot. Add a tool only when a project actually needs it. Your roadmap picked yours; here's the menu (detailed in <code>4-stacks/STACKS.md</code>):</p>
+  <table>
+    <tr><th>If you want to…</th><th>Start with</th><th>Add when needed</th></tr>
+    <tr><td>Create</td><td>PDFs, HTML pages</td><td>Canva · GitHub + Vercel</td></tr>
+    <tr><td>Get organized</td><td>A one-file mini-app, notes in <code>.md</code></td><td>Obsidian · Google connectors</td></tr>
+    <tr><td>Have a website</td><td>HTML/CSS on your computer</td><td>GitHub · Vercel · a domain name</td></tr>
+    <tr><td>Sell / freelance</td><td>A one-page site + contact link</td><td>Stripe (payments)</td></tr>
+    <tr><td>Automate chores</td><td>Small Python scripts</td><td>A scheduled task</td></tr>
+  </table>
+  <h2>Who's who</h2>
+  <ul>
+    <li><strong>GitHub</strong> — a safe for your files, with the history of every change. Free.</li>
+    <li><strong>Vercel</strong> — puts a website online straight from GitHub. Free for personal sites.</li>
+    <li><strong>Python</strong> — the language Claude uses for scripts. It installs it when needed.</li>
+    <li><strong>HTML / CSS</strong> — what every web page is made of: content, then style.</li>
+  </ul>
+  <div class="box"><p><b class="lead">The question that saves money:</b> "Do I really need this tool for my project, or can we do without?" Ask it every time someone (including Claude) suggests a new service.</p></div>
+</section>
+
+<!-- ============ PART 7 ============ -->
+<section class="page part-opener">
+  <span class="tab t-pink"></span>
+  <div class="label">Part 7</div>
+  <h1>Epilogue</h1>
+  <img src="img/part7.jpg" alt="">
+  <div class="fig">Fig. 7-1 — Where good questions get answered.</div>
+</section>
+
+<section class="page">
+  <h1>When Things Don't Work</h1>
+  <p>They won't, sometimes. That's normal and rarely serious. In order:</p>
+  <ol>
+    <li><strong>Tell Claude what you see.</strong> Paste the error, or describe it: "the page is blank", "it says permission denied". Fixing its own mistakes is one of its best skills.</li>
+    <li><strong>Press Esc</strong> if it's going in the wrong direction, then say what you actually want.</li>
+    <li><strong>Rewind</strong> (<code>Esc</code> <code>Esc</code>) to before things went wrong.</li>
+    <li><strong>Fresh tape:</strong> <code>save</code>, <code>/clear</code>, <code>RESUME</code>. Long sessions get foggy; a fresh start fixes a surprising number of problems.</li>
+    <li><strong>The installation itself is acting up?</strong> Type <code>/doctor</code> inside Claude Code, or <code>claude doctor</code> in the terminal.</li>
+  </ol>
+  <h1 style="margin-top:1em">Who to Call</h1>
+  <p>Still stuck after all that? Ask a human.</p>
+  {{CONTACT}}
+  <h1 style="margin-top:1em">Where Will You Take It?</h1>
+  <p>Six months from now you'll have a folder full of things that didn't exist before: documents, little apps, maybe a website with your name on it. You'll also have a Claude that knows you, your taste and your projects, because you kept your notes.</p>
+  <p>Nobody can tell you what to build next. That's the good news. Pick something you'd love to exist, and start the sentence with "Build me…".</p>
+  <pre class="ascii" style="text-align:center"><span class="g">   .      '      .      '      .</span>
+<span class="o">          ▐▛███▜▌</span>   <span class="p">~ see you soon ~</span>
+<span class="o">         ▝▜█████▛▘</span>
+<span class="o">           ▘▘ ▝▝</span></pre>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section class="page">
+  <h1>Glossary</h1>
+  <dl class="gloss">
+    <dt>Agent</dt><dd>An AI that can act (create files, run programs), not just talk.</dd>
+    <dt>Allowance</dt><dd>How much you can use Claude: a 5-hour window and a weekly limit. See <code>/usage</code>.</dd>
+    <dt>CLAUDE.md</dt><dd>Your house rules. Claude reads it at the start of every session.</dd>
+    <dt>Command</dt><dd>Anything starting with <code>/</code>, talking to Claude Code itself (<code>/clear</code>, <code>/usage</code>…).</dd>
+    <dt>Compact</dt><dd>Squeezing a long conversation into a summary to free room. Loses details.</dd>
+    <dt>Context</dt><dd>Everything Claude can see in the current session. The tape.</dd>
+    <dt>Deploy</dt><dd>Putting a website online.</dd>
+    <dt>Effort</dt><dd>How hard Claude thinks before answering. <code>/effort</code>.</dd>
+    <dt>Folder (directory)</dt><dd>Where Claude Code works. Start it in your <code>Claude</code> folder.</dd>
+    <dt>Git</dt><dd>The tool that records the history of your files. Claude drives it for you.</dd>
+    <dt>GitHub</dt><dd>A website that keeps repos online.</dd>
+    <dt>LLM</dt><dd>Large language model. The kind of AI behind Claude, ChatGPT and Gemini.</dd>
+    <dt>Markdown (.md)</dt><dd>Plain text with light formatting. Your notes are Markdown.</dd>
+    <dt>Model</dt><dd>The specific "brain" Claude is using (Opus, Sonnet, Haiku…). <code>/model</code>.</dd>
+    <dt>Permission mode</dt><dd>How much Claude asks before acting. <code>Shift</code> + <code>Tab</code>.</dd>
+    <dt>Prompt</dt><dd>What you type to Claude.</dd>
+    <dt>Repo (repository)</dt><dd>A project folder kept on GitHub, with its history.</dd>
+    <dt>RESUME</dt><dd>Your magic word to pick a project back up.</dd>
+    <dt>save</dt><dd>Your magic word to write down where you are before the tape ends.</dd>
+    <dt>Stack</dt><dd>The set of tools you use together.</dd>
+    <dt>Status bar</dt><dd>The line at the bottom showing your tape and allowance.</dd>
+    <dt>Terminal</dt><dd>The window where you type to your computer.</dd>
+    <dt>Token</dt><dd>A piece of a word. 1,000 tokens ≈ 750 words.</dd>
+    <dt>Ultrathink</dt><dd>A word that makes Claude think extra deep, for one message.</dd>
+  </dl>
+  <img src="img/glossary.jpg" alt="" style="width:100%;height:1.1in;object-fit:cover;margin-top:0.4em;border-radius:2px">
+  <div class="fig">Fig. G-1 — Every word has its sleeve.</div>
+</section>
+
+<!-- ============ CHEAT SHEET ============ -->
+<section class="page cheat">
+  <h1>Cheat Sheet <span class="stamp">keep me</span></h1>
+  <h2>Start</h2>
+  <pre class="mac">cd ~/Claude &amp;&amp; claude</pre>
+  <pre class="win">cd $HOME\Claude; claude</pre>
+  <h2>Magic words</h2>
+  <table>
+    <tr><td><code>RESUME NAME</code></td><td>pick a project back up</td><td><code>save</code></td><td>write down where you are</td></tr>
+    <tr><td><code>new project x</code></td><td>start a project</td><td><code>interview me again</code></td><td>update your profile</td></tr>
+  </table>
+  <h2>Commands</h2>
+  <table>
+    <tr><td><code>/clear</code></td><td>fresh tape</td><td><code>/usage</code></td><td>allowance</td><td><code>/effort</code></td><td>thinking level</td></tr>
+    <tr><td><code>/compact</code></td><td>summarize</td><td><code>/context</code></td><td>tape level</td><td><code>/rewind</code></td><td>undo</td></tr>
+    <tr><td><code>/resume</code></td><td>old chats</td><td><code>/model</code></td><td>model</td><td><code>/doctor</code></td><td>check-up</td></tr>
+  </table>
+  <h2>Keys</h2>
+  <table>
+    <tr><td><code>Shift</code>+<code>Tab</code></td><td>permission mode</td><td><code>Esc</code></td><td>stop</td><td><code>Esc</code> <code>Esc</code></td><td>rewind</td></tr>
+    <tr><td><code>@file</code></td><td>point at a file</td><td>drag image</td><td>show it</td><td><code>ultrathink</code></td><td>think deep, once</td></tr>
+  </table>
+  <h2>The golden rule</h2>
+  <p style="text-align:center;font-size:12pt">long tape → <code>save</code> → <code>/clear</code> → <code>RESUME</code></p>
+  <p class="small" style="text-align:center">Starter Kit: {{KIT_URL}}</p>
+</section>
+
+<!-- ============ CREDITS ============ -->
+<section class="page">
+  <h1>Credits</h1>
+  <p>Written for new Claude users by Yankel (Kernel), with Claude. First edition, November 2026.</p>
+  <p class="small">Independent project, not made or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+  <p>Photographs from Unsplash, used under the Unsplash License. Thank you to:</p>
+  {{CREDITS}}
+  <p class="small" style="margin-top:1.5em">Tone and layout lovingly inspired by the great tradition of employee handbooks that actually make you want to start on Monday. Claude, Claude Code and Anthropic are trademarks of Anthropic. This handbook is an independent guide.</p>
+</section>
+
+</body></html>

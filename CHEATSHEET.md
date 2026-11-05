@@ -42,7 +42,7 @@ Open the terminal, then:
 ## Permission modes (`Shift` + `Tab`)
 | Mode | Claude… | When |
 |---|---|---|
-| **default** | asks before every change | **Your first weeks.** |
+| **manual** | asks before every change | **Your first weeks.** (where Claude Code starts) |
 | **accept edits** | edits files freely, asks for the rest | When you trust it in a project folder |
 | **plan** | only reads and proposes a plan | Before a big change |
 | **auto** | does everything, with safety checks in the background | When you're comfortable |

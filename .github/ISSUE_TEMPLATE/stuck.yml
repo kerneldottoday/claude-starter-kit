@@ -1,0 +1,26 @@
+name: I'm stuck
+description: Something in the handbook or the kit didn't work, or didn't make sense.
+labels: [stuck]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. There are no stupid questions here. You don't need to know how to fix it."
+  - type: dropdown
+    id: computer
+    attributes:
+      label: Your computer
+      options: [Mac, Windows, Other]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the book or the kit?
+      placeholder: "Part 2, Installing / 1-setup/2-SETUP-PROMPT.md"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, what you saw. Paste the error or drop a screenshot.
+    validations:
+      required: true

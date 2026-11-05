@@ -1,0 +1,36 @@
+# Contributing
+
+Thank you. This kit is for people who have never opened a terminal, so the best contributions are often small: a sentence that confused you, a step that didn't match your screen, a translation.
+
+## The easiest way: tell us where you got stuck
+
+Open an issue with the **I'm stuck** form. Say what you expected, what you saw, and paste a screenshot if you can. You don't need to know how to fix it. Every "I got lost here" makes the next reader's first day better.
+
+No GitHub account? Write to **contact@kernel.today**.
+
+## Fixing the handbook
+
+The book is one HTML file: `handbook/guide.html` (+ `cover.html`, `style.css`).
+
+```bash
+cd handbook
+pip install pymupdf pypdf playwright pillow pytest
+playwright install chromium
+python fetch_images.py      # once: the photos (Unsplash, free license)
+python build.py             # rebuilds guide/*.pdf
+python -m pytest            # checks editions, placeholders, private details, links
+```
+
+Rules of the house:
+- **Plain words.** If a word needs the glossary, it goes in the glossary.
+- **Check commands against the official docs** (code.claude.com/docs) before writing them. Claude Code changes fast; put the docs link in your pull request.
+- **Mac and Windows.** Text that differs uses `<span class="mac">` / `<span class="win">`.
+- **No personal details** in the repo. Personal editions stay on your computer (`*.local.json` is ignored by git).
+
+## Translations
+
+Copy `handbook/guide.html` to `handbook/guide.<lang>.html`, translate, and open a pull request even if it's half done. French is next on the list.
+
+## Prompts and missions
+
+Prompts in `1-setup/` and `3-missions/` must work when pasted into a fresh Claude Code session, by someone who knows nothing. Test them that way (a new folder, no CLAUDE.md) and say so in the pull request.

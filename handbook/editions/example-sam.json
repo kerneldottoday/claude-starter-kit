@@ -1,0 +1,16 @@
+{
+ "name": "Sam",
+ "hello": "&gt; hi sam. ready when you are_",
+ "dedication": "<p>For Sam,</p><p>who said “I'll never understand computers”<br>on a Tuesday, and opened a terminal on Wednesday.</p>",
+ "contact": "<p>Text me. Any time, any question. A screenshot helps.</p><p class=\"signature\">— Alex</p>",
+ "replace": [
+  [
+   "\"turn these 12 photos into a travel journal PDF\"",
+   "\"turn my 40 photos of Lisbon into a travel journal PDF\""
+  ],
+  [
+   "Your Mission 1 content becomes a one-page website.",
+   "Your Lisbon journal becomes a one-page website, tram 28 and all."
+  ]
+ ]
+}
