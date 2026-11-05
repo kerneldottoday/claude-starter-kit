@@ -74,7 +74,7 @@ STEP 3 — Interview me so you really get to know me. Rules:
 STEP 4 — Write memory/my-roadmap.md:
 - My 3 first missions, adapted to who I am. Start from these three and tailor them: (1) my first PDF, (2) my personal organization system (a small app or widget made for me), (3) my first website.
 - For each mission: what I'll get, why it's useful to me, and the exact sentence I can type to start it.
-- "My stack": the tools I should use, explained in one line each, adapted to my projects. Start with tools that need no account. Only suggest a service (GitHub, Vercel, etc.) when one of my projects needs it, and say why.
+- "My stack": the tools I should use, explained in one line each, adapted to my projects. Start with tools that need no account. Only suggest a service (GitHub, Vercel, etc.) when one of my projects needs it, and say why. To put a website online, use GitHub + Vercel: that's what my handbook teaches, so stay consistent with it.
 - One line on my worries: an honest answer to each.
 
 STEP 5 — Create memory/INDEX.md with a first line for a project called "home-base" (keyword: RESUME HOME-BASE). Then explain "save" and "RESUME" to me in 3 short sentences, and do my first "save" together.
