@@ -5,8 +5,11 @@ exports[`buildPrompt > analyst on mac is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -43,7 +46,7 @@ Write CLAUDE.md with exactly this content:
 - For charts and dashboards, make a single HTML file I can open in my browser. No installs.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -54,12 +57,10 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
-   - Not verified by Promptite yet: check the official docs first (https://github.com/anthropics/skills) and tell me if a step changed.
-   - Ask me to do this in Claude, then wait until I say "done": Type /plugin marketplace add anthropics/skills and press Enter.
-   - Ask me to do this in Claude, then wait until I say "done": Type /plugin install document-skills@anthropic-agent-skills and press Enter, then restart Claude.
+   - Run this command yourself (ask me first): claude plugin install document-skills --marketplace anthropics/skills
+   - Ask me to do this in Claude, then wait until I say "done": Type /reload-plugins and press Enter, so the new skills load now.
 - Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
 
 STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
@@ -78,8 +79,11 @@ exports[`buildPrompt > analyst on windows is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -116,7 +120,7 @@ Write CLAUDE.md with exactly this content:
 - For charts and dashboards, make a single HTML file I can open in my browser. No installs.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -127,12 +131,10 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
-   - Not verified by Promptite yet: check the official docs first (https://github.com/anthropics/skills) and tell me if a step changed.
-   - Ask me to do this in Claude, then wait until I say "done": Type /plugin marketplace add anthropics/skills and press Enter.
-   - Ask me to do this in Claude, then wait until I say "done": Type /plugin install document-skills@anthropic-agent-skills and press Enter, then restart Claude.
+   - Run this command yourself (ask me first): claude plugin install document-skills --marketplace anthropics/skills
+   - Ask me to do this in Claude, then wait until I say "done": Type /reload-plugins and press Enter, so the new skills load now.
 - Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
 
 STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
@@ -151,8 +153,11 @@ exports[`buildPrompt > automator on mac is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -188,7 +193,7 @@ Write CLAUDE.md with exactly this content:
 - Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -199,15 +204,12 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Gmail and click Connect. Log in and allow access. Then come back here and type /mcp to check that Gmail is listed.
-- Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan).
-   - Not verified by Promptite yet: check the official docs first (https://zapier.com/mcp) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Zapier and click Connect. Log in and allow access. Then come back here and type /mcp to check that Zapier is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and log in to allow access. Then come back here and type /mcp: Gmail should be listed, marked as coming from claude.ai.
+- Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Zapier and log in to allow access. Then come back here and type /mcp: Zapier should be listed, marked as coming from claude.ai.
 - Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
-   - Not verified by Promptite yet: check the official docs first (https://code.claude.com/docs/en/chrome) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": Install the Claude in Chrome extension from the Chrome Web Store and log in.
-   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose to enable it.
+   - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
+   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose the option that turns Chrome on by default.
 
 STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
@@ -226,8 +228,11 @@ exports[`buildPrompt > automator on windows is deterministic and complete 1`] = 
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -263,7 +268,7 @@ Write CLAUDE.md with exactly this content:
 - Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -274,15 +279,12 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Gmail and click Connect. Log in and allow access. Then come back here and type /mcp to check that Gmail is listed.
-- Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan).
-   - Not verified by Promptite yet: check the official docs first (https://zapier.com/mcp) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Zapier and click Connect. Log in and allow access. Then come back here and type /mcp to check that Zapier is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and log in to allow access. Then come back here and type /mcp: Gmail should be listed, marked as coming from claude.ai.
+- Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Zapier and log in to allow access. Then come back here and type /mcp: Zapier should be listed, marked as coming from claude.ai.
 - Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
-   - Not verified by Promptite yet: check the official docs first (https://code.claude.com/docs/en/chrome) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": Install the Claude in Chrome extension from the Chrome Web Store and log in.
-   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose to enable it.
+   - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
+   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose the option that turns Chrome on by default.
 
 STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
@@ -301,8 +303,11 @@ exports[`buildPrompt > builder on mac is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -338,7 +343,7 @@ Write CLAUDE.md with exactly this content:
 - When I ask a question about the world, search the web and always give me your sources as links.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -349,12 +354,10 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
-   - Not verified by Promptite yet: check the official docs first (https://cli.github.com/) and tell me if a step changed.
    - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
-   - Ask me to do this in my web browser, then wait until I say "done": Download and install the GitHub CLI for Mac from cli.github.com (the .pkg file).
+   - Run this command yourself (ask me first): V=$(curl -fsSL https://api.github.com/repos/cli/cli/releases/latest | grep -m1 '"tag_name"' | cut -d'"' -f4 | tr -d v); A=$(uname -m | sed 's/x86_64/amd64/'); curl -fsSL -o /tmp/gh.zip "https://github.com/cli/cli/releases/download/v$V/gh_\${V}_macOS_\${A}.zip" && unzip -oq /tmp/gh.zip -d /tmp && mkdir -p ~/.local/bin && cp "/tmp/gh_\${V}_macOS_\${A}/bin/gh" ~/.local/bin/ && ~/.local/bin/gh --version
    - Ask me to do this in a new terminal window, then wait until I say "done": Open a new terminal window, type gh auth login and follow the questions (choose GitHub.com, then log in with a browser).
 - Vercel: Put your website online with a real link, free for personal projects. Needs an account: Vercel (free Hobby plan, personal use).
-   - Not verified by Promptite yet: check the official docs first (https://vercel.com/docs/mcp/vercel-mcp) and tell me if a step changed.
    - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
    - Run this command yourself (ask me first): claude mcp add --transport http vercel https://mcp.vercel.com
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
@@ -376,8 +379,11 @@ exports[`buildPrompt > builder on windows is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -413,7 +419,7 @@ Write CLAUDE.md with exactly this content:
 - When I ask a question about the world, search the web and always give me your sources as links.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -424,12 +430,10 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
-   - Not verified by Promptite yet: check the official docs first (https://cli.github.com/) and tell me if a step changed.
    - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
    - Run this command yourself (ask me first): winget install --id GitHub.cli -e --source winget
    - Ask me to do this in a new terminal window, then wait until I say "done": Open a new terminal window, type gh auth login and follow the questions (choose GitHub.com, then log in with a browser).
 - Vercel: Put your website online with a real link, free for personal projects. Needs an account: Vercel (free Hobby plan, personal use).
-   - Not verified by Promptite yet: check the official docs first (https://vercel.com/docs/mcp/vercel-mcp) and tell me if a step changed.
    - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
    - Run this command yourself (ask me first): claude mcp add --transport http vercel https://mcp.vercel.com
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
@@ -451,8 +455,11 @@ exports[`buildPrompt > organizer on mac is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -489,7 +496,7 @@ Write CLAUDE.md with exactly this content:
 - Notion is connected. Ask me before deleting or moving a page.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -500,17 +507,14 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Gmail and click Connect. Log in and allow access. Then come back here and type /mcp to check that Gmail is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and log in to allow access. Then come back here and type /mcp: Gmail should be listed, marked as coming from claude.ai.
 - Google Calendar: See your week, find free time, plan events. Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Calendar and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Calendar is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Calendar and log in to allow access. Then come back here and type /mcp: Google Calendar should be listed, marked as coming from claude.ai.
 - Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
 - Notion: Read and update your Notion pages and lists. Needs an account: Notion.
-   - Not verified by Promptite yet: check the official docs first (https://www.notion.com/help/notion-mcp) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Notion and click Connect. Log in and allow access. Then come back here and type /mcp to check that Notion is listed.
+   - Run this command yourself (ask me first): claude mcp add --transport http notion https://mcp.notion.com/mcp
+   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
 
 STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
@@ -529,8 +533,11 @@ exports[`buildPrompt > organizer on windows is deterministic and complete 1`] = 
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -567,7 +574,7 @@ Write CLAUDE.md with exactly this content:
 - Notion is connected. Ask me before deleting or moving a page.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -578,17 +585,14 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Gmail and click Connect. Log in and allow access. Then come back here and type /mcp to check that Gmail is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and log in to allow access. Then come back here and type /mcp: Gmail should be listed, marked as coming from claude.ai.
 - Google Calendar: See your week, find free time, plan events. Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Calendar and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Calendar is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Calendar and log in to allow access. Then come back here and type /mcp: Google Calendar should be listed, marked as coming from claude.ai.
 - Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
 - Notion: Read and update your Notion pages and lists. Needs an account: Notion.
-   - Not verified by Promptite yet: check the official docs first (https://www.notion.com/help/notion-mcp) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Notion and click Connect. Log in and allow access. Then come back here and type /mcp to check that Notion is listed.
+   - Run this command yourself (ask me first): claude mcp add --transport http notion https://mcp.notion.com/mcp
+   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
 
 STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
@@ -607,8 +611,11 @@ exports[`buildPrompt > writer on mac is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -644,7 +651,7 @@ Write CLAUDE.md with exactly this content:
 - When I ask a question about the world, search the web and always give me your sources as links.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -655,12 +662,10 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
-   - Not verified by Promptite yet: check the official docs first (https://github.com/anthropics/skills) and tell me if a step changed.
-   - Ask me to do this in Claude, then wait until I say "done": Type /plugin marketplace add anthropics/skills and press Enter.
-   - Ask me to do this in Claude, then wait until I say "done": Type /plugin install document-skills@anthropic-agent-skills and press Enter, then restart Claude.
+   - Run this command yourself (ask me first): claude plugin install document-skills --marketplace anthropics/skills
+   - Ask me to do this in Claude, then wait until I say "done": Type /reload-plugins and press Enter, so the new skills load now.
 - Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
 
 STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
@@ -679,8 +684,11 @@ exports[`buildPrompt > writer on windows is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+
 STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
 # My Claude — house rules (made with Promptite)
@@ -716,7 +724,7 @@ Write CLAUDE.md with exactly this content:
 - When I ask a question about the world, search the web and always give me your sources as links.
 
 ## Keep me safe and efficient
-- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
@@ -727,12 +735,10 @@ STEP 2 — Set up my tools, one at a time, in this order. After each one, tell m
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
    - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
-   - Not verified by Promptite yet: check the official docs first (https://github.com/anthropics/skills) and tell me if a step changed.
-   - Ask me to do this in Claude, then wait until I say "done": Type /plugin marketplace add anthropics/skills and press Enter.
-   - Ask me to do this in Claude, then wait until I say "done": Type /plugin install document-skills@anthropic-agent-skills and press Enter, then restart Claude.
+   - Run this command yourself (ask me first): claude plugin install document-skills --marketplace anthropics/skills
+   - Ask me to do this in Claude, then wait until I say "done": Type /reload-plugins and press Enter, so the new skills load now.
 - Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
-   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
 
 STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 

@@ -1,5 +1,7 @@
 import { normalizePicks } from "./selection";
-import type { Archetype, CatalogItem, Language, Profile } from "./types";
+import type { Archetype, CatalogItem, Language, Plan, Profile } from "./types";
+
+const PLAN_NAMES: Readonly<Record<Plan, string>> = { pro: "Pro", max: "Max", ultra: "Ultra" };
 
 export const LANGUAGE_NAMES: Readonly<Record<Language, string>> = {
   en: "English",
@@ -12,7 +14,7 @@ function aboutMe(profile: Profile, archetypes: readonly Archetype[]): string {
   const archetype = archetypes.find((a) => a.id === profile.archetype);
   const lines = [
     profile.name ? `- Call me ${profile.name}.` : null,
-    `- I use a ${profile.os === "mac" ? "Mac" : "Windows PC"} and the Claude ${profile.plan === "pro" ? "Pro" : "Max"} plan.`,
+    `- I use a ${profile.os === "mac" ? "Mac" : "Windows PC"} and the Claude ${PLAN_NAMES[profile.plan]} plan.`,
     profile.level === "new"
       ? "- I had never used a terminal before: explain every command in one simple sentence."
       : "- I have used a terminal a few times: keep explanations short.",
@@ -24,8 +26,8 @@ function aboutMe(profile: Profile, archetypes: readonly Archetype[]): string {
 
 function safety(profile: Profile): string {
   return profile.caution === "careful"
-    ? "- Stay in Manual mode: ask me before every action. Never suggest bypass mode."
-    : "- Start in Manual mode. After our first week, explain auto mode to me (Shift+Tab) and let me decide. Never suggest bypass mode.";
+    ? "- I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode."
+    : "- I use auto mode (⏵⏵ auto mode on): a safety checker reviews your actions. Still ask me before anything that sends a message, costs money or deletes something. Never suggest bypass mode.";
 }
 
 /** The CLAUDE.md written in the person's home base. Deterministic. */

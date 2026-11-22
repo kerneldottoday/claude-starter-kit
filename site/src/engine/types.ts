@@ -1,7 +1,7 @@
 /** Shared types for the Promptite engine. Pure data, no logic. */
 
 export type Os = "mac" | "windows";
-export type Plan = "pro" | "max";
+export type Plan = "pro" | "max" | "ultra";
 export type Language = "en" | "fr" | "es" | "de";
 export type Level = "new" | "some";
 export type Caution = "careful" | "relaxed";

@@ -1,8 +1,8 @@
 import type { InstallStep, Os } from "./types";
 
-/** Official install commands, checked in the handbook on 05/11/2026 (code.claude.com/docs/en/setup). */
+/** Official install commands, rechecked against code.claude.com/docs/en/setup on 22/11/2026. */
 const LOGIN_NOTE =
-  "A browser window opens: log in with your Claude account (Pro or Max: the free plan doesn't include Claude Code), come back, and say yes when it asks if you trust this folder.";
+  "A browser window opens: log in with your Claude account (Pro, Max or Ultra: the free plan doesn't include Claude Code), come back, and say yes when it asks if you trust this folder.";
 
 const MAC: readonly InstallStep[] = [
   { title: "Open the Terminal", command: null, note: "Press Cmd + Space, type Terminal, press Enter.", optional: false },

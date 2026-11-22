@@ -36,7 +36,7 @@ export const QUESTIONS: readonly QuizQuestion[] = [
     id: "plan",
     title: "Which Claude plan do you have (or will you take)?",
     kind: "single",
-    options: [opt("pro", "Pro"), opt("max", "Max")],
+    options: [opt("pro", "Pro"), opt("max", "Max"), opt("ultra", "Ultra")],
   },
   {
     id: "language",

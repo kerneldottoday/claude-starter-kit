@@ -26,6 +26,26 @@ function toolBlock(item: CatalogItem, os: Os): string | null {
   return [header, ...warning, ...steps.map(stepLine)].join("\n");
 }
 
+/** Claude Code starts in auto mode since v2.1.283 (code.claude.com/docs/en/permission-modes, checked 22/11/2026). */
+function modeLines(profile: Profile): readonly string[] {
+  return profile.caution === "careful"
+    ? [
+        'STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.',
+        "",
+      ]
+    : [
+        'STEP 0 — Tell me in two sentences that we are in auto mode ("⏵⏵ auto mode on" under the prompt): a safety checker reviews your actions, and Shift+Tab switches to Manual if I want you to ask before everything.',
+        "",
+      ];
+}
+
+function structureLines(profile: Profile): readonly string[] {
+  const base = "  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/";
+  return profile.caution === "careful"
+    ? [`${base}, .claude/settings.json`, 'Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }']
+    : [base];
+}
+
 function missionsFor(profile: Profile, archetypes: readonly Archetype[]): readonly string[] {
   return archetypes.find((a) => a.id === profile.archetype)?.missions ?? GENERIC_MISSIONS;
 }
@@ -44,8 +64,9 @@ export function buildPrompt(profile: Profile, catalog: readonly CatalogItem[], a
     `Talk to me in ${LANGUAGE_NAMES[profile.language]}. Before each step, tell me in one line what you're about to do. Ask before creating files.`,
     "Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.",
     "",
+    ...modeLines(profile),
     "STEP 1 — Create this structure (don't touch anything outside this folder):",
-    "  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/",
+    ...structureLines(profile),
     "Write CLAUDE.md with exactly this content:",
     "---",
     buildClaudeMd(normalized, catalog, archetypes),

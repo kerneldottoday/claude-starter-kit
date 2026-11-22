@@ -89,6 +89,18 @@ describe("buildPrompt", () => {
     expect(macPrompt).not.toContain(text);
   });
 
+  it("careful = pins Manual mode in the project settings and checks the mode line", () => {
+    const prompt = buildPrompt(profileFor("writer"), CATALOG, ARCHETYPES);
+    expect(prompt).toContain('{ "permissions": { "defaultMode": "manual" } }');
+    expect(prompt).toContain("⏸ manual mode on");
+  });
+
+  it("relaxed = keeps the built-in auto mode, no settings file", () => {
+    const prompt = buildPrompt(profileFor("writer", "mac", { caution: "relaxed" }), CATALOG, ARCHETYPES);
+    expect(prompt).not.toContain("defaultMode");
+    expect(prompt).toContain("⏵⏵ auto mode on");
+  });
+
   it("order of picks does not change the prompt", () => {
     const p = profileFor("organizer");
     const shuffled = { ...p, picks: [...p.picks].reverse() };
@@ -101,9 +113,11 @@ describe("buildPrompt", () => {
   });
 
   it("marks unverified tools so Claude double-checks them", () => {
-    const unverified = CATALOG.find((i) => !i.locked && i.verifiedAt === null && i.kind !== "builtin");
-    if (!unverified) return;
-    const p = { ...profileFor("writer"), picks: [unverified.id] };
-    expect(buildPrompt(p, CATALOG, ARCHETYPES)).toMatch(/check the official docs/);
+    const vercel = CATALOG.find((i) => i.id === "vercel");
+    if (!vercel) throw new Error("fixture: vercel missing");
+    const catalog = CATALOG.map((i) => (i.id === "vercel" ? { ...i, verifiedAt: null } : i));
+    const p = { ...profileFor("builder"), picks: ["vercel"] };
+    expect(buildPrompt(p, catalog, ARCHETYPES)).toMatch(/check the official docs first \(https:\/\/vercel\.com/);
+    expect(buildPrompt(p, CATALOG, ARCHETYPES)).not.toMatch(/check the official docs first/);
   });
 });
