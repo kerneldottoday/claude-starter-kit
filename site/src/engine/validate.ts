@@ -29,6 +29,7 @@ function itemSchema(categoryIds: readonly string[]) {
     verifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
     setup: z.array(stepSchema),
     forClaude: z.string().min(1),
+    summary: z.string().min(1).max(80).optional(),
     locked: z.boolean().optional(),
   });
 }

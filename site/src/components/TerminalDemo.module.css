@@ -1,0 +1,95 @@
+.window {
+  margin: 0;
+  background: #0a0b12;
+  border: 1px solid var(--night-line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 61, 127, 0.08);
+  max-width: 560px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: var(--night-2);
+  border-bottom: 1px solid var(--night-line);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a3f5c;
+}
+
+.barTitle {
+  margin-left: 10px;
+  font: 12px var(--mono);
+  color: #8a8fa6;
+}
+
+.body {
+  padding: 14px 16px 12px;
+  font: 13px/1.6 var(--mono);
+  color: #d6d9e6;
+}
+
+.line {
+  margin: 0 0 10px;
+}
+
+.prompt {
+  color: var(--accent);
+}
+
+.progress {
+  height: 8px;
+  background: #1d2133;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #ff8db3);
+  transition: width 0.5s ease;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 500;
+  color: #8a8fa6;
+  border-bottom: 1px solid var(--night-line);
+  padding-bottom: 4px;
+}
+
+.table td {
+  padding: 2px 0;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.busy {
+  color: var(--accent);
+}
+
+.wait {
+  color: #6c7190;
+}
+
+.mode {
+  margin: 10px 0 0;
+  color: #8a8fa6;
+  font-size: 12px;
+}

@@ -1,0 +1,110 @@
+import type { Settings } from "./useConfigurator";
+import styles from "./Configurator.module.css";
+
+interface Choice<V extends string> {
+  readonly value: V;
+  readonly label: string;
+}
+
+interface SegmentedProps<V extends string> {
+  readonly legend: string;
+  readonly name: string;
+  readonly value: V;
+  readonly choices: readonly Choice<V>[];
+  readonly onChange: (value: V) => void;
+}
+
+function Segmented<V extends string>({ legend, name, value, choices, onChange }: SegmentedProps<V>) {
+  return (
+    <fieldset className={styles.fieldset}>
+      <legend className={styles.legend}>{legend}</legend>
+      <div className={styles.segmented}>
+        {choices.map((c) => (
+          <label key={c.value} className={c.value === value ? styles.segOn : styles.seg}>
+            <input type="radio" name={name} value={c.value} checked={c.value === value} onChange={() => onChange(c.value)} />
+            {c.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+interface AboutYouProps {
+  readonly settings: Settings;
+  readonly onChange: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
+}
+
+export function AboutYou({ settings, onChange }: AboutYouProps) {
+  return (
+    <div className={styles.about}>
+      <Segmented
+        legend="Your computer"
+        name="os"
+        value={settings.os}
+        choices={[
+          { value: "mac", label: "Mac" },
+          { value: "windows", label: "Windows" },
+        ]}
+        onChange={(v) => onChange("os", v)}
+      />
+      <Segmented
+        legend="Your Claude plan"
+        name="plan"
+        value={settings.plan}
+        choices={[
+          { value: "pro", label: "Pro" },
+          { value: "max", label: "Max" },
+          { value: "ultra", label: "Ultra" },
+        ]}
+        onChange={(v) => onChange("plan", v)}
+      />
+      <Segmented
+        legend="Claude talks to you in"
+        name="language"
+        value={settings.language}
+        choices={[
+          { value: "en", label: "English" },
+          { value: "fr", label: "Français" },
+          { value: "es", label: "Español" },
+          { value: "de", label: "Deutsch" },
+        ]}
+        onChange={(v) => onChange("language", v)}
+      />
+      <Segmented
+        legend="How careful should Claude be?"
+        name="caution"
+        value={settings.caution}
+        choices={[
+          { value: "careful", label: "Ask before every action" },
+          { value: "relaxed", label: "Auto, with a safety checker" },
+        ]}
+        onChange={(v) => onChange("caution", v)}
+      />
+      <Segmented
+        legend="Ever used a terminal?"
+        name="level"
+        value={settings.level}
+        choices={[
+          { value: "new", label: "Never" },
+          { value: "some", label: "A few times" },
+        ]}
+        onChange={(v) => onChange("level", v)}
+      />
+      <div className={styles.fieldset}>
+        <label className={styles.legend} htmlFor="name">
+          What should Claude call you? <span className="muted">(optional, stays here)</span>
+        </label>
+        <input
+          id="name"
+          className={styles.text}
+          type="text"
+          maxLength={40}
+          autoComplete="given-name"
+          value={settings.name}
+          onChange={(e) => onChange("name", e.target.value)}
+        />
+      </div>
+    </div>
+  );
+}

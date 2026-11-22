@@ -1,0 +1,80 @@
+.hero {
+  background:
+    radial-gradient(900px 380px at 12% 0%, rgba(255, 61, 127, 0.16), transparent 60%),
+    radial-gradient(700px 300px at 95% 100%, rgba(84, 120, 255, 0.14), transparent 60%),
+    var(--night);
+  color: #e7e9f3;
+  padding: 44px 0 52px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 40px;
+}
+
+.title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 8px 0 22px;
+  color: #b9bdd0;
+  font-size: 17px;
+}
+
+.col {
+  padding-top: 6px;
+}
+
+.colTitle {
+  font-size: 19px;
+  color: #fff;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+
+.colText {
+  color: #b9bdd0;
+  margin: 0 0 14px;
+}
+
+.feed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.feed li {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.feed span {
+  color: #8a8fa6;
+  font-size: 12.5px;
+}
+
+.honest {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: #d6d9e6;
+}
+
+.honest a {
+  color: #ff8db3;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

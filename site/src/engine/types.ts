@@ -43,6 +43,8 @@ export interface CatalogItem {
   readonly setup: readonly SetupStep[];
   /** One line written in CLAUDE.md under "My tools". */
   readonly forClaude: string;
+  /** Custom line for "What Claude will do". Default: "Sets up <name>". */
+  readonly summary?: string;
   /** Always included, cannot be unticked. */
   readonly locked?: boolean;
 }
