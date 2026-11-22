@@ -2,6 +2,7 @@ import { CATALOG } from "@/engine/catalog";
 import { HERO } from "@/engine/content";
 import { WATCH } from "@/engine/watch";
 import { REPO_URL } from "@/site";
+import { Mascot } from "./Mascot";
 import { TerminalDemo } from "./TerminalDemo";
 import styles from "./Hero.module.css";
 
@@ -22,10 +23,15 @@ export function Hero() {
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={`wrap ${styles.grid}`}>
         <div>
-          <h1 id="hero-title" className={styles.title}>
-            {HERO.title}
-          </h1>
-          <p className={styles.subtitle}>{HERO.subtitle}</p>
+          <div className={styles.titleRow}>
+            <Mascot size={84} alive className={styles.mascot} />
+            <div>
+              <h1 id="hero-title" className={styles.title}>
+                {HERO.title}
+              </h1>
+              <p className={styles.subtitle}>{HERO.subtitle}</p>
+            </div>
+          </div>
           <TerminalDemo />
         </div>
 

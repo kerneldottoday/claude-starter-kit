@@ -1,14 +1,9 @@
 import { HANDBOOK_URL, REPO_URL } from "@/site";
+import { Mascot } from "./Mascot";
 import styles from "./Header.module.css";
 
 export function Logo() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-      <rect width="28" height="28" rx="8" fill="var(--accent)" />
-      <path d="M8 9l5 5-5 5" stroke="var(--night)" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="15" y="17.5" width="6" height="2.6" rx="1.3" fill="var(--night)" />
-    </svg>
-  );
+  return <Mascot size={30} />;
 }
 
 export function Header() {
