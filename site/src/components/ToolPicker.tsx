@@ -45,17 +45,18 @@ export function ToolPicker({ os, archetype, picks, onArchetype, onToggle }: Tool
             <fieldset key={cat.id} className={styles.category}>
               <legend className={styles.catTitle}>{cat.title}</legend>
               {items.map((item) => (
-                <label key={item.id} className={styles.tool} title={item.blurb}>
-                  <input
-                    type="checkbox"
-                    checked={picks.includes(item.id)}
-                    disabled={item.locked === true}
-                    onChange={() => onToggle(item.id)}
-                  />
+                <label key={item.id} className={item.locked ? styles.toolLocked : styles.tool} title={item.blurb}>
+                  {item.locked ? (
+                    <span className={styles.lockBox} aria-hidden="true">
+                      ✓
+                    </span>
+                  ) : (
+                    <input type="checkbox" checked={picks.includes(item.id)} onChange={() => onToggle(item.id)} />
+                  )}
                   <span>
                     <span className={styles.toolName}>
                       {item.name}
-                      {item.locked ? <span className={styles.always}>always</span> : null}
+                      {item.locked ? <span className={styles.always}>🔒 always included</span> : null}
                     </span>
                     <span className={styles.toolBlurb}>{item.blurb}</span>
                     <span className={styles.toolMeta}>

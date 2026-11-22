@@ -46,13 +46,20 @@ export const CARDS: readonly Card[] = [
 
 export const PROMISES: readonly string[] = [
   "use only official tools, each checked against its documentation, with the date",
-  "never ask you for an API key or a credit card",
   "let you choose Manual mode, where Claude asks before every action",
   "keep everything in one Claude folder on your computer",
   "set up a save system so Claude remembers you",
   "work the same on Mac and Windows",
-  "keep your answers in your browser: no account, no cookies, no tracking",
+  "explain each step in one line before doing it",
+  "tell you when a tool is not verified yet, and check its docs first",
   "save you an afternoon of tutorials",
+];
+
+/** The hero's "Honest by design" list. Kept out of PROMISES so nothing is said twice. */
+export const HONEST: readonly string[] = [
+  "No account, no cookies, no tracking.",
+  "Your answers never leave your browser.",
+  "Promptite never asks for an API key or a credit card.",
 ];
 
 export const FAQ: readonly Card[] = [

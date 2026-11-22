@@ -21,7 +21,7 @@ function Segmented<V extends string>({ legend, name, value, choices, onChange }:
       <div className={styles.segmented}>
         {choices.map((c) => (
           <label key={c.value} className={c.value === value ? styles.segOn : styles.seg}>
-            <input type="radio" name={name} value={c.value} checked={c.value === value} onChange={() => onChange(c.value)} />
+            <input type="radio" name={name} value={c.value} aria-label={c.label} checked={c.value === value} onChange={() => onChange(c.value)} />
             {c.label}
           </label>
         ))}

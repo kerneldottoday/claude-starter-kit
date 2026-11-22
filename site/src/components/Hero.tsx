@@ -1,5 +1,5 @@
 import { CATALOG } from "@/engine/catalog";
-import { HERO } from "@/engine/content";
+import { HERO, HONEST } from "@/engine/content";
 import { WATCH } from "@/engine/watch";
 import { REPO_URL } from "@/site";
 import { Mascot } from "./Mascot";
@@ -21,21 +21,22 @@ export function Hero() {
   const checked = lastCheck();
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={`wrap ${styles.grid}`}>
-        <div>
-          <div className={styles.titleRow}>
-            <Mascot size={84} alive className={styles.mascot} />
-            <div>
-              <h1 id="hero-title" className={styles.title}>
-                {HERO.title}
-              </h1>
-              <p className={styles.subtitle}>{HERO.subtitle}</p>
-            </div>
-          </div>
-          <TerminalDemo />
+      <div className={`wrap ${styles.top}`}>
+        <div className={styles.intro}>
+          <Mascot size={88} alive className={styles.mascot} />
+          <h1 id="hero-title" className={styles.title}>
+            {HERO.title}
+          </h1>
+          <p className={styles.subtitle}>{HERO.subtitle}</p>
+          <a className={`btn-primary ${styles.cta}`} href="#setup">
+            Start my setup <span aria-hidden="true">↓</span>
+          </a>
         </div>
+        <TerminalDemo />
+      </div>
 
-        <div className={styles.col}>
+      <div className={`wrap ${styles.band}`}>
+        <div>
           <h2 className={styles.colTitle}>Always verified</h2>
           <p className={styles.colText}>Tools and commands change. We check them against the official docs, and say when.</p>
           <ul className={styles.feed}>
@@ -59,13 +60,15 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className={styles.col}>
+        <div>
           <h2 className={styles.colTitle}>Honest by design</h2>
           <ul className={styles.honest}>
-            <li>Free and open source. Read every line on <a href={REPO_URL}>GitHub</a>.</li>
-            <li>No account, no cookies, no tracking.</li>
-            <li>Your answers never leave your browser.</li>
-            <li>Official tools only. No API keys, no credit card.</li>
+            <li>
+              Free and open source. Read every line on <a href={REPO_URL}>GitHub</a>.
+            </li>
+            {HONEST.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
           </ul>
         </div>
       </div>

@@ -30,7 +30,7 @@
   border: 1px solid var(--line);
   background: var(--card);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 9px 16px;
   cursor: pointer;
   font-size: 14px;
 }
@@ -41,21 +41,42 @@
   color: #fff;
 }
 
+/* The real radio covers the whole pill, transparent: clicks, keyboard and the focus ring all land on it. */
 .seg input,
 .segOn input,
 .opt input,
 .optOn input {
   position: absolute;
-  opacity: 0;
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
 }
 
-.seg:has(input:focus-visible),
-.segOn:has(input:focus-visible),
-.opt:has(input:focus-visible),
-.optOn:has(input:focus-visible) {
+.seg input:focus-visible,
+.segOn input:focus-visible,
+.opt input:focus-visible,
+.optOn input:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+  border-radius: inherit;
+}
+
+.seg,
+.opt,
+.chip {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.seg:hover,
+.opt:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-ink);
 }
 
 .text {
@@ -76,12 +97,25 @@
 .linkButton {
   background: none;
   border: 0;
-  padding: 0;
+  padding: 6px 2px;
   font: inherit;
   color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+}
+
+.linkButton span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.linkButton:hover {
+  text-decoration-thickness: 2px;
+}
+
+.linkButton:hover span {
+  transform: translateX(4px);
 }
 
 /* Step 2 — archetypes + Ninite-style grid */
@@ -98,13 +132,19 @@
   border: 1px solid var(--line);
   background: var(--card);
   border-radius: 999px;
-  padding: 7px 15px;
+  padding: 9px 16px;
   font: 500 14px var(--sans);
   cursor: pointer;
 }
 
 .chip:hover {
-  border-color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.chipOn:hover {
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .chipOn {
@@ -138,12 +178,32 @@
   margin-bottom: 6px;
 }
 
-.tool {
+.tool,
+.toolLocked {
   display: grid;
   grid-template-columns: 18px 1fr;
   gap: 8px;
   padding: 6px 0;
   cursor: pointer;
+}
+
+.toolLocked {
+  cursor: default;
+}
+
+.tool:hover .toolName {
+  color: var(--accent-ink);
+}
+
+.lockBox {
+  margin-top: 4px;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background: var(--accent-ink);
+  color: #fff;
+  font: 700 11px/15px var(--sans);
+  text-align: center;
 }
 
 .tool input {
@@ -182,10 +242,46 @@
 }
 
 .toolMeta a {
+  display: inline-block;
+  padding: 5px 0;
   color: var(--muted);
 }
 
-/* Step 3 — result */
+.toolMeta a:hover {
+  color: var(--accent-ink);
+}
+
+/* Step 3: the one conversion moment, a dark band like the hero */
+.step3 {
+  padding-bottom: 56px;
+}
+
+.band {
+  background:
+    radial-gradient(700px 260px at 50% 0%, rgba(255, 61, 127, 0.2), transparent 70%),
+    var(--night);
+  color: #e7e9f3;
+  padding: 56px 0 50px;
+}
+
+.bandTitle {
+  color: #fff;
+}
+
+.bandTitle :global(.step-num) {
+  color: #ff8db3;
+}
+
+.bigCta {
+  font-size: 21px;
+  padding: 18px 40px;
+}
+
+.recap {
+  margin: 16px 0 0;
+  color: #b9bdd0;
+}
+
 .center {
   text-align: center;
 }

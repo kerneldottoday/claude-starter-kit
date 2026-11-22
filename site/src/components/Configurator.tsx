@@ -22,7 +22,7 @@ export function Configurator() {
 
   return (
     <>
-      <section className="section" aria-labelledby="step1">
+      <section id="setup" className="section" aria-labelledby="step1">
         <div className="wrap">
           <h2 id="step1" className="section-title">
             <span className="step-num">1.</span>Tell us about you
@@ -31,7 +31,7 @@ export function Configurator() {
           <p className={styles.quizHint}>
             Not sure what you need?{" "}
             <button type="button" className={styles.linkButton} onClick={() => setQuizOpen(true)}>
-              Take the 2-minute quiz
+              Take the 2-minute quiz <span aria-hidden="true">→</span>
             </button>{" "}
             and we tick the boxes for you.
           </p>
@@ -47,17 +47,19 @@ export function Configurator() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="step3">
-        <div className={`wrap ${styles.center}`}>
-          <h2 id="step3" className="section-title">
-            <span className="step-num">3.</span>Get your Promptite
-          </h2>
-          <button type="button" className="btn-primary" onClick={reveal} aria-expanded={revealed} aria-controls="result">
-            Get your Promptite
-          </button>
-          <p className="muted">
-            {c.profile.picks.length} tools · {c.state.settings.os === "mac" ? "Mac" : "Windows"} · works with Claude Pro, Max and Ultra
-          </p>
+      <section className={styles.step3} aria-labelledby="step3">
+        <div className={styles.band}>
+          <div className={`wrap ${styles.center}`}>
+            <h2 id="step3" className={`section-title ${styles.bandTitle}`}>
+              <span className="step-num">3.</span>Get your Promptite
+            </h2>
+            <button type="button" className={`btn-primary ${styles.bigCta}`} onClick={reveal} aria-expanded={revealed} aria-controls="result">
+              Get your Promptite
+            </button>
+            <p className={styles.recap}>
+              {c.profile.picks.length} tools · {c.state.settings.os === "mac" ? "Mac" : "Windows"} · works with Claude Pro, Max and Ultra
+            </p>
+          </div>
         </div>
         {revealed ? (
           <div id="result" ref={resultRef} tabIndex={-1} className={styles.resultWrap}>
