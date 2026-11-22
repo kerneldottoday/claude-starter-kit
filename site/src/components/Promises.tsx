@@ -19,7 +19,9 @@ export function Promises() {
         <aside>
           <h2 className={styles.leftTitle}>Suggest a tool</h2>
           <p className="muted">We only add tools that are official, useful to beginners, and free to start.</p>
-          <a href={SUGGEST_URL}>Suggest one on GitHub →</a>
+          <a className={styles.suggest} href={SUGGEST_URL}>
+            Suggest one on GitHub →
+          </a>
         </aside>
       </div>
     </section>

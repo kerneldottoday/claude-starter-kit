@@ -86,6 +86,8 @@
 }
 
 .footerNav a {
+  display: inline-block;
+  padding-block: 6px;
   color: #d6d9e6;
   text-decoration: none;
 }
@@ -104,4 +106,14 @@
   .why {
     grid-template-columns: 1fr;
   }
+}
+
+.suggest {
+  display: inline-block;
+  padding-block: 6px;
+  font-weight: 600;
+}
+
+.suggest:hover {
+  text-decoration-thickness: 2px;
 }
