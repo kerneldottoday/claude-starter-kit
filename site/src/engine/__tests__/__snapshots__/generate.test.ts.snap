@@ -1,0 +1,747 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildPrompt > analyst on mac is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Mac and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Analyst. You want answers from your numbers and files.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
+- Google Drive is connected: search it when I mention one of my documents.
+- When I ask a question about the world, search the web and always give me your sources as links.
+- For charts and dashboards, make a single HTML file I can open in my browser. No installs.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
+   - Not verified by Promptite yet: check the official docs first (https://github.com/anthropics/skills) and tell me if a step changed.
+   - Ask me to do this in Claude, then wait until I say "done": Type /plugin marketplace add anthropics/skills and press Enter.
+   - Ask me to do this in Claude, then wait until I say "done": Type /plugin install document-skills@anthropic-agent-skills and press Enter, then restart Claude.
+- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first chart page, made from one of my spreadsheets
+  2. A dashboard that updates from my files
+  3. My first PDF report
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;
+
+exports[`buildPrompt > analyst on windows is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Windows PC and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Analyst. You want answers from your numbers and files.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
+- Google Drive is connected: search it when I mention one of my documents.
+- When I ask a question about the world, search the web and always give me your sources as links.
+- For charts and dashboards, make a single HTML file I can open in my browser. No installs.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
+   - Not verified by Promptite yet: check the official docs first (https://github.com/anthropics/skills) and tell me if a step changed.
+   - Ask me to do this in Claude, then wait until I say "done": Type /plugin marketplace add anthropics/skills and press Enter.
+   - Ask me to do this in Claude, then wait until I say "done": Type /plugin install document-skills@anthropic-agent-skills and press Enter, then restart Claude.
+- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first chart page, made from one of my spreadsheets
+  2. A dashboard that updates from my files
+  3. My first PDF report
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;
+
+exports[`buildPrompt > automator on mac is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Mac and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Automator. You want the boring, repetitive stuff done for you.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- Gmail is connected. Never send an email without showing me the draft first.
+- Zapier is connected. Describe each automation in one line and ask before turning it on.
+- Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Gmail and click Connect. Log in and allow access. Then come back here and type /mcp to check that Gmail is listed.
+- Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan).
+   - Not verified by Promptite yet: check the official docs first (https://zapier.com/mcp) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Zapier and click Connect. Log in and allow access. Then come back here and type /mcp to check that Zapier is listed.
+- Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
+   - Not verified by Promptite yet: check the official docs first (https://code.claude.com/docs/en/chrome) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": Install the Claude in Chrome extension from the Chrome Web Store and log in.
+   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose to enable it.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first automation: a daily summary of my inbox
+  2. A browser task Claude does for me, with my permission
+  3. My personal organization system (a small app made just for me)
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;
+
+exports[`buildPrompt > automator on windows is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Windows PC and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Automator. You want the boring, repetitive stuff done for you.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- Gmail is connected. Never send an email without showing me the draft first.
+- Zapier is connected. Describe each automation in one line and ask before turning it on.
+- Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Gmail and click Connect. Log in and allow access. Then come back here and type /mcp to check that Gmail is listed.
+- Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan).
+   - Not verified by Promptite yet: check the official docs first (https://zapier.com/mcp) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Zapier and click Connect. Log in and allow access. Then come back here and type /mcp to check that Zapier is listed.
+- Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
+   - Not verified by Promptite yet: check the official docs first (https://code.claude.com/docs/en/chrome) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": Install the Claude in Chrome extension from the Chrome Web Store and log in.
+   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose to enable it.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first automation: a daily summary of my inbox
+  2. A browser task Claude does for me, with my permission
+  3. My personal organization system (a small app made just for me)
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;
+
+exports[`buildPrompt > builder on mac is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Mac and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Builder. You want to make websites and small apps.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- GitHub is set up (gh). Explain what a commit and a push are the first time we use them.
+- Vercel is connected: to put a website online, use GitHub + Vercel.
+- When I ask a question about the world, search the web and always give me your sources as links.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
+   - Not verified by Promptite yet: check the official docs first (https://cli.github.com/) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
+   - Ask me to do this in my web browser, then wait until I say "done": Download and install the GitHub CLI for Mac from cli.github.com (the .pkg file).
+   - Ask me to do this in a new terminal window, then wait until I say "done": Open a new terminal window, type gh auth login and follow the questions (choose GitHub.com, then log in with a browser).
+- Vercel: Put your website online with a real link, free for personal projects. Needs an account: Vercel (free Hobby plan, personal use).
+   - Not verified by Promptite yet: check the official docs first (https://vercel.com/docs/mcp/vercel-mcp) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
+   - Run this command yourself (ask me first): claude mcp add --transport http vercel https://mcp.vercel.com
+   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first website, online with a real link
+  2. A small app that solves one of my daily problems
+  3. My first PDF: a one-page presentation of my project
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;
+
+exports[`buildPrompt > builder on windows is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Windows PC and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Builder. You want to make websites and small apps.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- GitHub is set up (gh). Explain what a commit and a push are the first time we use them.
+- Vercel is connected: to put a website online, use GitHub + Vercel.
+- When I ask a question about the world, search the web and always give me your sources as links.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
+   - Not verified by Promptite yet: check the official docs first (https://cli.github.com/) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
+   - Run this command yourself (ask me first): winget install --id GitHub.cli -e --source winget
+   - Ask me to do this in a new terminal window, then wait until I say "done": Open a new terminal window, type gh auth login and follow the questions (choose GitHub.com, then log in with a browser).
+- Vercel: Put your website online with a real link, free for personal projects. Needs an account: Vercel (free Hobby plan, personal use).
+   - Not verified by Promptite yet: check the official docs first (https://vercel.com/docs/mcp/vercel-mcp) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
+   - Run this command yourself (ask me first): claude mcp add --transport http vercel https://mcp.vercel.com
+   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first website, online with a real link
+  2. A small app that solves one of my daily problems
+  3. My first PDF: a one-page presentation of my project
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;
+
+exports[`buildPrompt > organizer on mac is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Mac and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Organizer. You want your emails, calendar and lists under control.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- Gmail is connected. Never send an email without showing me the draft first.
+- Google Calendar is connected. Ask me before creating or changing an event.
+- Google Drive is connected: search it when I mention one of my documents.
+- Notion is connected. Ask me before deleting or moving a page.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Gmail and click Connect. Log in and allow access. Then come back here and type /mcp to check that Gmail is listed.
+- Google Calendar: See your week, find free time, plan events. Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Calendar and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Calendar is listed.
+- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+- Notion: Read and update your Notion pages and lists. Needs an account: Notion.
+   - Not verified by Promptite yet: check the official docs first (https://www.notion.com/help/notion-mcp) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Notion and click Connect. Log in and allow access. Then come back here and type /mcp to check that Notion is listed.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My weekly plan, made from my emails and my calendar
+  2. My personal organization system (a small app made just for me)
+  3. My first PDF: a tidy summary of my week
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;
+
+exports[`buildPrompt > organizer on windows is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Windows PC and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Organizer. You want your emails, calendar and lists under control.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- Gmail is connected. Never send an email without showing me the draft first.
+- Google Calendar is connected. Ask me before creating or changing an event.
+- Google Drive is connected: search it when I mention one of my documents.
+- Notion is connected. Ask me before deleting or moving a page.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Gmail and click Connect. Log in and allow access. Then come back here and type /mcp to check that Gmail is listed.
+- Google Calendar: See your week, find free time, plan events. Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Calendar and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Calendar is listed.
+- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+- Notion: Read and update your Notion pages and lists. Needs an account: Notion.
+   - Not verified by Promptite yet: check the official docs first (https://www.notion.com/help/notion-mcp) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Notion and click Connect. Log in and allow access. Then come back here and type /mcp to check that Notion is listed.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My weekly plan, made from my emails and my calendar
+  2. My personal organization system (a small app made just for me)
+  3. My first PDF: a tidy summary of my week
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;
+
+exports[`buildPrompt > writer on mac is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Mac and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Writer. You turn ideas into documents, posts and stories.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
+- Google Drive is connected: search it when I mention one of my documents.
+- When I ask a question about the world, search the web and always give me your sources as links.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
+   - Not verified by Promptite yet: check the official docs first (https://github.com/anthropics/skills) and tell me if a step changed.
+   - Ask me to do this in Claude, then wait until I say "done": Type /plugin marketplace add anthropics/skills and press Enter.
+   - Ask me to do this in Claude, then wait until I say "done": Type /plugin install document-skills@anthropic-agent-skills and press Enter, then restart Claude.
+- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first PDF: a nicely designed document made from my notes
+  2. A writing helper that keeps my style and my drafts organized
+  3. My first website to show my writing
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;
+
+exports[`buildPrompt > writer on windows is deterministic and complete 1`] = `
+"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+STEP 1 — Create this structure (don't touch anything outside this folder):
+  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/
+Write CLAUDE.md with exactly this content:
+---
+# My Claude — house rules (made with Promptite)
+
+## About me
+- I use a Windows PC and the Claude Pro plan.
+- I had never used a terminal before: explain every command in one simple sentence.
+- My profile: The Writer. You turn ideas into documents, posts and stories.
+- Read memory/me.md at the start of every session.
+
+## How to talk to me
+- Talk to me in English, plain and friendly. Explain technical words the first time.
+- Before doing something big, say what you're about to do in one line.
+- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.
+- Give me one clear recommendation, not ten options.
+
+## My projects
+- memory/INDEX.md = one line per project with its RESUME keyword.
+- memory/<project>.md = status, decisions, next step.
+- projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+
+## Magic words
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
+- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+
+## My tools
+- Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
+- memory/me.md holds my profile. Keep it up to date when you learn something important about me.
+- My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.
+- I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
+- Google Drive is connected: search it when I mention one of my documents.
+- When I ask a question about the world, search the web and always give me your sources as links.
+
+## Keep me safe and efficient
+- Stay in Manual mode: ask me before every action. Never suggest bypass mode.
+- If our conversation gets long, suggest: "save", then /clear, then RESUME.
+- If something could break my computer or cost money, stop and ask first.
+---
+
+STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+- Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
+   - Not verified by Promptite yet: check the official docs first (https://github.com/anthropics/skills) and tell me if a step changed.
+   - Ask me to do this in Claude, then wait until I say "done": Type /plugin marketplace add anthropics/skills and press Enter.
+   - Ask me to do this in Claude, then wait until I say "done": Type /plugin install document-skills@anthropic-agent-skills and press Enter, then restart Claude.
+- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Not verified by Promptite yet: check the official docs first (https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and tell me if a step changed.
+   - Ask me to do this in my web browser, then wait until I say "done": On claude.ai, open Settings → Connectors, find Google Drive and click Connect. Log in and allow access. Then come back here and type /mcp to check that Google Drive is listed.
+
+STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
+
+STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first PDF: a nicely designed document made from my notes
+  2. A writing helper that keeps my style and my drafts organized
+  3. My first website to show my writing
+
+STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+
+Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+`;

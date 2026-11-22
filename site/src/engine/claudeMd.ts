@@ -1,0 +1,65 @@
+import { normalizePicks } from "./selection";
+import type { Archetype, CatalogItem, Language, Profile } from "./types";
+
+export const LANGUAGE_NAMES: Readonly<Record<Language, string>> = {
+  en: "English",
+  fr: "French",
+  es: "Spanish",
+  de: "German",
+};
+
+function aboutMe(profile: Profile, archetypes: readonly Archetype[]): string {
+  const archetype = archetypes.find((a) => a.id === profile.archetype);
+  const lines = [
+    profile.name ? `- Call me ${profile.name}.` : null,
+    `- I use a ${profile.os === "mac" ? "Mac" : "Windows PC"} and the Claude ${profile.plan === "pro" ? "Pro" : "Max"} plan.`,
+    profile.level === "new"
+      ? "- I had never used a terminal before: explain every command in one simple sentence."
+      : "- I have used a terminal a few times: keep explanations short.",
+    archetype ? `- My profile: ${archetype.name}. ${archetype.tagline}` : null,
+    "- Read memory/me.md at the start of every session.",
+  ];
+  return lines.filter((l): l is string => l !== null).join("\n");
+}
+
+function safety(profile: Profile): string {
+  return profile.caution === "careful"
+    ? "- Stay in Manual mode: ask me before every action. Never suggest bypass mode."
+    : "- Start in Manual mode. After our first week, explain auto mode to me (Shift+Tab) and let me decide. Never suggest bypass mode.";
+}
+
+/** The CLAUDE.md written in the person's home base. Deterministic. */
+export function buildClaudeMd(profile: Profile, catalog: readonly CatalogItem[], archetypes: readonly Archetype[]): string {
+  const picks = normalizePicks(catalog, profile.picks, profile.os);
+  const tools = catalog.filter((i) => picks.includes(i.id)).map((i) => `- ${i.forClaude}`);
+  return [
+    "# My Claude — house rules (made with Promptite)",
+    "",
+    "## About me",
+    aboutMe(profile, archetypes),
+    "",
+    "## How to talk to me",
+    `- Talk to me in ${LANGUAGE_NAMES[profile.language]}, plain and friendly. Explain technical words the first time.`,
+    "- Before doing something big, say what you're about to do in one line.",
+    "- Never delete or overwrite a file without asking me. Prefer moving things to _trash/.",
+    "- Give me one clear recommendation, not ten options.",
+    "",
+    "## My projects",
+    "- memory/INDEX.md = one line per project with its RESUME keyword.",
+    "- memory/<project>.md = status, decisions, next step.",
+    "- projects/<project>/ = the actual files. inbox/ = where I drop files for you.",
+    "",
+    "## Magic words",
+    '- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.',
+    '- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.',
+    '- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.',
+    "",
+    "## My tools",
+    ...tools,
+    "",
+    "## Keep me safe and efficient",
+    safety(profile),
+    '- If our conversation gets long, suggest: "save", then /clear, then RESUME.',
+    "- If something could break my computer or cost money, stop and ask first.",
+  ].join("\n");
+}
