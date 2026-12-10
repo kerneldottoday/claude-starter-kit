@@ -19,7 +19,7 @@ describe("QUESTIONS", () => {
 
 describe("sanitizeName", () => {
   it("trims the name and keeps it when given", () => {
-    expect(sanitizeName("  Abby ")).toBe("Abby");
+    expect(sanitizeName("  Sam ")).toBe("Sam");
   });
 
   it("is null when empty", () => {

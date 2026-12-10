@@ -84,8 +84,8 @@ describe("buildClaudeMd", () => {
   });
 
   it("uses the name when given and the language", () => {
-    const md = buildClaudeMd(profileFor("writer", "mac", { name: "Abby", language: "fr" }), CATALOG, ARCHETYPES);
-    expect(md).toContain("Call me Abby.");
+    const md = buildClaudeMd(profileFor("writer", "mac", { name: "Sam", language: "fr" }), CATALOG, ARCHETYPES);
+    expect(md).toContain("Call me Sam.");
     expect(md).toContain("Talk to me in French");
   });
 
