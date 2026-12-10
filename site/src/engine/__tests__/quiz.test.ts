@@ -1,22 +1,14 @@
 import { CATALOG } from "../catalog";
 import { ARCHETYPES } from "../archetypes";
-import { QUESTIONS, scoreQuiz, type QuizAnswers } from "../quiz";
+import { initialPicks } from "../selection";
+import { QUESTIONS, sanitizeName, scoreQuiz, type QuizAnswers } from "../quiz";
 
-const base: QuizAnswers = {
-  os: "windows",
-  plan: "pro",
-  language: "en",
-  goals: ["write"],
-  tools: [],
-  level: "new",
-  caution: "careful",
-  name: "",
-};
+const base: QuizAnswers = { goals: ["write"], tools: [] };
+const score = (answers: QuizAnswers) => scoreQuiz(answers, CATALOG, ARCHETYPES, "windows");
 
 describe("QUESTIONS", () => {
-  it("has 8 questions max, each with a unique id", () => {
-    expect(QUESTIONS.length).toBeLessThanOrEqual(8);
-    expect(new Set(QUESTIONS.map((q) => q.id)).size).toBe(QUESTIONS.length);
+  it("only asks what step 1 of the page does not: two questions", () => {
+    expect(QUESTIONS.map((q) => q.id)).toEqual(["goals", "tools"]);
   });
 
   it("only adds items that exist in the catalog", () => {
@@ -25,23 +17,23 @@ describe("QUESTIONS", () => {
   });
 });
 
-describe("scoreQuiz", () => {
-  it("copies the simple answers into the profile", () => {
-    const p = scoreQuiz(base, CATALOG, ARCHETYPES);
-    expect(p).toMatchObject({ os: "windows", plan: "pro", language: "en", level: "new", caution: "careful" });
-    expect(p.name).toBeNull();
-  });
-
+describe("sanitizeName", () => {
   it("trims the name and keeps it when given", () => {
-    expect(scoreQuiz({ ...base, name: "  Abby " }, CATALOG, ARCHETYPES).name).toBe("Abby");
+    expect(sanitizeName("  Abby ")).toBe("Abby");
   });
 
-  it("caps the name length and strips anything that is not a letter, space, dot or dash", () => {
-    const p = scoreQuiz({ ...base, name: "Ab<script>by`rm -rf`" + "x".repeat(80) }, CATALOG, ARCHETYPES);
-    expect(p.name).not.toMatch(/[<>`]/);
-    expect((p.name ?? "").length).toBeLessThanOrEqual(40);
+  it("is null when empty", () => {
+    expect(sanitizeName("   ")).toBeNull();
   });
 
+  it("caps the length and strips anything that is not a letter, space, dot or dash", () => {
+    const name = sanitizeName("Ab<script>by`rm -rf`" + "x".repeat(80));
+    expect(name).not.toMatch(/[<>`]/);
+    expect((name ?? "").length).toBeLessThanOrEqual(40);
+  });
+});
+
+describe("scoreQuiz", () => {
   it.each([
     ["write", "writer"],
     ["organize", "organizer"],
@@ -49,26 +41,40 @@ describe("scoreQuiz", () => {
     ["data", "analyst"],
     ["automate", "automator"],
   ] as const)("goal %s alone gives archetype %s", (goal, archetype) => {
-    expect(scoreQuiz({ ...base, goals: [goal] }, CATALOG, ARCHETYPES).archetype).toBe(archetype);
+    expect(score({ ...base, goals: [goal] }).archetype).toBe(archetype);
   });
 
   it("breaks ties in archetype order (stable, deterministic)", () => {
-    const a = scoreQuiz({ ...base, goals: ["automate", "write"] }, CATALOG, ARCHETYPES);
-    const b = scoreQuiz({ ...base, goals: ["write", "automate"] }, CATALOG, ARCHETYPES);
+    const a = score({ ...base, goals: ["automate", "write"] });
+    const b = score({ ...base, goals: ["write", "automate"] });
     expect(a.archetype).toBe("writer");
     expect(b).toEqual(a);
   });
 
   it("defaults to organizer when no goal is chosen", () => {
-    expect(scoreQuiz({ ...base, goals: [] }, CATALOG, ARCHETYPES).archetype).toBe("organizer");
+    expect(score({ goals: [], tools: [] }).archetype).toBe("organizer");
   });
 
-  it("adds the tools the person already uses", () => {
-    const p = scoreQuiz({ ...base, tools: ["gmail", "notion"] }, CATALOG, ARCHETYPES);
-    expect(p.picks).toEqual(expect.arrayContaining(["gmail", "notion"]));
+  it("adds the services the person says they use", () => {
+    expect(score({ ...base, tools: ["gmail", "notion"] }).picks).toEqual(expect.arrayContaining(["gmail", "notion"]));
+  });
+
+  it("never ticks a mail, calendar or notes service the person did not name", () => {
+    const outlookOnly = score({ goals: ["organize"], tools: ["microsoft-365"] });
+    expect(outlookOnly.archetype).toBe("organizer");
+    expect(outlookOnly.picks).toContain("microsoft-365");
+    for (const id of ["gmail", "google-calendar", "google-drive", "notion"]) expect(outlookOnly.picks).not.toContain(id);
+  });
+
+  it("an organizer who names nothing gets the essentials only", () => {
+    expect(score({ goals: ["organize"], tools: [] }).picks).toEqual(initialPicks(CATALOG));
+  });
+
+  it("keeps the tools a goal needs even if the person has no account yet", () => {
+    expect(score({ goals: ["website"], tools: [] }).picks).toEqual(expect.arrayContaining(["github", "vercel"]));
   });
 
   it("rejects an unknown option value", () => {
-    expect(() => scoreQuiz({ ...base, tools: ["myspace"] }, CATALOG, ARCHETYPES)).toThrow(/unknown option/);
+    expect(() => score({ ...base, tools: ["myspace"] })).toThrow(/unknown option/);
   });
 });

@@ -6,7 +6,7 @@ interface Facet {
   readonly fill: string;
 }
 
-// Promptite is a mineral ("-ite"): a pink quartz point with a prompt for a face.
+// Startite is a mineral ("-ite"): a pink quartz point with a prompt for a face.
 // Light comes from the top left, so tones go light (top) → accent (front) → deep (bottom right).
 const FACETS: readonly Facet[] = [
   { points: "32,3 14,19 22,21", fill: "#ffb3cc" },

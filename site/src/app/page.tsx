@@ -1,9 +1,9 @@
 import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
+import { Hero, Verified } from "@/components/Hero";
 import { Configurator } from "@/components/Configurator";
 import { Understand } from "@/components/Understand";
 import { Promises } from "@/components/Promises";
-import { Why } from "@/components/Why";
+import { Ready, Why } from "@/components/Why";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -13,9 +13,11 @@ export default function Home() {
       <main>
         <Hero />
         <Configurator />
+        <Verified />
         <Understand />
         <Promises />
         <Why />
+        <Ready />
       </main>
       <Footer />
     </>

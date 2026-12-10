@@ -5,7 +5,7 @@ import { Mascot } from "@/components/Mascot";
 import styles from "./not-found.module.css";
 
 export const metadata: Metadata = {
-  title: "Page not found · Promptite",
+  title: "Page not found · Startite",
   robots: { index: false },
 };
 

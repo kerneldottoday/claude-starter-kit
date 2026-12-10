@@ -9,6 +9,14 @@ function parseDay(iso: string): number {
   return ms;
 }
 
+/** Oldest and latest check dates in the catalog. null when nothing was ever verified. */
+export function checkSpan(catalog: readonly CatalogItem[]): { readonly oldest: string; readonly latest: string } | null {
+  const dates = catalog.flatMap((i) => (i.verifiedAt ? [i.verifiedAt] : [])).sort();
+  const oldest = dates[0];
+  const latest = dates.at(-1);
+  return oldest !== undefined && latest !== undefined ? { oldest, latest } : null;
+}
+
 /** Ids of entries never verified, or verified more than `maxDays` before `today` (YYYY-MM-DD). */
 export function staleItems(catalog: readonly CatalogItem[], today: string, maxDays: number): readonly string[] {
   const now = parseDay(today);

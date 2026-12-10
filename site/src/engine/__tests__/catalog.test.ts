@@ -27,6 +27,21 @@ describe("catalog data", () => {
     for (const item of CATALOG) expect(item.source.startsWith("https://")).toBe(true);
   });
 
+  it("puts every claude.ai connector in the shared block: a name, no steps of its own", () => {
+    const connectors = CATALOG.filter((i) => i.kind === "connector");
+    expect(connectors.length).toBeGreaterThanOrEqual(4);
+    for (const c of connectors) {
+      expect(c.connector, c.id).toBeTruthy();
+      expect(c.setup, c.id).toEqual([]);
+    }
+  });
+
+  it("says what a tool changes outside the Claude folder whenever Claude runs a command for it", () => {
+    for (const item of CATALOG) {
+      if (item.setup.some((s) => s.by === "claude")) expect(item.outside, item.id).toBeTruthy();
+    }
+  });
+
   it("archetypes reference existing, non-locked items", () => {
     expect(() => validateArchetypes(ARCHETYPES, CATALOG)).not.toThrow();
     expect(ARCHETYPES).toHaveLength(5);
@@ -72,6 +87,24 @@ describe("validateCatalog", () => {
 
   it("rejects a non-builtin item without setup steps", () => {
     expect(() => validateCatalog([{ ...base, kind: "mcp" }], CATEGORIES)).toThrow(/x: no setup steps/);
+  });
+
+  it("rejects a connector without its claude.ai name, and a name on anything else", () => {
+    expect(() => validateCatalog([{ ...base, kind: "connector" }], CATEGORIES)).toThrow(/x: a connector needs its claude\.ai name/);
+    expect(() => validateCatalog([{ ...base, connector: "X" }], CATEGORIES)).toThrow(/only a connector has one/);
+  });
+
+  it("rejects a connector that brings its own setup steps", () => {
+    const bad: CatalogItem = { ...base, kind: "connector", connector: "X", setup: [{ by: "claude", run: "echo hi" }] };
+    expect(() => validateCatalog([bad], CATEGORIES)).toThrow(/connectors are set up together/);
+  });
+
+  it("accepts a connector with a name and no steps", () => {
+    expect(() => validateCatalog([{ ...base, kind: "connector", connector: "X" }], CATEGORIES)).not.toThrow();
+  });
+
+  it("rejects a control character hidden in a note", () => {
+    expect(() => validateCatalog([{ ...base, note: "beware" }], CATEGORIES)).toThrow(/control character/);
   });
 
   it("rejects a command containing a control character", () => {

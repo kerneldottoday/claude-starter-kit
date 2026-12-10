@@ -1,21 +1,69 @@
-/** Page copy (English v1). Facts checked against code.claude.com on 22/11/2026. */
+import { CONTACT_EMAIL, OFFICIAL } from "../site";
+
+/** Page copy (English v1). Facts rechecked against code.claude.com and support.claude.com on 09/12/2026. */
 
 export interface Card {
   readonly id: string;
   readonly title: string;
   readonly body: string;
+  /** An official page (or our mailbox) that says more. */
+  readonly link?: { readonly label: string; readonly href: string };
 }
 
 export const HERO = {
-  title: "Set up Claude for you in 5 minutes",
-  subtitle: "No code. No jargon. Just pick what you want and go.",
+  /** The two non-breaking spaces keep "in one prompt" on one line. */
+  title: "Set up Claude for you, in\u00a0one\u00a0prompt",
+  subtitle: "No code to write. Pick what you want, paste one prompt, and go.",
+  /** The small line above the title: who this page is for. */
+  eyebrow: "For your first day with Claude Code:",
+  /** The end of the title that gets the pink marker. Must be the title's last words. */
+  marked: "one prompt",
 } as const;
+
+/** The three steps, shown under the crystal once it is whole. Same words as the three sections below. */
+export const STEPS: readonly Card[] = [
+  {
+    id: "about",
+    title: "Tell us about you",
+    body: "Your computer, your language, how careful Claude should be. A few clicks.",
+  },
+  {
+    id: "pick",
+    title: "Pick what Claude does",
+    body: "Tick the tools you want. Each one is official and has a free option.",
+  },
+  {
+    id: "paste",
+    title: "Paste one prompt",
+    body: "Claude sets itself up, and explains each step in one line before doing it.",
+  },
+];
+
+/** Shown before step 1, so nobody finds out halfway that they can't finish. */
+export const BEFORE: readonly Card[] = [
+  {
+    id: "computer",
+    title: "A Mac or a Windows computer",
+    body: "Not a phone or a tablet. On a phone? Pick your options here, then send yourself the link.",
+  },
+  {
+    id: "plan",
+    title: "A paid Claude plan",
+    body: "Pro or above: the free plan doesn't include Claude Code.",
+    link: { label: "See the prices", href: OFFICIAL.pricing },
+  },
+  {
+    id: "time",
+    title: "Half an hour of quiet",
+    body: "Installing takes a few minutes. Then Claude asks you a few questions and sets things up while you watch.",
+  },
+];
 
 export const CARDS: readonly Card[] = [
   {
     id: "memory",
-    title: "Claude forgets. On purpose.",
-    body: "Each new session starts from a blank page. That keeps things fast and private, but it means Claude doesn't remember yesterday unless something tells it. Promptite gives it two things to read: your house rules and your project notes.",
+    title: "What Claude remembers",
+    body: "Each new session starts with an empty conversation. Claude Code keeps a few notes of its own, but it decides what goes in them. Startite adds two things you control: your house rules, and one small note per project, written when you type save.",
   },
   {
     id: "claude-md",
@@ -40,42 +88,68 @@ export const CARDS: readonly Card[] = [
   {
     id: "modes",
     title: "Who decides: you or Claude?",
-    body: "In Manual mode, Claude asks before every action. In auto mode, a safety checker reviews its actions for you. Press Shift+Tab to switch; the line under the prompt shows the mode. Promptite lets you choose, and never turns safety checks off.",
+    body: "In Manual mode, Claude asks before every action. In auto mode, a safety checker reviews its actions for you. Press Shift+Tab to switch; the line under the prompt shows the mode. Startite lets you choose, and never turns safety checks off.",
   },
 ];
 
 export const PROMISES: readonly string[] = [
   "use only official tools, each checked against its documentation, with the date",
   "let you choose Manual mode, where Claude asks before every action",
-  "keep everything in one Claude folder on your computer",
+  "keep your files, notes and projects in one Claude folder on your computer",
+  "say so each time a tool changes something outside that folder",
   "set up a save system so Claude remembers you",
-  "work the same on Mac and Windows",
+  "save your work before any outside tool is touched, so nothing is lost",
   "explain each step in one line before doing it",
   "tell you when a tool is not verified yet, and check its docs first",
-  "save you an afternoon of tutorials",
 ];
 
 /** The hero's "Honest by design" list. Kept out of PROMISES so nothing is said twice. */
 export const HONEST: readonly string[] = [
   "No account, no cookies, no tracking.",
   "Your answers never leave your browser.",
-  "Promptite never asks for an API key or a credit card.",
+  "Startite never asks for an API key or a credit card.",
 ];
 
 export const FAQ: readonly Card[] = [
   {
     id: "terminal",
     title: "The terminal scares me.",
-    body: "You'll paste two lines and press Enter. We show you exactly what you should see after each one. After that, you just talk to Claude in plain English.",
+    body: "You'll paste two or three lines and press Enter. For each one we tell you what you should see when it worked. After that, you just talk to Claude in plain English.",
+    link: { label: "Anthropic's own guide for first-time terminal users", href: OFFICIAL.terminalGuide },
+  },
+  {
+    id: "no-terminal",
+    title: "Can I do this without a terminal?",
+    body: "Yes. Anthropic also makes a desktop app for Claude Code, with windows and buttons. Startite's steps are written for the terminal version, the one this page installs.",
+    link: { label: "Get the desktop app from Anthropic", href: OFFICIAL.desktopApp },
   },
   {
     id: "safety",
     title: "Is it safe to let an AI touch my computer?",
-    body: "Claude works inside one folder, and you choose how careful it is. In Manual mode it asks before every action. Tools come from official sources only, and nothing is sent, bought or deleted without asking you.",
+    body: "Your files live in one Claude folder, and you choose how careful Claude is. In Manual mode it asks before every action. Tools come from official sources only, and nothing is sent, bought or deleted without asking you.",
+  },
+  {
+    id: "privacy",
+    title: "Where does my data go?",
+    body: "Startite receives nothing: this page runs in your browser. What you type in Claude goes to Anthropic, like in the Claude app. In your Claude privacy settings you choose whether it may be used to improve their models; that choice also changes how long it is kept.",
+    link: { label: "How Anthropic uses your data", href: OFFICIAL.dataUsage },
   },
   {
     id: "cost",
     title: "How much does it cost?",
-    body: "Promptite is free and open source. You need a Claude Pro plan or above, because the free plan doesn't include Claude Code. Every tool we suggest has a free option.",
+    body: "Startite is free and open source. You need a Claude Pro plan or above, because the free plan doesn't include Claude Code. Every tool we suggest has a free option.",
+    link: { label: "Claude plans and prices", href: OFFICIAL.pricing },
+  },
+  {
+    id: "undo",
+    title: "How do I undo all this?",
+    body: "Your Claude folder is a normal folder: delete it and your notes and projects are gone. Apps you connected (Gmail, Notion and the like) are disconnected from your Claude account settings. Claude Code itself has official uninstall steps.",
+    link: { label: "Uninstall Claude Code", href: OFFICIAL.uninstall },
+  },
+  {
+    id: "stuck",
+    title: "I'm stuck. Who can help?",
+    body: "First, tell Claude what you see on screen: it is good at explaining its own messages. If the install itself fails, step A of your result links to Anthropic's troubleshooting page. Still stuck? Write to us.",
+    link: { label: `Write to ${CONTACT_EMAIL}`, href: `mailto:${CONTACT_EMAIL}?subject=Stuck%20with%20Startite` },
   },
 ];

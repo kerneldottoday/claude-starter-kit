@@ -1,18 +1,18 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`buildPrompt > analyst on mac is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Mac and the Claude Pro plan.
@@ -30,6 +30,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -50,43 +51,73 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open the Terminal (Cmd + Space, type Terminal, Enter).
+2. Paste this line and press Enter: cd ~/Claude && claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
-   - Run this command yourself (ask me first): claude plugin install document-skills --marketplace anthropics/skills
-   - Ask me to do this in Claude, then wait until I say "done": Type /reload-plugins and press Enter, so the new skills load now.
-- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
   1. My first chart page, made from one of my spreadsheets
   2. A dashboard that updates from my files
   3. My first PDF report
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install document-skills --marketplace anthropics/skills
+- Connectors (Google Drive): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+   · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive, and log in to each one to allow access.
+   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
 
 exports[`buildPrompt > analyst on windows is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Windows PC and the Claude Pro plan.
@@ -104,6 +135,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -124,43 +156,73 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open PowerShell (Windows key, type PowerShell, Enter).
+2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
-   - Run this command yourself (ask me first): claude plugin install document-skills --marketplace anthropics/skills
-   - Ask me to do this in Claude, then wait until I say "done": Type /reload-plugins and press Enter, so the new skills load now.
-- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
   1. My first chart page, made from one of my spreadsheets
   2. A dashboard that updates from my files
   3. My first PDF report
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install document-skills --marketplace anthropics/skills
+- Connectors (Google Drive): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+   · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive, and log in to each one to allow access.
+   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
 
 exports[`buildPrompt > automator on mac is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Mac and the Claude Pro plan.
@@ -178,6 +240,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -197,45 +260,74 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open the Terminal (Cmd + Space, type Terminal, Enter).
+2. Paste this line and press Enter: cd ~/Claude && claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and log in to allow access. Then come back here and type /mcp: Gmail should be listed, marked as coming from claude.ai.
-- Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Zapier and log in to allow access. Then come back here and type /mcp: Zapier should be listed, marked as coming from claude.ai.
-- Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
-   - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
-   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose the option that turns Chrome on by default.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
-  1. My first automation: a daily summary of my inbox
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first automation: a summary of my inbox, whenever I ask
   2. A browser task Claude does for me, with my permission
   3. My personal organization system (a small app made just for me)
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- Connectors (Gmail and Zapier): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+   · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
+   · Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and Zapier, and log in to each one to allow access.
+   - Then ask me to type /mcp here: they should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+- Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
+   - Tell me first that this one changes something outside my Claude folder: an extension in my web browser.
+   - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
+   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose the option that turns Chrome on by default.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
 
 exports[`buildPrompt > automator on windows is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Windows PC and the Claude Pro plan.
@@ -253,6 +345,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -272,45 +365,74 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open PowerShell (Windows key, type PowerShell, Enter).
+2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and log in to allow access. Then come back here and type /mcp: Gmail should be listed, marked as coming from claude.ai.
-- Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Zapier and log in to allow access. Then come back here and type /mcp: Zapier should be listed, marked as coming from claude.ai.
-- Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
-   - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
-   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose the option that turns Chrome on by default.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
-  1. My first automation: a daily summary of my inbox
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+  1. My first automation: a summary of my inbox, whenever I ask
   2. A browser task Claude does for me, with my permission
   3. My personal organization system (a small app made just for me)
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- Connectors (Gmail and Zapier): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+   · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
+   · Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and Zapier, and log in to each one to allow access.
+   - Then ask me to type /mcp here: they should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+- Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
+   - Tell me first that this one changes something outside my Claude folder: an extension in my web browser.
+   - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
+   - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose the option that turns Chrome on by default.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
 
 exports[`buildPrompt > builder on mac is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Mac and the Claude Pro plan.
@@ -328,6 +450,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -347,46 +470,77 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open the Terminal (Cmd + Space, type Terminal, Enter).
+2. Paste this line and press Enter: cd ~/Claude && claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
-   - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
-   - Run this command yourself (ask me first): V=$(curl -fsSL https://api.github.com/repos/cli/cli/releases/latest | grep -m1 '"tag_name"' | cut -d'"' -f4 | tr -d v); A=$(uname -m | sed 's/x86_64/amd64/'); curl -fsSL -o /tmp/gh.zip "https://github.com/cli/cli/releases/download/v$V/gh_\${V}_macOS_\${A}.zip" && unzip -oq /tmp/gh.zip -d /tmp && mkdir -p ~/.local/bin && cp "/tmp/gh_\${V}_macOS_\${A}/bin/gh" ~/.local/bin/ && ~/.local/bin/gh --version
-   - Ask me to do this in a new terminal window, then wait until I say "done": Open a new terminal window, type gh auth login and follow the questions (choose GitHub.com, then log in with a browser).
-- Vercel: Put your website online with a real link, free for personal projects. Needs an account: Vercel (free Hobby plan, personal use).
-   - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
-   - Run this command yourself (ask me first): claude mcp add --transport http vercel https://mcp.vercel.com
-   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
   1. My first website, online with a real link
   2. A small app that solves one of my daily problems
   3. My first PDF: a one-page presentation of my project
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
+   - Tell me first that this one changes something outside my Claude folder: the GitHub program (gh), installed on my computer.
+   - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
+   - Run this command yourself (Claude Code will ask me to allow it): git --version
+   - Ask me to do this on my screen, then wait until I say "done": If a box offers to install the "command line developer tools", click Install and wait until it finishes: it gives your Mac git. If no box appeared, just say "done".
+   - Run this command yourself (Claude Code will ask me to allow it): V=$(curl -fsSL https://api.github.com/repos/cli/cli/releases/latest | grep -m1 '"tag_name"' | cut -d'"' -f4 | tr -d v); A=$(uname -m | sed 's/x86_64/amd64/'); curl -fsSL -o /tmp/gh.zip "https://github.com/cli/cli/releases/download/v$V/gh_\${V}_macOS_\${A}.zip" && unzip -oq /tmp/gh.zip -d /tmp && mkdir -p ~/.local/bin && cp "/tmp/gh_\${V}_macOS_\${A}/bin/gh" ~/.local/bin/ && ~/.local/bin/gh --version
+   - Ask me to do this in a new terminal window, then wait until I say "done": Paste this line and press Enter: gh auth login --hostname github.com --git-protocol https --web --clipboard   Press Enter again when it asks, then paste the code in the browser page that opens (it is already copied). If it asks anything else, press Enter to accept the suggested answer.
+- Vercel: Put your website online with a real link, free for personal projects. Needs an account: Vercel (free Hobby plan, personal use).
+   - Tell me first that this one changes something outside my Claude folder: one line in Claude Code's own settings.
+   - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
+   - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http vercel https://mcp.vercel.com
+   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
 
 exports[`buildPrompt > builder on windows is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Windows PC and the Claude Pro plan.
@@ -404,6 +558,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -423,46 +578,75 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open PowerShell (Windows key, type PowerShell, Enter).
+2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
-   - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
-   - Run this command yourself (ask me first): winget install --id GitHub.cli -e --source winget
-   - Ask me to do this in a new terminal window, then wait until I say "done": Open a new terminal window, type gh auth login and follow the questions (choose GitHub.com, then log in with a browser).
-- Vercel: Put your website online with a real link, free for personal projects. Needs an account: Vercel (free Hobby plan, personal use).
-   - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
-   - Run this command yourself (ask me first): claude mcp add --transport http vercel https://mcp.vercel.com
-   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
   1. My first website, online with a real link
   2. A small app that solves one of my daily problems
   3. My first PDF: a one-page presentation of my project
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
+   - Tell me first that this one changes something outside my Claude folder: the GitHub program (gh), installed on my computer.
+   - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
+   - Run this command yourself (Claude Code will ask me to allow it): winget install --id GitHub.cli -e --source winget
+   - Ask me to do this in a new terminal window, then wait until I say "done": Paste this line and press Enter: gh auth login --hostname github.com --git-protocol https --web --clipboard   Press Enter again when it asks, then paste the code in the browser page that opens (it is already copied). If it asks anything else, press Enter to accept the suggested answer.
+- Vercel: Put your website online with a real link, free for personal projects. Needs an account: Vercel (free Hobby plan, personal use).
+   - Tell me first that this one changes something outside my Claude folder: one line in Claude Code's own settings.
+   - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
+   - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http vercel https://mcp.vercel.com
+   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
 
 exports[`buildPrompt > organizer on mac is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Mac and the Claude Pro plan.
@@ -480,6 +664,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -500,47 +685,75 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open the Terminal (Cmd + Space, type Terminal, Enter).
+2. Paste this line and press Enter: cd ~/Claude && claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and log in to allow access. Then come back here and type /mcp: Gmail should be listed, marked as coming from claude.ai.
-- Google Calendar: See your week, find free time, plan events. Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Calendar and log in to allow access. Then come back here and type /mcp: Google Calendar should be listed, marked as coming from claude.ai.
-- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
-- Notion: Read and update your Notion pages and lists. Needs an account: Notion.
-   - Run this command yourself (ask me first): claude mcp add --transport http notion https://mcp.notion.com/mcp
-   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
   1. My weekly plan, made from my emails and my calendar
   2. My personal organization system (a small app made just for me)
   3. My first PDF: a tidy summary of my week
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- Connectors (Gmail, Google Calendar and Google Drive): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+   · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
+   · Google Calendar: See your week, find free time, plan events. Needs an account: Google.
+   · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail, Google Calendar and Google Drive, and log in to each one to allow access.
+   - Then ask me to type /mcp here: they should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+- Notion: Read and update your Notion pages and lists. Needs an account: Notion.
+   - Tell me first that this one changes something outside my Claude folder: one line in Claude Code's own settings.
+   - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http notion https://mcp.notion.com/mcp
+   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
 
 exports[`buildPrompt > organizer on windows is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Windows PC and the Claude Pro plan.
@@ -558,6 +771,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -578,47 +792,75 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open PowerShell (Windows key, type PowerShell, Enter).
+2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and log in to allow access. Then come back here and type /mcp: Gmail should be listed, marked as coming from claude.ai.
-- Google Calendar: See your week, find free time, plan events. Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Calendar and log in to allow access. Then come back here and type /mcp: Google Calendar should be listed, marked as coming from claude.ai.
-- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
-- Notion: Read and update your Notion pages and lists. Needs an account: Notion.
-   - Run this command yourself (ask me first): claude mcp add --transport http notion https://mcp.notion.com/mcp
-   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
   1. My weekly plan, made from my emails and my calendar
   2. My personal organization system (a small app made just for me)
   3. My first PDF: a tidy summary of my week
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- Connectors (Gmail, Google Calendar and Google Drive): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+   · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
+   · Google Calendar: See your week, find free time, plan events. Needs an account: Google.
+   · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail, Google Calendar and Google Drive, and log in to each one to allow access.
+   - Then ask me to type /mcp here: they should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+- Notion: Read and update your Notion pages and lists. Needs an account: Notion.
+   - Tell me first that this one changes something outside my Claude folder: one line in Claude Code's own settings.
+   - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http notion https://mcp.notion.com/mcp
+   - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
 
 exports[`buildPrompt > writer on mac is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Mac and the Claude Pro plan.
@@ -636,6 +878,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -655,43 +898,73 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open the Terminal (Cmd + Space, type Terminal, Enter).
+2. Paste this line and press Enter: cd ~/Claude && claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
-   - Run this command yourself (ask me first): claude plugin install document-skills --marketplace anthropics/skills
-   - Ask me to do this in Claude, then wait until I say "done": Type /reload-plugins and press Enter, so the new skills load now.
-- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
   1. My first PDF: a nicely designed document made from my notes
   2. A writing helper that keeps my style and my drafts organized
   3. My first website to show my writing
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install document-skills --marketplace anthropics/skills
+- Connectors (Google Drive): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+   · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive, and log in to each one to allow access.
+   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
 
 exports[`buildPrompt > writer on windows is deterministic and complete 1`] = `
-"Hi Claude. I'm a beginner and I set this up with Promptite. Please build my personal workspace in the current folder, step by step.
-Talk to me in English. Before each step, tell me in one line what you're about to do. Ask before creating files.
+"Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
+Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
-STEP 0 — Before anything else, ask me to press Shift+Tab once, then check with me that the line under the prompt says "⏸ manual mode on". From now on you ask me before acting.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
-STEP 1 — Create this structure (don't touch anything outside this folder):
-  CLAUDE.md, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
+STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
+  CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
 Write .claude/settings.json with exactly: { "permissions": { "defaultMode": "manual" } }
 Write CLAUDE.md with exactly this content:
 ---
-# My Claude — house rules (made with Promptite)
+# My Claude — house rules (made with Startite)
 
 ## About me
 - I use a Windows PC and the Claude Pro plan.
@@ -709,6 +982,7 @@ Write CLAUDE.md with exactly this content:
 - memory/INDEX.md = one line per project with its RESUME keyword.
 - memory/<project>.md = status, decisions, next step.
 - projects/<project>/ = the actual files. inbox/ = where I drop files for you.
+- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
@@ -728,26 +1002,56 @@ Write CLAUDE.md with exactly this content:
 - If our conversation gets long, suggest: "save", then /clear, then RESUME.
 - If something could break my computer or cost money, stop and ask first.
 ---
+Write START-HERE.txt with exactly this content:
+---
+START HERE: your Claude folder (made with Startite)
 
-STEP 2 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do:
+To come back another day:
+1. Open PowerShell (Windows key, type PowerShell, Enter).
+2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
+3. Type RESUME HOME-BASE and press Enter.
+
+Three words to remember:
+- save: Claude writes down where you are.
+- RESUME and a project name: Claude picks up where you stopped.
+- /clear: empties a long conversation. Type save first.
+
+What is in this folder:
+- CLAUDE.md: your house rules. Change them any time, or ask Claude to.
+- memory/: the notes Claude keeps about you and your projects.
+- projects/: your actual files.
+- inbox/: drop files here for Claude.
+- _trash/: nothing gets deleted, it goes here first.
+
+To leave Claude: type exit and press Enter.
+Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+---
+
+STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
-- Status bar: One line at the bottom that shows how much room and allowance you have left.
-   - Ask me to do this in Claude, then wait until I say "done": Type this line in Claude and press Enter: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
-- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
-   - Run this command yourself (ask me first): claude plugin install document-skills --marketplace anthropics/skills
-   - Ask me to do this in Claude, then wait until I say "done": Type /reload-plugins and press Enter, so the new skills load now.
-- Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive and log in to allow access. Then come back here and type /mcp: Google Drive should be listed, marked as coming from claude.ai.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+- Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
-STEP 3 — Get to know me: 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
-
-STEP 4 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
+STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
   1. My first PDF: a nicely designed document made from my notes
   2. A writing helper that keeps my style and my drafts organized
   3. My first website to show my writing
 
-STEP 5 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together.
+STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
-Finish by showing me the folder tree you created and which mission you recommend I start with, and why."
+STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
+- Status bar: One line at the bottom that shows how much room and allowance you have left.
+   - Tell me first that this one changes something outside my Claude folder: a small script and one setting in Claude Code's own folder, used by all my sessions.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
+- PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install document-skills --marketplace anthropics/skills
+- Connectors (Google Drive): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+   · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive, and log in to each one to allow access.
+   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+
+Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;

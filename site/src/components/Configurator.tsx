@@ -2,9 +2,11 @@
 
 import { useRef, useState } from "react";
 import { AboutYou } from "./AboutYou";
+import { BeforeStart } from "./BeforeStart";
 import { ToolPicker } from "./ToolPicker";
 import { Result } from "./Result";
 import { QuizDialog } from "./QuizDialog";
+import { SectionHead } from "./SectionHead";
 import { useConfigurator } from "./useConfigurator";
 import styles from "./Configurator.module.css";
 
@@ -22,16 +24,20 @@ export function Configurator() {
 
   return (
     <>
-      <section id="setup" className="section" aria-labelledby="step1">
+      <section id="setup" className="section" data-tone="blue" aria-labelledby="step1">
         <div className="wrap">
-          <h2 id="step1" className="section-title">
-            <span className="step-num">1.</span>Tell us about you
-          </h2>
-          <AboutYou settings={c.state.settings} onChange={c.setSetting} />
+          <SectionHead id="step1" badge="1" eyebrow="Step 1" title="Tell us about you." />
+          <BeforeStart device={c.device} shareUrl={c.shareUrl} />
+          {c.fromLink ? (
+            <p className={styles.fromLink} role="status">
+              <strong>These choices come from a link.</strong> Check them before you go on: your computer, then the boxes in step 2.
+            </p>
+          ) : null}
+          <AboutYou settings={c.state.settings} onPhone={c.device === "phone"} extras={c.extras} onChange={c.setSetting} />
           <p className={styles.quizHint}>
             Not sure what you need?{" "}
             <button type="button" className={styles.linkButton} onClick={() => setQuizOpen(true)}>
-              Take the 2-minute quiz <span aria-hidden="true">→</span>
+              Answer 2 questions <span aria-hidden="true">→</span>
             </button>{" "}
             and we tick the boxes for you.
           </p>
@@ -40,37 +46,32 @@ export function Configurator() {
 
       <section className="section" aria-labelledby="step2" ref={pickerRef}>
         <div className="wrap">
-          <h2 id="step2" className="section-title">
-            <span className="step-num">2.</span>Pick what you want Claude to do
-          </h2>
+          <SectionHead id="step2" badge="2" eyebrow="Step 2" title="Pick what you want Claude to do." />
           <ToolPicker os={c.state.settings.os} archetype={c.state.archetype} picks={c.profile.picks} onArchetype={c.chooseArchetype} onToggle={c.toggle} />
         </div>
       </section>
 
-      <section className={styles.step3} aria-labelledby="step3">
-        <div className={styles.band}>
-          <div className={`wrap ${styles.center}`}>
-            <h2 id="step3" className={`section-title ${styles.bandTitle}`}>
-              <span className="step-num">3.</span>Get your Promptite
-            </h2>
+      <section className="section" data-tone="green" aria-labelledby="step3">
+        <div className="wrap">
+          <SectionHead id="step3" badge="3" eyebrow="Step 3" title="Get your Startite." />
+          <div className={styles.go}>
             <button type="button" className={`btn-primary ${styles.bigCta}`} onClick={reveal} aria-expanded={revealed} aria-controls="result">
-              Get your Promptite
+              Show my prompt
             </button>
             <p className={styles.recap}>
               {c.profile.picks.length} tools · {c.state.settings.os === "mac" ? "Mac" : "Windows"} · works with Claude Pro, Max and Ultra
             </p>
           </div>
+          {revealed ? (
+            <div id="result" ref={resultRef} tabIndex={-1} className={styles.resultWrap}>
+              <Result profile={c.profile} prompt={c.prompt} summary={c.summary} device={c.device} shareUrl={c.shareUrl} />
+            </div>
+          ) : null}
         </div>
-        {revealed ? (
-          <div id="result" ref={resultRef} tabIndex={-1} className={styles.resultWrap}>
-            <Result profile={c.profile} prompt={c.prompt} summary={c.summary} />
-          </div>
-        ) : null}
       </section>
 
       <QuizDialog
         open={quizOpen}
-        initialOs={c.state.settings.os}
         onClose={() => setQuizOpen(false)}
         onDone={(answers) => {
           c.applyQuiz(answers);

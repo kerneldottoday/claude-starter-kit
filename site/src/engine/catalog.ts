@@ -1,8 +1,8 @@
 import type { CatalogItem, Category } from "./types";
 
 /**
- * The Promptite catalog: 20 entries max, official or vetted tools only, never an API key.
- * verifiedAt = date of the last manual check against the official docs (null = to verify in P2).
+ * The Startite catalog: 20 entries max, official or vetted tools only, never an API key.
+ * verifiedAt = date of the last manual check against the official docs (null = not verified yet).
  */
 
 export const CATEGORIES: readonly Category[] = [
@@ -20,17 +20,15 @@ export const CATEGORIES: readonly Category[] = [
 export const STATUSLINE_REQUEST =
   'Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.';
 
+/** The whole line the person pastes in Claude. The page shows it in its own Copy block. */
+export const STATUSLINE_COMMAND = `/statusline ${STATUSLINE_REQUEST}`;
+
 const BOTH = ["mac", "windows"] as const;
 
-/** claude.ai connectors show up in Claude Code automatically (code.claude.com/docs/en/mcp, checked 22/11/2026). */
-const CONNECTOR_STEP = (app: string) =>
-  ({
-    by: "you",
-    where: "browser",
-    action: `Go to claude.ai/customize/connectors, add ${app} and log in to allow access. Then come back here and type /mcp: ${app} should be listed, marked as coming from claude.ai.`,
-  }) as const;
-
-const TODAY = "2026-11-22";
+/** Checked against the official pages on 22/11/2026. */
+const NOV = "2026-11-22";
+/** Rechecked on 09/12/2026, with the Claude Code changelog read up to 2.1.340. */
+const DEC = "2026-12-09";
 
 /** Official gh binary for this Mac's chip, put next to claude in ~/.local/bin (the .pkg installer is unsigned). */
 const GH_MAC_SCRIPT =
@@ -46,7 +44,7 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: null,
     source: "https://code.claude.com/docs/en/memory",
-    verifiedAt: "2026-11-05",
+    verifiedAt: DEC,
     setup: [],
     forClaude: "Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. \"save\" and \"RESUME\" work as written above.",
     locked: true,
@@ -60,18 +58,19 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: null,
     source: "https://github.com/kerneldottoday/claude-starter-kit/blob/main/1-setup/1-IMPORT-FROM-CHATGPT.md",
-    verifiedAt: "2026-11-05",
+    verifiedAt: DEC,
     setup: [
       {
         by: "you",
         where: "claude",
         action:
-          'Paste the profile you got from ChatGPT or Gemini with the Promptite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.',
+          'Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.',
       },
     ],
     summary: "Asks for your ChatGPT memory (or you skip it)",
     forClaude: "memory/me.md holds my profile. Keep it up to date when you learn something important about me.",
     locked: true,
+    early: true,
   },
   {
     id: "status-bar",
@@ -82,11 +81,18 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: null,
     source: "https://code.claude.com/docs/en/statusline",
-    verifiedAt: "2026-11-05",
-    setup: [{ by: "you", where: "claude", action: `Type this line in Claude and press Enter: /statusline ${STATUSLINE_REQUEST}` }],
+    verifiedAt: DEC,
+    setup: [
+      {
+        by: "you",
+        where: "claude",
+        action: `Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: ${STATUSLINE_COMMAND}`,
+      },
+    ],
     summary: "Has you paste one line for your status bar",
     forClaude: 'My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.',
     locked: true,
+    outside: "a small script and one setting in Claude Code's own folder, used by all my sessions",
   },
   {
     id: "documents",
@@ -97,12 +103,11 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: null,
     source: "https://github.com/anthropics/skills",
-    verifiedAt: TODAY,
-    setup: [
-      { by: "claude", run: "claude plugin install document-skills --marketplace anthropics/skills" },
-      { by: "you", where: "claude", action: "Type /reload-plugins and press Enter, so the new skills load now." },
-    ],
+    verifiedAt: DEC,
+    setup: [{ by: "claude", run: "claude plugin install document-skills --marketplace anthropics/skills" }],
     forClaude: "I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.",
+    outside: "a plugin kept in Claude Code's own folder",
+    note: "Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.",
   },
   {
     id: "gmail",
@@ -113,8 +118,9 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: "Google",
     source: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-    verifiedAt: TODAY,
-    setup: [CONNECTOR_STEP("Gmail")],
+    verifiedAt: DEC,
+    connector: "Gmail",
+    setup: [],
     forClaude: "Gmail is connected. Never send an email without showing me the draft first.",
   },
   {
@@ -126,8 +132,9 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: "Google",
     source: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-    verifiedAt: TODAY,
-    setup: [CONNECTOR_STEP("Google Calendar")],
+    verifiedAt: DEC,
+    connector: "Google Calendar",
+    setup: [],
     forClaude: "Google Calendar is connected. Ask me before creating or changing an event.",
   },
   {
@@ -139,9 +146,24 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: "Google",
     source: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-    verifiedAt: TODAY,
-    setup: [CONNECTOR_STEP("Google Drive")],
+    verifiedAt: DEC,
+    connector: "Google Drive",
+    setup: [],
     forClaude: "Google Drive is connected: search it when I mention one of my documents.",
+  },
+  {
+    id: "microsoft-365",
+    name: "Outlook & OneDrive",
+    blurb: "Read your Outlook mail and calendar, and find your OneDrive files",
+    category: "organize",
+    kind: "connector",
+    os: BOTH,
+    needsAccount: "Microsoft",
+    source: "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365",
+    verifiedAt: DEC,
+    connector: "Microsoft 365",
+    setup: [],
+    forClaude: "Microsoft 365 is connected (Outlook mail and calendar, OneDrive). Never send an email or change an event without showing me first.",
   },
   {
     id: "notion",
@@ -152,12 +174,13 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: "Notion",
     source: "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-    verifiedAt: TODAY,
+    verifiedAt: DEC,
     setup: [
       { by: "claude", run: "claude mcp add --transport http notion https://mcp.notion.com/mcp" },
       { by: "you", where: "claude", action: "Type /mcp, choose notion and log in to Notion when the browser opens." },
     ],
     forClaude: "Notion is connected. Ask me before deleting or moving a page.",
+    outside: "one line in Claude Code's own settings",
   },
   {
     id: "github",
@@ -168,14 +191,28 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: "GitHub (free)",
     source: "https://github.com/cli/cli#installation",
-    verifiedAt: TODAY,
+    verifiedAt: DEC,
     setup: [
       { by: "you", where: "browser", action: "Create a free account on github.com if you don't have one." },
       { by: "claude", run: "winget install --id GitHub.cli -e --source winget", os: "windows" },
+      { by: "claude", run: "git --version", os: "mac" },
+      {
+        by: "you",
+        where: "screen",
+        os: "mac",
+        action:
+          'If a box offers to install the "command line developer tools", click Install and wait until it finishes: it gives your Mac git. If no box appeared, just say "done".',
+      },
       { by: "claude", run: GH_MAC_SCRIPT, os: "mac" },
-      { by: "you", where: "terminal", action: "Open a new terminal window, type gh auth login and follow the questions (choose GitHub.com, then log in with a browser)." },
+      {
+        by: "you",
+        where: "terminal",
+        action:
+          "Paste this line and press Enter: gh auth login --hostname github.com --git-protocol https --web --clipboard   Press Enter again when it asks, then paste the code in the browser page that opens (it is already copied). If it asks anything else, press Enter to accept the suggested answer.",
+      },
     ],
     forClaude: "GitHub is set up (gh). Explain what a commit and a push are the first time we use them.",
+    outside: "the GitHub program (gh), installed on my computer",
   },
   {
     id: "vercel",
@@ -186,13 +223,14 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: "Vercel (free Hobby plan, personal use)",
     source: "https://vercel.com/docs/agent-resources/vercel-mcp",
-    verifiedAt: TODAY,
+    verifiedAt: NOV,
     setup: [
       { by: "you", where: "browser", action: "Create a free Vercel account on vercel.com, using \"Continue with GitHub\"." },
       { by: "claude", run: "claude mcp add --transport http vercel https://mcp.vercel.com" },
       { by: "you", where: "claude", action: "Type /mcp, choose vercel and log in when the browser opens." },
     ],
     forClaude: "Vercel is connected: to put a website online, use GitHub + Vercel.",
+    outside: "one line in Claude Code's own settings",
   },
   {
     id: "web-research",
@@ -203,7 +241,7 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: null,
     source: "https://code.claude.com/docs/en/tools-reference",
-    verifiedAt: TODAY,
+    verifiedAt: NOV,
     setup: [],
     forClaude: "When I ask a question about the world, search the web and always give me your sources as links.",
   },
@@ -216,7 +254,7 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: null,
     source: "https://code.claude.com/docs/en/overview",
-    verifiedAt: TODAY,
+    verifiedAt: NOV,
     setup: [],
     forClaude: "For charts and dashboards, make a single HTML file I can open in my browser. No installs.",
   },
@@ -229,8 +267,9 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: "Canva",
     source: "https://www.canva.com/help/mcp-agent-setup/",
-    verifiedAt: TODAY,
-    setup: [CONNECTOR_STEP("Canva")],
+    verifiedAt: NOV,
+    connector: "Canva",
+    setup: [],
     forClaude: "Canva is connected: use it for visuals, posters and social posts.",
   },
   {
@@ -242,8 +281,9 @@ export const CATALOG: readonly CatalogItem[] = [
     os: BOTH,
     needsAccount: "Zapier (free plan: each action uses 2 tasks of the monthly quota)",
     source: "https://zapier.com/mcp",
-    verifiedAt: TODAY,
-    setup: [CONNECTOR_STEP("Zapier")],
+    verifiedAt: NOV,
+    connector: "Zapier",
+    setup: [],
     forClaude: "Zapier is connected. Describe each automation in one line and ask before turning it on.",
   },
   {
@@ -251,11 +291,11 @@ export const CATALOG: readonly CatalogItem[] = [
     name: "Claude in Chrome",
     blurb: "Let Claude click and fill forms in your browser, with your permission",
     category: "automate",
-    kind: "connector",
+    kind: "extension",
     os: BOTH,
     needsAccount: null,
     source: "https://code.claude.com/docs/en/chrome",
-    verifiedAt: TODAY,
+    verifiedAt: DEC,
     setup: [
       {
         by: "you",
@@ -266,5 +306,6 @@ export const CATALOG: readonly CatalogItem[] = [
       { by: "you", where: "claude", action: "Type /chrome and choose the option that turns Chrome on by default." },
     ],
     forClaude: "Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.",
+    outside: "an extension in my web browser",
   },
 ];

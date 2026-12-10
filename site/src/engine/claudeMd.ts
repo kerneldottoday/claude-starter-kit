@@ -35,7 +35,7 @@ export function buildClaudeMd(profile: Profile, catalog: readonly CatalogItem[],
   const picks = normalizePicks(catalog, profile.picks, profile.os);
   const tools = catalog.filter((i) => picks.includes(i.id)).map((i) => `- ${i.forClaude}`);
   return [
-    "# My Claude — house rules (made with Promptite)",
+    "# My Claude — house rules (made with Startite)",
     "",
     "## About me",
     aboutMe(profile, archetypes),
@@ -50,6 +50,7 @@ export function buildClaudeMd(profile: Profile, catalog: readonly CatalogItem[],
     "- memory/INDEX.md = one line per project with its RESUME keyword.",
     "- memory/<project>.md = status, decisions, next step.",
     "- projects/<project>/ = the actual files. inbox/ = where I drop files for you.",
+    "- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of \"save\".",
     "",
     "## Magic words",
     '- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.',

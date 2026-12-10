@@ -52,7 +52,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     tagline: "You want the boring, repetitive stuff done for you.",
     picks: ["gmail", "zapier", "claude-in-chrome"],
     missions: [
-      "My first automation: a daily summary of my inbox",
+      "My first automation: a summary of my inbox, whenever I ask",
       "A browser task Claude does for me, with my permission",
       "My personal organization system (a small app made just for me)",
     ],

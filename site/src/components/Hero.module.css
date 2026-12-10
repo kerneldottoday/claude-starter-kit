@@ -1,45 +1,65 @@
-.hero {
-  background:
-    radial-gradient(900px 380px at 12% 0%, rgba(255, 61, 127, 0.16), transparent 60%),
-    radial-gradient(700px 300px at 95% 100%, rgba(84, 120, 255, 0.14), transparent 60%),
-    var(--night);
-  color: #e7e9f3;
-  padding: 56px 0 0;
+/* The stage. Base rules = one still screen (reduced motion, or no WebGL). The pinned scene is added below. */
+.stage {
+  position: relative;
 }
 
-.top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 48px;
+.pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  padding: calc(var(--header) + 24px) 24px 56px;
+  overflow: clip;
 }
 
 .intro {
-  min-width: 0;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--header) - 80px);
+  text-align: center;
 }
 
-.mascot {
-  margin-bottom: 18px;
-  filter: drop-shadow(0 8px 18px rgba(255, 61, 127, 0.38));
+.canvas,
+.halo,
+.chevrons {
+  display: none;
+}
+
+.logo {
+  margin-bottom: 22px;
+  filter: drop-shadow(0 10px 24px rgba(255, 61, 127, 0.45));
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 20px);
 }
 
 .title {
-  font-size: clamp(40px, 5.4vw, 72px);
-  line-height: 1.02;
+  max-width: 15ch;
+  font-size: clamp(40px, 5.2vw, 68px);
+  line-height: 1.04;
   letter-spacing: -0.03em;
   font-weight: 750;
-  color: #fff;
   text-wrap: balance;
 }
 
-.subtitle {
-  margin: 16px 0 26px;
-  color: #b9bdd0;
-  font-size: clamp(17px, 1.6vw, 20px);
+/* The marker: a pink stroke under the last words, the letters stand on it. */
+.marked {
+  background: linear-gradient(transparent 68%, var(--accent) 68%, var(--accent) 93%, transparent 93%);
 }
 
-.cta {
-  text-decoration: none;
+.subtitle {
+  max-width: 34ch;
+  margin: 20px 0 30px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 20px);
+  text-wrap: balance;
 }
 
 .cta span {
@@ -51,86 +71,225 @@
   transform: translateY(3px);
 }
 
-.band {
+.captions {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 40px;
+  width: 100%;
+  max-width: calc(var(--max) - 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.captions strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.captions strong span {
+  color: var(--accent-ink);
+  font-family: var(--mono);
+}
+
+.captions p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage:not([data-live="off"]) {
+    height: 220svh;
+  }
+
+  .stage:not([data-live="off"]) .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    justify-content: center;
+    padding-bottom: 24px;
+  }
+
+  .stage:not([data-live="off"]) .intro {
+    min-height: 0;
+    opacity: calc(1 - clamp(0, (var(--p, 0) - 0.03) / 0.17, 1));
+    transform: translateY(calc(var(--p, 0) * -140px));
+  }
+
+  /* Once it has faded, the button must not be reachable by keyboard. */
+  .stage[data-far] .intro {
+    visibility: hidden;
+  }
+
+  .stage:not([data-live="off"]) .logo {
+    display: none;
+  }
+
+  .stage:not([data-live="off"]) .canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .stage[data-live="on"] .canvas {
+    opacity: 1;
+  }
+
+  .stage:not([data-live="off"]) .halo {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(900px, 120vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(122, 86, 255, 0.34), rgba(255, 61, 127, 0.1) 48%, transparent 72%);
+    opacity: clamp(0, calc((var(--p, 0) - 0.42) / 0.3), 1);
+  }
+
+  .stage:not([data-live="off"]) .captions {
+    position: absolute;
+    left: 50%;
+    bottom: 7svh;
+    width: calc(100% - 48px);
+    translate: -50% 0;
+    opacity: clamp(0, calc((var(--p, 0) - 0.62) / 0.2), 1);
+    transform: translateY(calc((1 - clamp(0, calc((var(--p, 0) - 0.62) / 0.2), 1)) * 28px));
+  }
+
+  .stage:not([data-live="off"]) .chevrons {
+    display: block;
+    margin-top: 44px;
+    color: rgba(255, 255, 255, 0.4);
+    animation: nudge 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+.statement {
+  margin: 0 auto;
+  padding-top: 72px;
+  padding-bottom: 96px;
+  text-align: center;
+  color: var(--muted);
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.statement strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* "Honest by design": words on the left, a Claude window on the right. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 48px;
-  margin-top: 52px;
-  padding-top: 32px;
-  padding-bottom: 48px;
-  border-top: 1px solid var(--night-line);
+  align-items: start;
 }
 
-.colTitle {
-  font-size: 19px;
-  color: #fff;
-  font-weight: 650;
-  margin-bottom: 8px;
-}
-
-.colText {
-  color: #b9bdd0;
-  margin: 0 0 14px;
+.lead {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 18px;
 }
 
 .feed {
   list-style: none;
-  margin: 0;
+  margin: 0 0 26px;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px 24px;
+  gap: 14px 24px;
 }
 
 .feed li {
   display: flex;
   flex-direction: column;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .feed span {
-  color: #8a8fa6;
-  font-size: 12.5px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .honest {
   margin: 0;
-  padding-left: 18px;
+  padding: 22px 0 0 18px;
+  border-top: 1px solid var(--line);
   display: grid;
   gap: 10px;
-  color: #d6d9e6;
+  color: var(--text);
+  font-size: 17px;
 }
 
 .honest a {
-  color: #ff8db3;
   padding-block: 4px;
 }
 
 .honest a:hover {
-  color: #fff;
   text-decoration-thickness: 2px;
 }
 
 @media (max-width: 960px) {
-  .top,
-  .band {
+  .split {
     grid-template-columns: 1fr;
     gap: 32px;
   }
 }
 
+@media (max-width: 760px) {
+  .captions {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .captions strong {
+    font-size: 18px;
+  }
+
+  .captions p {
+    margin-top: 2px;
+    font-size: 14px;
+  }
+
+  .statement {
+    padding-top: 48px;
+    padding-bottom: 64px;
+  }
+}
+
 @media (max-width: 480px) {
-  .hero {
-    padding-top: 36px;
-  }
-
-  .mascot {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 12px;
-  }
-
   .feed {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 620px) {
+  .captions p {
+    display: none;
   }
 }

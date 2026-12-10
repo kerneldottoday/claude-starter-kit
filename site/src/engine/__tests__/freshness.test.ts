@@ -1,10 +1,10 @@
 import { CATALOG } from "../catalog";
-import { staleItems } from "../freshness";
+import { checkSpan, staleItems } from "../freshness";
 import { MEMORY_IMPORT_PROMPT } from "../memoryPrompt";
 
 describe("staleItems", () => {
   it("every catalog entry is verified and fresh (90 days) as of the last check", () => {
-    expect(staleItems(CATALOG, "2026-11-22", 90)).toEqual([]);
+    expect(staleItems(CATALOG, "2026-12-09", 90)).toEqual([]);
   });
 
   it("flags entries older than maxDays", () => {
@@ -19,6 +19,19 @@ describe("staleItems", () => {
 
   it("rejects a malformed date", () => {
     expect(() => staleItems(CATALOG, "22/11/2026", 90)).toThrow(/invalid date/);
+  });
+});
+
+describe("checkSpan", () => {
+  it("gives the oldest and the latest check, so the page never shows only the flattering date", () => {
+    const span = checkSpan(CATALOG);
+    const dates = CATALOG.flatMap((i) => (i.verifiedAt ? [i.verifiedAt] : [])).sort();
+    expect(span).toEqual({ oldest: dates[0], latest: dates.at(-1) });
+    expect((span?.oldest ?? "") <= (span?.latest ?? "")).toBe(true);
+  });
+
+  it("is null when nothing was ever verified", () => {
+    expect(checkSpan(CATALOG.map((i) => ({ ...i, verifiedAt: null })))).toBeNull();
   });
 });
 

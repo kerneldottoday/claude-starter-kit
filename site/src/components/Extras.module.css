@@ -1,0 +1,138 @@
+/* Before you start */
+.before {
+  display: block;
+  margin-bottom: 40px;
+  padding: 22px 26px;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+}
+
+.beforeTitle {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.beforeList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 32px;
+}
+
+.beforeList li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.beforeList span {
+  color: var(--muted);
+}
+
+.phone {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+
+/* Link to this setup */
+.send p {
+  margin: 4px 0 10px;
+}
+
+.sendRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.sendInput {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: 13px var(--mono);
+  color: #fff;
+  background: #070b13;
+}
+
+.sendMail {
+  display: inline-block;
+  padding-block: 8px;
+  font-weight: 600;
+}
+
+/* Says what happened after "Copy the link". Empty most of the time, so it takes no room. */
+.send .sendNote {
+  margin: 8px 0 0;
+  color: var(--wait);
+  font-size: 14px;
+}
+
+.send .sendNote:empty {
+  margin: 0;
+}
+
+/* Step 1 — the two fields most people can leave alone */
+.more {
+  grid-column: 1 / -1;
+}
+
+.more summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: 6px;
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.more summary:hover {
+  color: #fff;
+}
+
+.moreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 32px;
+  margin-top: 16px;
+}
+
+/* Result — what you should see, and where to get help */
+.expect {
+  margin: 10px 0 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--ok);
+}
+
+.expect span {
+  display: block;
+  font: 500 11.5px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.help {
+  margin: 20px 0 0;
+  color: var(--muted);
+}
+
+/* FAQ — the official page that says more */
+.faqLink {
+  display: inline-block;
+  padding-block: 6px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .beforeList,
+  .moreGrid {
+    grid-template-columns: 1fr;
+  }
+}

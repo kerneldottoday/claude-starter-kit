@@ -13,9 +13,9 @@ export function Header() {
         Skip to the setup
       </a>
       <div className={`wrap ${styles.inner}`}>
-        <a href="/" className={styles.brand} aria-label="Promptite, home">
+        <a href="/" className={styles.brand} aria-label="Startite, home">
           <Logo />
-          <span>Promptite</span>
+          <span>Startite</span>
         </a>
         <nav aria-label="Main" className={styles.nav}>
           <a href="/#understand">How it works</a>

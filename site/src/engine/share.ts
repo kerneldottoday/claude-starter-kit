@@ -1,0 +1,72 @@
+import { normalizePicks } from "./selection";
+import type { Archetype, CatalogItem, Os, Shareable } from "./types";
+
+/**
+ * A setup written in the page address, after the "#". That part of an address is never sent
+ * to a server, so "your answers never leave your browser" stays true. The name is not included.
+ */
+export const SHARE_PREFIX = "#my?";
+
+const OSES = ["mac", "windows"] as const;
+const PLANS = ["pro", "max", "ultra"] as const;
+const LANGUAGES = ["en", "fr", "es", "de"] as const;
+const LEVELS = ["new", "some"] as const;
+const CAUTIONS = ["careful", "relaxed"] as const;
+
+function oneOf<T extends string>(value: string | null, allowed: readonly T[], fallback: T): T {
+  return allowed.find((a) => a === value) ?? fallback;
+}
+
+function paramsOf(hash: string): URLSearchParams | null {
+  return hash.startsWith(SHARE_PREFIX) ? new URLSearchParams(hash.slice(SHARE_PREFIX.length)) : null;
+}
+
+/** The computer a link names, or null: no link, no "os", or a value we don't know. */
+export function sharedOs(hash: string): Os | null {
+  const value = paramsOf(hash)?.get("os");
+  return OSES.find((o) => o === value) ?? null;
+}
+
+/**
+ * "#my?os=mac&plan=pro&lang=fr&level=new&mode=careful&profile=organizer&tools=gmail.notion"
+ * `osKnown` false = leave the computer out: a link made on a phone must not force a guess on the computer that opens it.
+ */
+export function encodeShare(state: Shareable, catalog: readonly CatalogItem[], osKnown = true): string {
+  const params = new URLSearchParams({
+    ...(osKnown ? { os: state.os } : {}),
+    plan: state.plan,
+    lang: state.language,
+    level: state.level,
+    mode: state.caution,
+  });
+  if (state.archetype) params.set("profile", state.archetype);
+  const tools = catalog.filter((i) => !i.locked && state.picks.includes(i.id)).map((i) => i.id);
+  if (tools.length > 0) params.set("tools", tools.join("."));
+  return `${SHARE_PREFIX}${params.toString()}`;
+}
+
+/**
+ * Reads a setup back from the address. null = this is not a setup link (a plain anchor, or nothing).
+ * Anything unknown or malformed falls back to `fallback`, field by field: a link never breaks the page.
+ */
+export function decodeShare(
+  hash: string,
+  catalog: readonly CatalogItem[],
+  archetypes: readonly Archetype[],
+  fallback: Shareable,
+): Shareable | null {
+  const params = paramsOf(hash);
+  if (!params) return null;
+  const os = sharedOs(hash) ?? fallback.os;
+  const known = new Set(catalog.map((i) => i.id));
+  const tools = (params.get("tools") ?? "").split(".").filter((id) => known.has(id));
+  return {
+    os,
+    plan: oneOf(params.get("plan"), PLANS, fallback.plan),
+    language: oneOf(params.get("lang"), LANGUAGES, fallback.language),
+    level: oneOf(params.get("level"), LEVELS, fallback.level),
+    caution: oneOf(params.get("mode"), CAUTIONS, fallback.caution),
+    archetype: archetypes.find((a) => a.id === params.get("profile"))?.id ?? null,
+    picks: normalizePicks(catalog, tools, os),
+  };
+}

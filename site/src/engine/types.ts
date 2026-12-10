@@ -1,4 +1,4 @@
-/** Shared types for the Promptite engine. Pure data, no logic. */
+/** Shared types for the Startite engine. Pure data, no logic. */
 
 export type Os = "mac" | "windows";
 export type Plan = "pro" | "max" | "ultra";
@@ -23,7 +23,7 @@ export type SetupStep =
   | { readonly by: "claude"; readonly run: string; readonly os?: Os }
   | {
       readonly by: "you";
-      readonly where: "claude" | "browser" | "terminal";
+      readonly where: "claude" | "browser" | "terminal" | "screen";
       readonly action: string;
       readonly os?: Os;
     };
@@ -33,7 +33,7 @@ export interface CatalogItem {
   readonly name: string;
   readonly blurb: string;
   readonly category: CategoryId;
-  readonly kind: "builtin" | "connector" | "mcp" | "skill" | "cli";
+  readonly kind: "builtin" | "connector" | "mcp" | "skill" | "cli" | "extension";
   readonly os: readonly Os[];
   /** Account the person needs, e.g. "GitHub (free)". null = none. */
   readonly needsAccount: string | null;
@@ -47,6 +47,14 @@ export interface CatalogItem {
   readonly summary?: string;
   /** Always included, cannot be unticked. */
   readonly locked?: boolean;
+  /** Name in claude.ai's connector list. All connectors are added in one trip to the browser. */
+  readonly connector?: string;
+  /** Set up before the first save. Everything else waits until the work is saved. */
+  readonly early?: boolean;
+  /** What this tool changes outside the Claude folder. Claude says it before starting. */
+  readonly outside?: string;
+  /** One extra instruction for Claude, given before the steps. */
+  readonly note?: string;
 }
 
 export interface Category {
@@ -78,5 +86,18 @@ export interface InstallStep {
   readonly title: string;
   readonly command: string | null;
   readonly note: string;
+  /** What the person sees when the step worked. */
+  readonly expect: string;
   readonly optional: boolean;
+}
+
+/** The part of the page state that fits in a link. The name is left out on purpose. */
+export interface Shareable {
+  readonly os: Os;
+  readonly plan: Plan;
+  readonly language: Language;
+  readonly level: Level;
+  readonly caution: Caution;
+  readonly archetype: ArchetypeId | null;
+  readonly picks: readonly string[];
 }

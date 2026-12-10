@@ -1,19 +1,27 @@
+/* Fixed over the page, like a ship's window: no bar, only a fade so the links stay readable over the content. */
 .header {
-  position: relative;
-  background: var(--night);
-  border-bottom: 1px solid var(--night-line);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: var(--header);
+  background: linear-gradient(var(--night) 58%, rgba(10, 15, 25, 0.9) 78%, transparent);
+  pointer-events: none;
+}
+
+.header a {
+  pointer-events: auto;
 }
 
 .skip {
   position: absolute;
   left: 16px;
-  top: -60px;
+  top: -80px;
   z-index: 10;
   background: var(--accent);
   color: var(--night);
   font-weight: 650;
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   text-decoration: none;
 }
 
@@ -26,18 +34,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 60px;
+  height: var(--header);
+  max-width: none;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #fff;
+  color: var(--accent);
   text-decoration: none;
-  font-weight: 650;
-  font-size: 20px;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.brand:hover {
+  color: var(--accent);
 }
 
 .brand svg {
@@ -56,11 +69,12 @@
 
 .nav a {
   position: relative;
-  color: #b9bdd0;
+  color: var(--muted);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 16px;
   padding-block: 8px;
   white-space: nowrap;
+  transition: color 0.15s ease;
 }
 
 .nav a::after {
@@ -87,11 +101,15 @@
 
 @media (max-width: 640px) {
   .nav {
-    gap: 12px;
+    gap: 14px;
+  }
+
+  .nav a {
+    font-size: 14px;
   }
 
   .brand {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .nav .wide {

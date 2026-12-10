@@ -1,6 +1,6 @@
-import { CARDS, FAQ, HERO, HONEST, PROMISES } from "../content";
+import { BEFORE, CARDS, FAQ, HERO, HONEST, PROMISES } from "../content";
 
-const allText = JSON.stringify({ CARDS, FAQ, HERO, HONEST, PROMISES });
+const allText = JSON.stringify({ BEFORE, CARDS, FAQ, HERO, HONEST, PROMISES });
 
 describe("page content", () => {
   it("has the 6 'understand it' cards, short enough to read in 20 seconds", () => {
@@ -8,8 +8,23 @@ describe("page content", () => {
     for (const c of CARDS) expect(c.body.length).toBeLessThanOrEqual(420);
   });
 
-  it("answers the 3 objections", () => {
-    expect(FAQ.map((f) => f.id)).toEqual(["terminal", "safety", "cost"]);
+  it("answers the objections a beginner really has, help and undo included", () => {
+    expect(FAQ.map((f) => f.id)).toEqual(["terminal", "no-terminal", "safety", "privacy", "cost", "undo", "stuck"]);
+  });
+
+  it("says what you need before you start: a computer, a paid plan, some time", () => {
+    expect(BEFORE.map((b) => b.id)).toEqual(["computer", "plan", "time"]);
+  });
+
+  it("links only to https pages or to our mailbox", () => {
+    for (const card of [...BEFORE, ...FAQ]) {
+      if (card.link) expect(card.link.href, card.id).toMatch(/^(https:\/\/|mailto:)/);
+    }
+  });
+
+  it("no longer promises a time, zero jargon or that nothing leaves the folder", () => {
+    expect(allText).not.toMatch(/5 minutes|no jargon/i);
+    expect(allText).not.toMatch(/keep everything in one/i);
   });
 
   it("only promises what the engine actually does", () => {
@@ -20,7 +35,7 @@ describe("page content", () => {
     expect(allText).not.toMatch(/guarantee|100% safe|never fails/i);
   });
 
-  it("never says the same promise twice (hero vs 'Promptite will')", () => {
+  it("never says the same promise twice (hero vs 'Startite will')", () => {
     const words = (t: string) => new Set(t.toLowerCase().match(/[a-z]{5,}/g) ?? []);
     for (const h of HONEST) {
       for (const p of PROMISES) {

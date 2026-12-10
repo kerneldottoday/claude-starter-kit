@@ -1,11 +1,11 @@
 .window {
   margin: 0;
-  background: #0a0b12;
+  background: #070b13;
   border: 1px solid var(--night-line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 61, 127, 0.08);
-  max-width: 560px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 70px rgba(255, 61, 127, 0.12);
+  max-width: 600px;
   width: 100%;
   justify-self: end;
 }
@@ -15,7 +15,7 @@
   align-items: center;
   gap: 6px;
   padding: 9px 12px;
-  background: var(--night-2);
+  background: rgba(255, 255, 255, 0.04);
   border-bottom: 1px solid var(--night-line);
 }
 

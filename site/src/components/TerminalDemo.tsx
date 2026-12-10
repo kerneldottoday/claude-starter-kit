@@ -7,7 +7,7 @@ import styles from "./TerminalDemo.module.css";
 
 const EXAMPLE = ARCHETYPES.find((a) => a.id === "organizer");
 const ROW_IDS = ["home-base", "status-bar", ...(EXAMPLE?.picks ?? [])];
-/** The demo plays a real profile from the catalog, so it never shows a tool Promptite doesn't set up. */
+/** The demo plays a real profile from the catalog, so it never shows a tool Startite doesn't set up. */
 const ROWS = ROW_IDS.flatMap((id) => CATALOG.find((i) => i.id === id)?.name ?? []);
 const TICK_MS = 900;
 
@@ -40,7 +40,7 @@ export function TerminalDemo() {
       </div>
       <div className={styles.body}>
         <p className={styles.line}>
-          <span className={styles.prompt}>&gt;</span> Hi Claude. I set this up with Promptite…
+          <span className={styles.prompt}>&gt;</span> Hi Claude. I set this up with Startite…
         </p>
         <div className={styles.progress} aria-hidden="true">
           <span style={{ width: `${(done / ROWS.length) * 100}%` }} />

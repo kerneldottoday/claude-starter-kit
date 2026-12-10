@@ -1,35 +1,68 @@
-import { installSteps } from "@/engine/install";
+import { STATUSLINE_COMMAND } from "@/engine/catalog";
+import type { Device } from "@/engine/device";
+import { installSteps, returnCommand } from "@/engine/install";
 import { MEMORY_IMPORT_PROMPT } from "@/engine/memoryPrompt";
-import type { Profile } from "@/engine/types";
+import type { InstallStep, Profile } from "@/engine/types";
+import { CONTACT_EMAIL, OFFICIAL } from "@/site";
+import { SendLink } from "./BeforeStart";
 import { CopyBlock } from "./CopyBlock";
 import styles from "./Configurator.module.css";
+import extras from "./Extras.module.css";
 
 interface ResultProps {
   readonly profile: Profile;
   readonly prompt: string;
   readonly summary: readonly string[];
+  readonly device: Device;
+  readonly shareUrl: string;
 }
 
-export function Result({ profile, prompt, summary }: ResultProps) {
-  const steps = installSteps(profile.os);
+interface InstallProps {
+  readonly steps: readonly InstallStep[];
+  readonly shell: string;
+}
+
+function Install({ steps, shell }: InstallProps) {
+  return (
+    <article className={styles.part}>
+      <h3 className={styles.partTitle}>
+        <span className="step-num">A</span>Install Claude Code
+      </h3>
+      <ol className={styles.install}>
+        {steps.map((s) => (
+          <li key={s.title} className={s.optional ? styles.optional : undefined}>
+            <strong>{s.title}</strong>
+            {s.optional ? <span className={styles.badge}>optional</span> : null}
+            <p className="muted">{s.note}</p>
+            {s.command ? <CopyBlock label={shell} text={s.command} /> : null}
+            <p className={extras.expect}>
+              <span>You should see</span>
+              {s.expect}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p className={extras.help}>
+        Something looks different? Read Anthropic&apos;s <a href={OFFICIAL.terminalGuide}>terminal guide for beginners</a> and its{" "}
+        <a href={OFFICIAL.troubleshoot}>install troubleshooting</a>, or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+    </article>
+  );
+}
+
+export function Result({ profile, prompt, summary, device, shareUrl }: ResultProps) {
+  const steps = installSteps(profile.os, profile.picks.includes("github"));
   const shell = profile.os === "mac" ? "Terminal" : "PowerShell";
   return (
-    <div className={`wrap ${styles.result}`}>
-      <article className={styles.part}>
-        <h3 className={styles.partTitle}>
-          <span className="step-num">A</span>Install Claude Code
-        </h3>
-        <ol className={styles.install}>
-          {steps.map((s) => (
-            <li key={s.title} className={s.optional ? styles.optional : undefined}>
-              <strong>{s.title}</strong>
-              {s.optional ? <span className={styles.badge}>optional</span> : null}
-              <p className="muted">{s.note}</p>
-              {s.command ? <CopyBlock label={shell} text={s.command} /> : null}
-            </li>
-          ))}
-        </ol>
-      </article>
+    <div className={styles.result}>
+      {device === "phone" ? (
+        <article className={styles.part}>
+          <h3 className={styles.partTitle}>First, send this to your computer</h3>
+          <SendLink url={shareUrl} lead="The steps below are done on your computer. This link reopens the page there, with your choices." />
+        </article>
+      ) : null}
+
+      <Install steps={steps} shell={shell} />
 
       <article className={styles.part}>
         <h3 className={styles.partTitle}>
@@ -49,6 +82,16 @@ export function Result({ profile, prompt, summary }: ResultProps) {
         <CopyBlock label="Claude Code" text={prompt} tall />
       </article>
 
+      {profile.picks.includes("status-bar") ? (
+        <article className={styles.part}>
+          <h3 className={styles.partTitle}>
+            <span className="step-num">D</span>Later: your status bar line
+          </h3>
+          <p>Leave this page open. Near the end, Claude asks you for this line: come back here, copy it and paste it into Claude.</p>
+          <CopyBlock label="Claude Code" text={STATUSLINE_COMMAND} />
+        </article>
+      ) : null}
+
       <article className={styles.part}>
         <h3 className={styles.partTitle}>What Claude will do</h3>
         <ol className={styles.summary}>
@@ -56,7 +99,16 @@ export function Result({ profile, prompt, summary }: ResultProps) {
             <li key={line}>{line}</li>
           ))}
         </ol>
-        <p className="muted">It explains each step in one line before doing it. About 15 minutes, interview included.</p>
+        <p className="muted">It explains each step in one line before doing it. Plan about half an hour, questions included.</p>
+      </article>
+
+      <article className={styles.part}>
+        <h3 className={styles.partTitle}>Coming back another day</h3>
+        <p>
+          Open {shell}, paste this line and press Enter. Then type RESUME HOME-BASE. It is also written in START-HERE.txt, in your Claude
+          folder.
+        </p>
+        <CopyBlock label={shell} text={returnCommand(profile.os)} />
       </article>
     </div>
   );

@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import type { Settings } from "./useConfigurator";
 import styles from "./Configurator.module.css";
+import css from "./Extras.module.css";
 
 interface Choice<V extends string> {
   readonly value: V;
@@ -32,14 +36,25 @@ function Segmented<V extends string>({ legend, name, value, choices, onChange }:
 
 interface AboutYouProps {
   readonly settings: Settings;
+  readonly onPhone: boolean;
+  /** The plan or the experience is not the default: open "More options" so the person sees it. */
+  readonly extras: boolean;
   readonly onChange: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
 }
 
-export function AboutYou({ settings, onChange }: AboutYouProps) {
+/** Step 1. Four choices everyone makes; the two with a safe default sit under "More options". */
+export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps) {
+  const [open, setOpen] = useState(false);
+
+  /** Opens by itself, never closes by itself: picking the default again must not fold the box under the pointer. */
+  useEffect(() => {
+    if (extras) setOpen(true);
+  }, [extras]);
+
   return (
     <div className={styles.about}>
       <Segmented
-        legend="Your computer"
+        legend={onPhone ? "Your computer (not this phone)" : "Your computer"}
         name="os"
         value={settings.os}
         choices={[
@@ -47,17 +62,6 @@ export function AboutYou({ settings, onChange }: AboutYouProps) {
           { value: "windows", label: "Windows" },
         ]}
         onChange={(v) => onChange("os", v)}
-      />
-      <Segmented
-        legend="Your Claude plan"
-        name="plan"
-        value={settings.plan}
-        choices={[
-          { value: "pro", label: "Pro" },
-          { value: "max", label: "Max" },
-          { value: "ultra", label: "Ultra" },
-        ]}
-        onChange={(v) => onChange("plan", v)}
       />
       <Segmented
         legend="Claude talks to you in"
@@ -81,16 +85,6 @@ export function AboutYou({ settings, onChange }: AboutYouProps) {
         ]}
         onChange={(v) => onChange("caution", v)}
       />
-      <Segmented
-        legend="Ever used a terminal?"
-        name="level"
-        value={settings.level}
-        choices={[
-          { value: "new", label: "Never" },
-          { value: "some", label: "A few times" },
-        ]}
-        onChange={(v) => onChange("level", v)}
-      />
       <div className={styles.fieldset}>
         <label className={styles.legend} htmlFor="name">
           What should Claude call you? <span className="muted">(optional, stays here)</span>
@@ -105,6 +99,32 @@ export function AboutYou({ settings, onChange }: AboutYouProps) {
           onChange={(e) => onChange("name", e.target.value)}
         />
       </div>
+      <details className={css.more} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+        <summary>More options: your Claude plan, your experience</summary>
+        <div className={css.moreGrid}>
+          <Segmented
+            legend="Your Claude plan"
+            name="plan"
+            value={settings.plan}
+            choices={[
+              { value: "pro", label: "Pro" },
+              { value: "max", label: "Max" },
+              { value: "ultra", label: "Ultra" },
+            ]}
+            onChange={(v) => onChange("plan", v)}
+          />
+          <Segmented
+            legend="Ever used a terminal?"
+            name="level"
+            value={settings.level}
+            choices={[
+              { value: "new", label: "Never" },
+              { value: "some", label: "A few times" },
+            ]}
+            onChange={(v) => onChange("level", v)}
+          />
+        </div>
+      </details>
     </div>
   );
 }

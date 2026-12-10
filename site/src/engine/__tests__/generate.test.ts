@@ -1,9 +1,10 @@
 import { CATALOG } from "../catalog";
 import { ARCHETYPES } from "../archetypes";
 import { applyArchetype } from "../selection";
-import { installSteps } from "../install";
+import { installSteps, returnCommand } from "../install";
 import { buildClaudeMd } from "../claudeMd";
 import { buildPrompt } from "../prompt";
+import { buildStartHere } from "../startHere";
 import type { ArchetypeId, Os, Profile } from "../types";
 
 function profileFor(archetype: ArchetypeId, os: Os = "mac", extra: Partial<Profile> = {}): Profile {
@@ -33,11 +34,42 @@ describe("installSteps", () => {
     expect(git?.optional).toBe(true);
   });
 
-  it("ends by starting Claude in a dedicated folder", () => {
+  it("windows makes Git a required step when a picked tool needs it", () => {
+    const git = installSteps("windows", true).find((s) => s.command?.includes("Git.Git"));
+    expect(git?.optional).toBe(false);
+    expect(git?.title).toMatch(/GitHub needs it/);
+  });
+
+  it("the last required step starts Claude in a dedicated folder, after a fresh window", () => {
+    for (const os of ["mac", "windows"] as const) {
+      const last = installSteps(os).filter((s) => !s.optional).at(-1);
+      expect(last?.command).toMatch(/Claude.*claude$/);
+      expect(last?.note).toMatch(/open it again first|Open a new Terminal window first/);
+    }
+  });
+
+  it("says what you should see after every step, and how to paste every command", () => {
+    for (const os of ["mac", "windows"] as const) {
+      for (const step of installSteps(os, true)) {
+        expect(step.expect.length, step.title).toBeGreaterThan(10);
+        if (step.command && !step.optional) expect(step.note, step.title).toMatch(/[Pp]aste/);
+      }
+      const install = installSteps(os).find((s) => s.title === "Install Claude Code");
+      expect(install?.expect).toContain("Claude Code successfully installed!");
+    }
+  });
+
+  it("puts the PATH fix last, and only for people who hit the error", () => {
     for (const os of ["mac", "windows"] as const) {
       const last = installSteps(os).at(-1);
-      expect(last?.command).toMatch(/Claude.*claude$/);
+      expect(last?.optional).toBe(true);
+      expect(last?.title).toMatch(/^Only if the step above said/);
     }
+  });
+
+  it("gives one line to come back another day", () => {
+    expect(returnCommand("mac")).toBe("cd ~/Claude && claude");
+    expect(returnCommand("windows")).toBe("cd $HOME\\Claude -ErrorAction Stop; claude");
   });
 });
 
@@ -76,23 +108,101 @@ describe("buildPrompt", () => {
       expect(prompt).toContain(buildClaudeMd(p, CATALOG, ARCHETYPES));
       for (const m of ARCHETYPES.find((a) => a.id === archetype)?.missions ?? []) expect(prompt).toContain(m);
       expect(prompt).toMatch(/first "save"/);
+      expect(prompt).toContain(buildStartHere(os));
+      expect(prompt).toContain(returnCommand(os));
       expect(prompt).not.toMatch(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/);
       expect(prompt).toMatchSnapshot();
     },
   );
 
   it("only includes setup steps for the chosen OS", () => {
-    const winOnly = CATALOG.flatMap((i) => i.setup).find((s) => s.os === "windows");
-    if (!winOnly) return;
-    const text = winOnly.by === "claude" ? winOnly.run : winOnly.action;
+    const stepText = (s: (typeof CATALOG)[number]["setup"][number]) => (s.by === "claude" ? s.run : s.action);
+    const steps = CATALOG.filter((i) => profileFor("builder").picks.includes(i.id)).flatMap((i) => i.setup);
+    const winOnly = steps.filter((s) => s.os === "windows").map(stepText);
+    const macOnly = steps.filter((s) => s.os === "mac").map(stepText);
+    // If the Builder ever loses its OS-specific steps, this test must fail instead of passing on nothing.
+    expect(winOnly.length).toBeGreaterThan(0);
+    expect(macOnly.length).toBeGreaterThan(0);
     const macPrompt = buildPrompt(profileFor("builder", "mac"), CATALOG, ARCHETYPES);
-    expect(macPrompt).not.toContain(text);
+    const winPrompt = buildPrompt(profileFor("builder", "windows"), CATALOG, ARCHETYPES);
+    for (const text of winOnly) {
+      expect(winPrompt).toContain(text);
+      expect(macPrompt).not.toContain(text);
+    }
+    for (const text of macOnly) {
+      expect(macPrompt).toContain(text);
+      expect(winPrompt).not.toContain(text);
+    }
   });
 
   it("careful = pins Manual mode in the project settings and checks the mode line", () => {
     const prompt = buildPrompt(profileFor("writer"), CATALOG, ARCHETYPES);
     expect(prompt).toContain('{ "permissions": { "defaultMode": "manual" } }');
     expect(prompt).toContain("⏸ manual mode on");
+  });
+
+  it("careful = looks at the mode line first instead of pressing Shift+Tab blindly, and does not ask twice", () => {
+    const prompt = buildPrompt(profileFor("writer"), CATALOG, ARCHETYPES);
+    expect(prompt).toMatch(/I press Shift\+Tab until it does/);
+    expect(prompt).not.toMatch(/press Shift\+Tab once/);
+    expect(prompt).toMatch(/Don't ask me a second time in the chat/);
+    expect(prompt).not.toMatch(/Ask before creating files/);
+  });
+
+  it("saves the person's own work before any outside tool is touched", () => {
+    for (const a of ARCHETYPES) {
+      const prompt = buildPrompt(profileFor(a.id, "windows"), CATALOG, ARCHETYPES);
+      const at = (text: string) => prompt.indexOf(text);
+      const firstSave = at('do my first "save" together');
+      expect(firstSave, a.id).toBeGreaterThan(0);
+      expect(at("STEP 2 — Get to know me"), a.id).toBeLessThan(firstSave);
+      expect(at("Bring your ChatGPT memory"), a.id).toBeLessThan(firstSave);
+      expect(at("STEP 5 — Set up my tools"), a.id).toBeGreaterThan(firstSave);
+      expect(at("- Status bar:"), a.id).toBeGreaterThan(firstSave);
+      for (const id of a.picks) {
+        const item = CATALOG.find((i) => i.id === id);
+        const marker = item?.connector ? "- Connectors (" : `- ${item?.name}:`;
+        if (item && (item.connector || item.setup.length > 0)) expect(at(marker), id).toBeGreaterThan(firstSave);
+      }
+    }
+  });
+
+  it("adds every connector in one trip to the browser", () => {
+    const prompt = buildPrompt(profileFor("organizer"), CATALOG, ARCHETYPES);
+    expect(prompt.match(/claude\.ai\/customize\/connectors/g)).toHaveLength(1);
+    expect(prompt).toContain("- Connectors (Gmail, Google Calendar and Google Drive)");
+    expect(prompt).toContain("add Gmail, Google Calendar and Google Drive, and log in to each one");
+    expect(prompt).toContain("- Notion:");
+  });
+
+  it("warns before every tool that changes something outside the Claude folder", () => {
+    const prompt = buildPrompt(profileFor("builder", "windows"), CATALOG, ARCHETYPES);
+    expect(prompt.match(/changes something outside my Claude folder/g)?.length).toBe(3);
+    expect(prompt).not.toMatch(/don't touch anything outside this folder/);
+  });
+
+  it("asks once, not twice: Manual mode has its own permission box, auto mode has none", () => {
+    const careful = buildPrompt(profileFor("builder", "windows"), CATALOG, ARCHETYPES);
+    const relaxed = buildPrompt(profileFor("builder", "windows", { caution: "relaxed" }), CATALOG, ARCHETYPES);
+    expect(careful).toMatch(/Run this command yourself \(Claude Code will ask me to allow it\)/);
+    expect(careful).not.toMatch(/\(ask me first\)/);
+    expect(relaxed).toMatch(/Run this command yourself \(ask me first\)/);
+  });
+
+  it("ends the tools step by cleaning CLAUDE.md of anything left for later", () => {
+    const prompt = buildPrompt(profileFor("organizer"), CATALOG, ARCHETYPES);
+    expect(prompt).toMatch(/remove from CLAUDE\.md the line of any tool that is not set up/);
+  });
+
+  it("translates the START-HERE note when the person does not read English", () => {
+    const fr = buildPrompt(profileFor("writer", "mac", { language: "fr" }), CATALOG, ARCHETYPES);
+    expect(fr).toMatch(/START-HERE\.txt with this content, translated into French/);
+    expect(buildPrompt(profileFor("writer"), CATALOG, ARCHETYPES)).toMatch(/START-HERE\.txt with exactly this content/);
+  });
+
+  it("a Mac builder is warned about the developer tools box; a Windows builder is not", () => {
+    expect(buildPrompt(profileFor("builder", "mac"), CATALOG, ARCHETYPES)).toMatch(/command line developer tools/);
+    expect(buildPrompt(profileFor("builder", "windows"), CATALOG, ARCHETYPES)).not.toMatch(/command line developer tools/);
   });
 
   it("relaxed = keeps the built-in auto mode, no settings file", () => {
@@ -119,5 +229,18 @@ describe("buildPrompt", () => {
     const p = { ...profileFor("builder"), picks: ["vercel"] };
     expect(buildPrompt(p, catalog, ARCHETYPES)).toMatch(/check the official docs first \(https:\/\/vercel\.com/);
     expect(buildPrompt(p, CATALOG, ARCHETYPES)).not.toMatch(/check the official docs first/);
+  });
+
+  it("marks an unverified connector by its name inside the shared block", () => {
+    const catalog = CATALOG.map((i) => (i.id === "gmail" ? { ...i, verifiedAt: null } : i));
+    const p = { ...profileFor("organizer"), picks: ["gmail", "google-drive"] };
+    expect(buildPrompt(p, catalog, ARCHETYPES)).toMatch(/Gmail is not verified by Startite yet/);
+  });
+
+  it("a single connector reads naturally", () => {
+    const p = { ...profileFor("organizer"), picks: ["gmail"] };
+    const prompt = buildPrompt(p, CATALOG, ARCHETYPES);
+    expect(prompt).toContain("- Connectors (Gmail)");
+    expect(prompt).toContain("type /mcp here: it should be listed");
   });
 });

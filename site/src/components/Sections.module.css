@@ -1,119 +1,218 @@
+/* Cards: a faint pane of glass on the night, like quotes pinned side by side. */
 .cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  columns: 3 300px;
+  column-gap: 24px;
 }
 
 .card {
+  break-inside: avoid;
+  margin: 0 0 24px;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius);
-  padding: 20px 22px;
+  padding: 22px 24px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+  background: #182031;
 }
 
 .card h3 {
-  font-size: 17px;
-  margin-bottom: 6px;
+  font-size: 18px;
+  margin-bottom: 8px;
 }
 
 .card p {
   margin: 0;
-  color: #3d404b;
+  color: var(--muted);
+}
+
+.card p + p,
+.card a + p {
+  margin-top: 10px;
 }
 
 .leftTitle {
   font-size: 22px;
   font-weight: 650;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .promisesGrid {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 40px;
+  gap: 48px;
+  align-items: start;
+}
+
+.promisesGrid .card {
+  margin: 0;
 }
 
 .promises {
-  columns: 2 260px;
-  column-gap: 32px;
+  columns: 2 280px;
+  column-gap: 40px;
   margin: 0;
-  padding-left: 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
 }
 
 .promises li {
+  position: relative;
   break-inside: avoid;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
+  padding-left: 30px;
+}
+
+.promises li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--tone);
+  font-weight: 700;
 }
 
 .why {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  gap: 56px;
+  align-items: start;
 }
 
-.why p {
-  color: #3d404b;
+.story p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 18px;
 }
 
 .faq {
   border-bottom: 1px solid var(--line);
-  padding: 12px 0;
+  padding: 14px 0;
 }
 
 .faq summary {
   cursor: pointer;
   font-weight: 600;
+  color: #fff;
+  transition: color 0.15s ease;
+}
+
+.faq summary:hover {
+  color: var(--accent-ink);
 }
 
 .faq p {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.suggest {
+  display: inline-block;
+  padding-block: 8px;
+  font-weight: 600;
+}
+
+.suggest:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The last word */
+.ready {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 72px 24px 110px;
+  text-align: center;
+  background: radial-gradient(520px 230px at 50% 40%, rgba(255, 255, 255, 0.09), transparent 70%);
+}
+
+.ready h2 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  background: var(--blue-deep);
+  color: #fff;
+  font: 500 18px/1 var(--sans);
+  text-decoration: none;
+  transition: background-color 0.15s ease, box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.github:hover {
+  color: #fff;
+  background: #3a7fd4;
+  transform: translateY(-1px);
+  box-shadow: 0 0 36px rgba(90, 162, 240, 0.55);
 }
 
 .footer {
-  background: var(--night);
-  color: #8a8fa6;
-  text-align: center;
-  padding: 26px 24px 30px;
-  font-size: 13px;
+  border-top: 1px solid var(--line);
+  background: rgba(10, 15, 25, 0.85);
+  color: var(--muted);
+  padding: 48px 0 56px;
+  font-size: 14px;
+}
+
+.footerInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+.footerBrand p {
+  max-width: 40ch;
+  margin: 14px 0 0;
 }
 
 .footerNav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.footerNav h2 {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .footerNav a {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   padding-block: 6px;
-  color: #d6d9e6;
+  color: var(--muted);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .footerNav a:hover {
   color: #fff;
 }
 
-.footer p {
-  margin: 0;
-}
-
 @media (max-width: 860px) {
-  .cards,
   .promisesGrid,
-  .why {
+  .why,
+  .footerInner {
     grid-template-columns: 1fr;
   }
 }
 
-.suggest {
-  display: inline-block;
-  padding-block: 6px;
-  font-weight: 600;
-}
-
-.suggest:hover {
-  text-decoration-thickness: 2px;
+@media (max-width: 420px) {
+  .footerNav {
+    grid-template-columns: 1fr;
+  }
 }
