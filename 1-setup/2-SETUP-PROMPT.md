@@ -56,6 +56,7 @@ Read memory/me.md at the start of every session.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start by telling me in 3 lines where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "interview me again" → redo the onboarding interview and update memory/me.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## Keep me safe and efficient
 - If our conversation gets long (context above ~150k tokens), suggest: "save", then /clear, then RESUME.

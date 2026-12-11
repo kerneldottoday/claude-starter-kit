@@ -12,6 +12,7 @@ Open the terminal, then:
 | `save` | Writes down where you are and what's next |
 | `new project <name>` | Creates a project, its folder and its notes |
 | `interview me again` | Claude re-learns who you are |
+| `CHECKUP` | After a long break: checks that Claude Code and your tools still work |
 
 ## Commands (start with `/`)
 | Command | It does |
