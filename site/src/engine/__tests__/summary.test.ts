@@ -10,6 +10,7 @@ const base: Profile = {
   language: "en",
   level: "new",
   caution: "careful",
+  situation: "fresh",
   archetype: "builder",
   picks: applyArchetype(CATALOG, ARCHETYPES, "builder"),
   name: null,

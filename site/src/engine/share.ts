@@ -12,6 +12,7 @@ const PLANS = ["pro", "max", "ultra"] as const;
 const LANGUAGES = ["en", "fr", "es", "de"] as const;
 const LEVELS = ["new", "some"] as const;
 const CAUTIONS = ["careful", "relaxed"] as const;
+const SITUATIONS = ["fresh", "installed", "update"] as const;
 
 function oneOf<T extends string>(value: string | null, allowed: readonly T[], fallback: T): T {
   return allowed.find((a) => a === value) ?? fallback;
@@ -28,7 +29,7 @@ export function sharedOs(hash: string): Os | null {
 }
 
 /**
- * "#my?os=mac&plan=pro&lang=fr&level=new&mode=careful&profile=organizer&tools=gmail.notion"
+ * "#my?os=mac&plan=pro&lang=fr&level=new&mode=careful&from=update&profile=organizer&tools=gmail.notion" ("from" only when not a fresh start)
  * `osKnown` false = leave the computer out: a link made on a phone must not force a guess on the computer that opens it.
  */
 export function encodeShare(state: Shareable, catalog: readonly CatalogItem[], osKnown = true): string {
@@ -39,6 +40,7 @@ export function encodeShare(state: Shareable, catalog: readonly CatalogItem[], o
     level: state.level,
     mode: state.caution,
   });
+  if (state.situation !== "fresh") params.set("from", state.situation);
   if (state.archetype) params.set("profile", state.archetype);
   const tools = catalog.filter((i) => !i.locked && state.picks.includes(i.id)).map((i) => i.id);
   if (tools.length > 0) params.set("tools", tools.join("."));
@@ -66,6 +68,7 @@ export function decodeShare(
     language: oneOf(params.get("lang"), LANGUAGES, fallback.language),
     level: oneOf(params.get("level"), LEVELS, fallback.level),
     caution: oneOf(params.get("mode"), CAUTIONS, fallback.caution),
+    situation: oneOf(params.get("from"), SITUATIONS, fallback.situation),
     archetype: archetypes.find((a) => a.id === params.get("profile"))?.id ?? null,
     picks: normalizePicks(catalog, tools, os),
   };

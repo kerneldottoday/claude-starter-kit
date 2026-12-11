@@ -24,15 +24,33 @@ function toolLines(items: readonly CatalogItem[], os: Os): readonly string[] {
   });
 }
 
+function modeLine(profile: Profile): string {
+  return profile.caution === "careful"
+    ? "Checks with you that Manual mode is on (Shift+Tab): Claude asks before every action"
+    : "Explains auto mode in two sentences: a safety checker reviews its actions";
+}
+
+/** The update prompt, in its order. Tools already in the person's CLAUDE.md are skipped by Claude. */
+function updateSummary(profile: Profile, picked: readonly CatalogItem[]): readonly string[] {
+  return [
+    modeLine(profile),
+    "Reads your folder and your notes first: it keeps everything, and asks before changing a file",
+    "Checks your Claude Code version and which of your tools still answer, and helps you reconnect the others",
+    "Compares your house rules with today's version and asks which new lines to add",
+    "Saves where you are before touching any tool",
+    ...toolLines(picked, profile.os).map((line) => `If you don't have it yet: ${line.charAt(0).toLowerCase()}${line.slice(1)}`),
+    "Gives you the line to come back, and the word CHECKUP for next time",
+  ];
+}
+
 /** Plain-English list of what Claude will do with the generated prompt, in the prompt's order. */
 export function planSummary(profile: Profile, catalog: readonly CatalogItem[], archetypes: readonly Archetype[]): readonly string[] {
   const picks = normalizePicks(catalog, profile.picks, profile.os);
   const picked = catalog.filter((i) => picks.includes(i.id));
+  if (profile.situation === "update") return updateSummary(profile, picked.filter((i) => i.early !== true));
   const missions = archetypes.find((a) => a.id === profile.archetype)?.missions ?? GENERIC_MISSIONS;
   return [
-    profile.caution === "careful"
-      ? "Checks with you that Manual mode is on (Shift+Tab): Claude asks before every action"
-      : "Explains auto mode in two sentences: a safety checker reviews its actions",
+    modeLine(profile),
     "Creates your Claude folder, your house rules (CLAUDE.md) and a START-HERE note",
     ...toolLines(picked.filter((i) => i.early === true), profile.os),
     `Asks you ${INTERVIEW.rounds * INTERVIEW.perRound} short questions to get to know you`,

@@ -10,6 +10,7 @@ const fallback: Shareable = {
   language: "en",
   level: "new",
   caution: "careful",
+  situation: "fresh",
   archetype: null,
   picks: initialPicks(CATALOG),
 };
@@ -20,6 +21,7 @@ const organizer: Shareable = {
   language: "fr",
   level: "some",
   caution: "relaxed",
+  situation: "fresh",
   archetype: "organizer",
   picks: applyArchetype(CATALOG, ARCHETYPES, "organizer"),
 };

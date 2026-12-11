@@ -10,7 +10,7 @@ import { applyArchetype, initialPicks, normalizePicks, togglePick } from "@/engi
 import { encodeShare, SHARE_PREFIX } from "@/engine/share";
 import { startFrom, type Start } from "@/engine/start";
 import { planSummary } from "@/engine/summary";
-import type { ArchetypeId, Caution, Language, Level, Os, Plan, Profile, Shareable } from "@/engine/types";
+import type { ArchetypeId, Caution, Language, Level, Os, Plan, Profile, Shareable, Situation } from "@/engine/types";
 import { SITE_URL } from "@/site";
 
 export interface Settings {
@@ -19,6 +19,7 @@ export interface Settings {
   readonly language: Language;
   readonly caution: Caution;
   readonly level: Level;
+  readonly situation: Situation;
   readonly name: string;
 }
 
@@ -31,15 +32,15 @@ interface State {
 }
 
 const INITIAL: State = {
-  settings: { os: "windows", plan: "pro", language: "en", caution: "careful", level: "new", name: "" },
+  settings: { os: "windows", plan: "pro", language: "en", caution: "careful", level: "new", situation: "fresh", name: "" },
   archetype: null,
   picks: initialPicks(CATALOG),
   osKnown: true,
 };
 
 function toShareable(state: State): Shareable {
-  const { os, plan, language, caution, level } = state.settings;
-  return { os, plan, language, caution, level, archetype: state.archetype, picks: state.picks };
+  const { os, plan, language, caution, level, situation } = state.settings;
+  return { os, plan, language, caution, level, situation, archetype: state.archetype, picks: state.picks };
 }
 
 /** The name never travels in a link: it starts empty on the computer that opens it. */

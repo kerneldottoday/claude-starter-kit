@@ -42,7 +42,7 @@ interface AboutYouProps {
   readonly onChange: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
 }
 
-/** Step 1. Four choices everyone makes; the two with a safe default sit under "More options". */
+/** Step 1. Five choices everyone makes; the two with a safe default sit under "More options". */
 export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps) {
   const [open, setOpen] = useState(false);
 
@@ -62,6 +62,17 @@ export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps)
           { value: "windows", label: "Windows" },
         ]}
         onChange={(v) => onChange("os", v)}
+      />
+      <Segmented
+        legend="Claude Code on that computer"
+        name="situation"
+        value={settings.situation}
+        choices={[
+          { value: "fresh", label: "Not installed yet" },
+          { value: "installed", label: "Already installed" },
+          { value: "update", label: "Set up with Startite before" },
+        ]}
+        onChange={(v) => onChange("situation", v)}
       />
       <Segmented
         legend="Claude talks to you in"

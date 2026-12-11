@@ -9,7 +9,7 @@ describe("page content", () => {
   });
 
   it("answers the objections a beginner really has, help and undo included", () => {
-    expect(FAQ.map((f) => f.id)).toEqual(["terminal", "no-terminal", "safety", "privacy", "cost", "undo", "stuck"]);
+    expect(FAQ.map((f) => f.id)).toEqual(["terminal", "no-terminal", "safety", "privacy", "cost", "comeback", "undo", "stuck"]);
   });
 
   it("says what you need before you start: a computer, a paid plan, some time", () => {

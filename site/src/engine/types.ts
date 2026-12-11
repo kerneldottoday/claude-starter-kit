@@ -5,6 +5,8 @@ export type Plan = "pro" | "max" | "ultra";
 export type Language = "en" | "fr" | "es" | "de";
 export type Level = "new" | "some";
 export type Caution = "careful" | "relaxed";
+/** Where the person starts: a computer without Claude Code, Claude Code already there, or a folder made with Startite before. */
+export type Situation = "fresh" | "installed" | "update";
 
 export type CategoryId =
   | "essentials"
@@ -76,6 +78,7 @@ export interface Profile {
   readonly language: Language;
   readonly level: Level;
   readonly caution: Caution;
+  readonly situation: Situation;
   readonly archetype: ArchetypeId | null;
   readonly picks: readonly string[];
   /** Optional first name Claude should use. Never leaves the browser. */
@@ -98,6 +101,7 @@ export interface Shareable {
   readonly language: Language;
   readonly level: Level;
   readonly caution: Caution;
+  readonly situation: Situation;
   readonly archetype: ArchetypeId | null;
   readonly picks: readonly string[];
 }

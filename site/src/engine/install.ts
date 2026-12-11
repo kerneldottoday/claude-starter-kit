@@ -1,4 +1,4 @@
-import type { InstallStep, Os } from "./types";
+import type { InstallStep, Os, Situation } from "./types";
 
 /**
  * Official install commands and wording, rechecked against code.claude.com/docs/en/setup
@@ -13,6 +13,8 @@ const LOGIN =
 
 /** PowerShell 5.1 has no "&&": without "-ErrorAction Stop", a missing folder would start Claude in the whole user profile. */
 const WIN_RETURN = "cd $HOME\\Claude -ErrorAction Stop; claude";
+
+const LOGIN_AGAIN = "If it asks you to log in or to trust this folder, say yes.";
 
 const MAC_PASTE = "Paste it with Cmd + V and press Enter.";
 const WIN_PASTE = "Paste it with Ctrl + V (or a right-click) and press Enter.";
@@ -48,6 +50,17 @@ const MAC: readonly InstallStep[] = [
   },
 ];
 
+const OPEN: Readonly<Record<Os, InstallStep>> = {
+  mac: MAC[0] as InstallStep,
+  windows: {
+    title: "Open PowerShell",
+    command: null,
+    note: "Press the Windows key, type PowerShell, press Enter.",
+    expect: "A window whose line starts with PS C:\\Users\\ and your name.",
+    optional: false,
+  },
+};
+
 function gitStep(required: boolean): InstallStep {
   return {
     title: required ? "Install Git (GitHub needs it)" : "Recommended: install Git",
@@ -60,13 +73,7 @@ function gitStep(required: boolean): InstallStep {
 
 function windows(needsGit: boolean): readonly InstallStep[] {
   return [
-    {
-      title: "Open PowerShell",
-      command: null,
-      note: "Press the Windows key, type PowerShell, press Enter.",
-      expect: "A window whose line starts with PS C:\\Users\\ and your name.",
-      optional: false,
-    },
+    OPEN.windows,
     gitStep(needsGit),
     {
       title: "Install Claude Code",
@@ -93,9 +100,42 @@ function windows(needsGit: boolean): readonly InstallStep[] {
   ];
 }
 
-/** Install steps for one computer. `needsGit` = a picked tool requires Git (GitHub does): on Windows the Git step stops being optional. */
-export function installSteps(os: Os, needsGit = false): readonly InstallStep[] {
-  return os === "mac" ? MAC : windows(needsGit);
+/** Native installs update themselves at start-up; after a long break this takes the new version now (code.claude.com/docs/en/setup, 11/12/2026). */
+function updateStep(os: Os): InstallStep {
+  return {
+    title: "Update Claude Code",
+    command: "claude update",
+    note: `${os === "mac" ? MAC_PASTE : WIN_PASTE} Claude Code updates itself, but after a long break this gets the new version right away.`,
+    expect: "A line saying Claude Code is up to date, or that it was updated.",
+    optional: false,
+  };
+}
+
+function startStep(os: Os): InstallStep {
+  return os === "mac"
+    ? { title: "Start Claude in its own folder", command: "mkdir -p ~/Claude && cd ~/Claude && claude", note: `${MAC_PASTE} ${LOGIN_AGAIN}`, expect: WELCOME, optional: false }
+    : { title: "Start Claude in its own folder", command: `mkdir $HOME\\Claude -Force; ${WIN_RETURN}`, note: `${WIN_PASTE} ${LOGIN_AGAIN}`, expect: WELCOME, optional: false };
+}
+
+function backStep(os: Os): InstallStep {
+  return {
+    title: "Open your Claude folder",
+    command: returnCommand(os),
+    note: `${os === "mac" ? MAC_PASTE : WIN_PASTE} It opens Claude in the folder Startite made for you, with your notes. ${LOGIN_AGAIN}`,
+    expect: WELCOME,
+    optional: false,
+  };
+}
+
+/**
+ * Steps for one computer. `needsGit` = a picked tool requires Git (GitHub does): on Windows the Git step stops being optional.
+ * "installed" skips the installer; "update" also skips the new folder and goes back into the existing one.
+ */
+export function installSteps(os: Os, needsGit = false, situation: Situation = "fresh"): readonly InstallStep[] {
+  if (situation === "fresh") return os === "mac" ? MAC : windows(needsGit);
+  const git = os === "windows" && needsGit ? [gitStep(true)] : [];
+  const last = situation === "installed" ? startStep(os) : backStep(os);
+  return [OPEN[os], ...git, updateStep(os), last];
 }
 
 /** The one line that brings the person back to Claude, in their Claude folder, another day. */

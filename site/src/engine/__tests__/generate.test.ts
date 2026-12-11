@@ -14,6 +14,7 @@ function profileFor(archetype: ArchetypeId, os: Os = "mac", extra: Partial<Profi
     language: "en",
     level: "new",
     caution: "careful",
+    situation: "fresh",
     archetype,
     picks: applyArchetype(CATALOG, ARCHETYPES, archetype),
     name: null,

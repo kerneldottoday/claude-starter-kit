@@ -36,6 +36,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -60,10 +61,11 @@ To come back another day:
 2. Paste this line and press Enter: cd ~/Claude && claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -141,6 +143,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -165,10 +168,11 @@ To come back another day:
 2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -246,6 +250,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -269,10 +274,11 @@ To come back another day:
 2. Paste this line and press Enter: cd ~/Claude && claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -351,6 +357,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -374,10 +381,11 @@ To come back another day:
 2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -456,6 +464,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -479,10 +488,11 @@ To come back another day:
 2. Paste this line and press Enter: cd ~/Claude && claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -564,6 +574,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -587,10 +598,11 @@ To come back another day:
 2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -670,6 +682,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -694,10 +707,11 @@ To come back another day:
 2. Paste this line and press Enter: cd ~/Claude && claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -777,6 +791,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -801,10 +816,11 @@ To come back another day:
 2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -884,6 +900,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -907,10 +924,11 @@ To come back another day:
 2. Paste this line and press Enter: cd ~/Claude && claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -988,6 +1006,7 @@ Write CLAUDE.md with exactly this content:
 - "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
+- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -1011,10 +1030,11 @@ To come back another day:
 2. Paste this line and press Enter: cd $HOME\\Claude -ErrorAction Stop; claude
 3. Type RESUME HOME-BASE and press Enter.
 
-Three words to remember:
+Words to remember:
 - save: Claude writes down where you are.
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
+- CHECKUP: after a long break, Claude checks that everything still works.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.

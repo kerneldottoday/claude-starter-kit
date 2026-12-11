@@ -14,6 +14,7 @@ export const OFFICIAL = {
   terminalGuide: "https://code.claude.com/docs/en/terminal-guide",
   troubleshoot: "https://code.claude.com/docs/en/troubleshoot-install",
   uninstall: "https://code.claude.com/docs/en/setup#uninstall-claude-code",
+  update: "https://code.claude.com/docs/en/setup#update-claude-code",
   dataUsage: "https://code.claude.com/docs/en/data-usage",
   pricing: "https://claude.com/pricing",
   desktopApp: "https://claude.com/download",

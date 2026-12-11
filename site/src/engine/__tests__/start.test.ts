@@ -10,7 +10,7 @@ const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.1
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1";
 const LINUX = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36";
 
-const defaults: Shareable = { os: "windows", plan: "pro", language: "en", level: "new", caution: "careful", archetype: null, picks: initialPicks(CATALOG) };
+const defaults: Shareable = { os: "windows", plan: "pro", language: "en", level: "new", caution: "careful", situation: "fresh", archetype: null, picks: initialPicks(CATALOG) };
 const start = (hash: string, userAgent: string, touchPoints = 0) => startFrom({ hash, userAgent, touchPoints }, CATALOG, ARCHETYPES, defaults);
 
 describe("startFrom", () => {
