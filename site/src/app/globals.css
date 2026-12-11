@@ -68,6 +68,21 @@ a:hover {
   color: #fff;
 }
 
+/* A link that leads somewhere: the arrow steps forward and the underline thickens. */
+.go-link span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.go-link:hover {
+  color: #fff;
+  text-decoration-thickness: 2px;
+}
+
+.go-link:hover span {
+  transform: translateX(4px);
+}
+
 h1,
 h2,
 h3 {

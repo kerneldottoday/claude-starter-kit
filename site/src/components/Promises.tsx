@@ -17,8 +17,8 @@ export function Promises() {
           <aside className={styles.card}>
             <h3>Suggest a tool</h3>
             <p>We only add tools that are official, useful to beginners, and free to start.</p>
-            <a className={styles.suggest} href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("A tool for Startite")}`}>
-              Suggest one by email →
+            <a className={`go-link ${styles.suggest}`} href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("A tool for Startite")}`}>
+              Suggest one by email <span aria-hidden="true">→</span>
             </a>
             <p>
               Have a GitHub account? <a href={SUGGEST_URL}>Open an issue</a> instead.

@@ -27,8 +27,8 @@ export function Why() {
                 <summary>{f.title}</summary>
                 <p>{f.body}</p>
                 {f.link ? (
-                  <a className={extras.faqLink} href={f.link.href}>
-                    {f.link.label} →
+                  <a className={`go-link ${extras.faqLink}`} href={f.link.href}>
+                    {f.link.label} <span aria-hidden="true">→</span>
                   </a>
                 ) : null}
               </details>

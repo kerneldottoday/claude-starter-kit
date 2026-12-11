@@ -89,7 +89,9 @@ export function BeforeStart({ device, shareUrl }: BeforeStartProps) {
               {b.link ? (
                 <>
                   {" "}
-                  <a href={b.link.href}>{b.link.label}</a>
+                  <a className="go-link" href={b.link.href}>
+                    {b.link.label} <span aria-hidden="true">→</span>
+                  </a>
                 </>
               ) : null}
             </span>
