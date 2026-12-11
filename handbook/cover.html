@@ -1,61 +1,40 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Handbook for New Claude Users</title>
-<link rel="stylesheet" href="style.css">
+<html lang="en"><head><meta charset="utf-8">
 <style>
-/* The cover: the site's hero on paper. Night and stars are painted by build.py, like every other page. */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap');
 @page { size: 7in 9in; margin: 0; }
-html, body { width: 7in; height: 9in; }
-.cover { position: relative; width: 7in; height: 9in; overflow: hidden; text-align: center; }
-.shards { position: absolute; inset: 0; width: 100%; height: 100%; }
-.halo {
-  position: absolute; left: 50%; top: 5.72in; width: 6.6in; height: 6.6in; translate: -50% -50%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(122, 86, 255, 0.36), rgba(255, 61, 127, 0.12) 48%, rgba(255, 61, 127, 0) 72%);
-}
-.brand {
-  position: absolute; top: 0.52in; left: 0.6in; display: flex; align-items: center; gap: 7pt;
-  color: var(--accent); font-weight: 700; font-size: 15pt; letter-spacing: -0.015em;
-}
-.brand .gem { width: 13pt; height: 20pt; }
-.top { position: absolute; top: 1.42in; left: 0.6in; right: 0.6in; }
-.top h1 { font-size: 43pt; line-height: 1.07; letter-spacing: -0.03em; margin: 0 0 16pt; text-wrap: nowrap; }
-.top h1::before { content: none; }
-/* The marker: a pink stroke under the last words, the letters stand on it. */
-.marked { background: linear-gradient(transparent 68%, var(--accent) 68%, var(--accent) 93%, transparent 93%); padding: 0 0.04em; }
-.sub { color: var(--muted); font-size: 13pt; line-height: 1.45; }
-.hero { position: absolute; left: 0; right: 0; top: 4.38in; }
-.hero .gem { display: block; width: 1.72in; height: 2.67in; margin: 0 auto; }
-.hi { display: block; margin-top: 0.3in; color: var(--text); font: 10pt var(--mono); }
-.bottom {
-  position: absolute; bottom: 0.5in; left: 0.6in; right: 0.6in; display: flex; justify-content: space-between;
-  color: var(--muted); font: 8pt var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
-}
+html, body { margin: 0; width: 7in; height: 9in; background: #15161f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cover { position: relative; width: 7in; height: 9in; overflow: hidden; font-family: 'Libre Baskerville', Georgia, serif; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.82) contrast(1.05); }
+.veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,22,31,.92) 0%, rgba(21,22,31,.35) 34%, rgba(21,22,31,0) 55%, rgba(21,22,31,.75) 100%); }
+.top { position: absolute; top: 0.75in; left: 0.7in; right: 0.7in; text-align: center; color: #f5efe2; }
+.frame { display: inline-block; border: 2px solid #f5efe2; padding: 0.06in 0.18in; letter-spacing: .35em; font-size: 10pt; }
+h1 { font-weight: 400; font-size: 25pt; letter-spacing: .06em; line-height: 1.25; margin: .35in 0 .12in; text-transform: uppercase; }
+.rule { width: 2.4in; height: 1px; background: #ff4f7b; margin: 0 auto .14in; box-shadow: 0 0 8px #ff4f7b; }
+.sub { font-style: italic; font-size: 11pt; color: #f1d9e2; }
+.clawd { position: absolute; left: 0; right: 0; bottom: 1.05in; text-align: center; }
+.clawd pre { display: inline-block; margin: 0; font-family: 'Cascadia Mono', Consolas, monospace; font-size: 13pt; line-height: 1.12;
+  color: #e07a52; text-align: left; text-shadow: 0 0 6px rgba(224,122,82,.55); }
+.clawd .p { color: #ff6fa3; text-shadow: 0 0 6px rgba(255,111,163,.6); } .clawd .g { color: #b9c3e6; text-shadow: none; }
+.clawd .hi { display:block; margin-top:.08in; font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #f5efe2; letter-spacing: .12em; }
+.bottom { position: absolute; bottom: .55in; left: .7in; right: .7in; color: #f5efe2; display: flex; justify-content: space-between; font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; }
 </style></head>
-<body class="cover-page"><div class="cover">
-  <svg class="shards" viewBox="0 0 504 648" aria-hidden="true">
-    <defs>
-      <linearGradient id="s-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c93"/><stop offset="1" stop-color="#f0357a"/></linearGradient>
-      <linearGradient id="s-blue" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#5b45e6"/><stop offset="1" stop-color="#3a2bb8"/></linearGradient>
-      <linearGradient id="s-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d5cff"/><stop offset="1" stop-color="#4a36c8"/></linearGradient>
-      <linearGradient id="s-dusk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3fae"/><stop offset="1" stop-color="#8a3d92"/></linearGradient>
-      <linearGradient id="s-blade" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c4286c"/><stop offset="1" stop-color="#5f45dc"/></linearGradient>
-    </defs>
-    <g stroke="#ffffff" stroke-opacity="0.38" stroke-width="0.8" stroke-linejoin="round">
-      <polygon points="-24,318 34,262 88,290 46,352" fill="url(#s-pink)"/>
-      <polygon points="-24,318 46,352 -18,434" fill="url(#s-blue)"/>
-      <polygon points="88,290 46,352 52,338" fill="#ffc2d6"/>
-      <polygon points="476,196 440,268 512,284" fill="url(#s-violet)"/>
-      <polygon points="440,268 512,284 500,342 434,326" fill="url(#s-dusk)" fill-opacity="0.9"/>
-      <polygon points="-30,522 44,488 118,508 -30,600" fill="url(#s-blade)" fill-opacity="0.92"/>
-      <polygon points="436,498 470,476 520,512 486,548" fill="url(#s-dusk)" fill-opacity="0.85"/>
-      <polygon points="436,498 486,548 452,560" fill="url(#s-violet)" fill-opacity="0.8"/>
-    </g>
-  </svg>
-  <div class="halo"></div>
-  <div class="brand"><span class="gem">{{CRYSTAL}}</span>Startite</div>
+<body><div class="cover">
+  <img src="img/cover.jpg" alt="">
+  <div class="veil"></div>
   <div class="top">
-    <h1>Handbook for<br><span class="marked">New Claude Users</span></h1>
+    <div class="frame">CLAUDE CODE</div>
+    <h1>Handbook for<br>New Claude Users</h1>
+    <div class="rule"></div>
     <div class="sub">A fearless adventure in getting<br>your computer to do things for you</div>
   </div>
-  <div class="hero"><span class="gem">{{CRYSTAL}}</span><span class="hi">{{HELLO}}</span></div>
+<div class="clawd"><pre><span class="g">  '    .    '    .    '   .</span>
+<span class="p">     .-~~~~~~~~~~~-.</span>
+<span class="p">    .'  '  '  '  '  '.</span><span class="g">   '</span>
+<span class="p">   /_________________\</span>
+<span class="g"> .          </span><span class="p">│</span><span class="g">           '</span>
+<span class="g">    '    </span>▐▛███▜▌<span class="g">      .</span>
+        ▝▜█████▛▘
+          ▘▘ ▝▝</pre><span class="hi">{{HELLO}}</span></div>
   <div class="bottom"><span>{{EDITION}} edition</span><span>First edition · 2026</span></div>
 </div></body></html>

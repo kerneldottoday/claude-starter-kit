@@ -16,6 +16,7 @@ PICKS = {
     "part6":   ("jIJH54v6Me4", "1643717583347-32f317e3647e", "Deniz Demir", "Tokyo at night from above"),
     "part7":   ("rjFSuf6fEc8", "1572299448190-d7a84f6e6bc9", "Jason Leung", "Posters and a late bar"),
     "warm":    ("g3P-JjkQKxw", "1643717582997-45650849f0c2", "Deniz Demir", "Lantern alley"),
+    "glossary": ("ztsbjou4vus", "1569823035625-1af6550f37d4", "Brittany Bendabout", "Crates of vinyl records"),
 }
 
 def grain(im: Image.Image, amount: int = 14) -> Image.Image:
