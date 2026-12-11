@@ -1,98 +1,193 @@
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+/* Handbook, Startite design: starry night, pink accent, crystal. Same tokens as the site (site/src/app/globals.css).
+   The night itself, the stars and the footer are painted on every page by build.py (the browser cannot paint the margins).
+   Colours are written solid (white 92 % on the night = #ebecee, white 64 % = #a7a9ac) so no reader has to blend them. */
+
+@font-face { font-family: 'Geist'; src: url('fonts/Geist-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Geist'; src: url('fonts/Geist-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Geist'; src: url('fonts/Geist-SemiBold.ttf') format('truetype'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Geist'; src: url('fonts/Geist-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Geist Mono'; src: url('fonts/GeistMono-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Geist Mono'; src: url('fonts/GeistMono-SemiBold.ttf') format('truetype'); font-weight: 600; }
 
 :root {
-  --paper: #f5efe2;
-  --ink: #3a2c22;
-  --soft: #7a6656;
-  --red: #c8372d;
-  --blue: #2c5ac4;
-  --yellow: #d9a30b;
-  --night: #15161f;
-  --neon: #ff4f7b;
+  --night: #0a0f19;
+  --well: #070b13;          /* code and terminal blocks */
+  --well-line: #383c45;     /* white 20 % on the well */
+  --card: #161b25;          /* white 5 % on the night */
+  --card-line: #2b303a;     /* white 13 % */
+  --text: #ebecee;          /* white 92 % */
+  --muted: #a7a9ac;         /* white 64 %: nothing lighter than this for secondary text */
+  --line: #31353e;          /* white 16 % */
+  --accent: #ff3d7f;
+  --accent-ink: #ff8db3;
+  --blue: #5aa2f0;
+  --blue-deep: #2f6fc0;
+  --green: #4fd67f;
+  --green-deep: #1f9d4d;
+  --violet: #a58bff;
+  --violet-deep: #6a48e0;
+  --wait: #ffc44d;
+  --radius: 4.5pt;          /* 6 px */
+  --sans: 'Geist', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Geist Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --tone: var(--accent);
+  --tone-deep: var(--accent);
+  --tone-rgb: 255, 61, 127;
 }
-@page { size: 7in 9in; margin: 0.75in 0.7in 0.7in 0.7in; }
+[data-tone="blue"] { --tone: var(--blue); --tone-deep: var(--blue-deep); --tone-rgb: 90, 162, 240; }
+[data-tone="green"] { --tone: var(--green); --tone-deep: var(--green-deep); --tone-rgb: 79, 214, 127; }
+[data-tone="violet"] { --tone: var(--violet); --tone-deep: var(--violet-deep); --tone-rgb: 165, 139, 255; }
+
+@page { size: 7in 9in; margin: 0.6in 0.62in 0.8in 0.62in; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--paper); }
+html, body { margin: 0; background: transparent; }
 body {
-  font-family: 'Libre Baskerville', Georgia, serif;
-  color: var(--ink); font-size: 9.3pt; line-height: 1.5;
+  font-family: var(--sans); color: var(--text); font-size: 10pt; line-height: 1.45;
+  counter-reset: part;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+/* On screen (a preview in the browser) there is no build.py to paint the night. */
+@media screen {
+  html { background: var(--night); }
+  body:not(.cover-page) { max-width: 5.76in; margin: 0 auto; padding: 0.6in 0; }
 }
 body.mac .win, body.win .mac { display: none !important; }
 
-.page { page-break-before: always; }
-.page:first-child { page-break-before: auto; }
+.page { break-before: page; }
+.page:first-of-type { break-before: auto; }
 
-h1 { color: var(--red); font-weight: 400; font-size: 19pt; margin: 0 0 0.35em; line-height: 1.2; }
-h2 { font-size: 11pt; margin: 1.2em 0 0.25em; color: var(--ink); }
-h3 { font-size: 10pt; margin: 1.2em 0 0.2em; font-style: italic; font-weight: 400; color: var(--soft); }
-p { margin: 0 0 0.7em; text-align: justify; hyphens: auto; }
-p + p { text-indent: 1.4em; }
-a { color: var(--blue); text-decoration: none; }
-strong { color: #2a1d14; }
-ul, ol { margin: 0.3em 0 0.8em 1.1em; padding: 0; }
-li { margin-bottom: 0.25em; }
-
-.part-opener { text-align: center; padding-top: 0.1in; }
-.part-opener .label { letter-spacing: 0.25em; font-size: 8pt; text-transform: uppercase; color: var(--soft); }
-.part-opener h1 { font-size: 26pt; margin-top: 0.15em; }
-.part-opener img { width: 100%; height: 4.6in; object-fit: cover; border-radius: 2px; margin-top: 0.15in;
-  box-shadow: 0 1px 0 rgba(0,0,0,.08); }
-.part-opener .fig { text-align: left; }
-.tab { display: inline-block; width: 0.5in; height: 5px; border-radius: 3px; margin-bottom: 0.1in; }
-.t-red { background: var(--red); } .t-blue { background: var(--blue); } .t-yellow { background: var(--yellow); }
-.t-pink { background: var(--neon); } .t-night { background: var(--night); }
-
-.fig { font-size: 7.5pt; color: var(--soft); margin: 0.3em 0 1em; font-style: italic; }
-
-code, pre { font-family: 'JetBrains Mono', Consolas, monospace; }
-code { font-size: 8.3pt; background: #ebe2cf; padding: 0.05em 0.3em; border-radius: 3px; }
-pre {
-  background: var(--night); color: #e9e6f2; font-size: 7.4pt; line-height: 1.5;
-  padding: 0.75em 0.9em; border-radius: 6px; white-space: pre-wrap; word-break: break-word;
-  border-left: 3px solid var(--neon); margin: 0.6em 0 1em; page-break-inside: avoid;
+/* ---------- Text ---------- */
+h1, h2, h3 { color: #fff; break-after: avoid; break-inside: avoid; }
+h1 { font-weight: 700; font-size: 20pt; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.45em; text-wrap: balance; }
+/* The small disc of the chapter's colour above every title: the big disc of the chapter opening, in small. */
+h1::before {
+  content: ""; display: block; width: 7pt; height: 7pt; border-radius: 50%; margin: 3pt 0 7pt 3pt;
+  background: var(--tone); box-shadow: 0 0 0 3pt rgba(var(--tone-rgb), 0.28);
 }
-pre .c { color: #8f8aa6; }
-pre .k { color: #ffd166; }
-
-.box {
-  border: 1.5px dashed #c9a87c; background: #f1e3c8; padding: 0.7em 0.9em; margin: 1em 0;
-  font-size: 8.8pt; line-height: 1.5; page-break-inside: avoid;
-}
-.box p { text-align: left; }
-.box p + p { text-indent: 0; }
-.box b.lead { color: var(--red); }
-.box.blue { border-color: #8ea6dc; background: #e4e9f3; }
-.box.blue b.lead { color: var(--blue); }
-
-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 0.6em 0 1em; page-break-inside: avoid; }
-th { text-align: left; font-weight: 700; border-bottom: 1.5px solid var(--ink); padding: 0.25em 0.4em; }
-td { border-bottom: 1px solid #dccdb4; padding: 0.3em 0.4em; vertical-align: top; }
-td code { white-space: nowrap; }
-
-.dedication { text-align: center; padding-top: 2.4in; font-style: italic; font-size: 11pt; color: var(--soft); }
-.toc { list-style: none; margin: 0; padding: 0; }
-.toc li { display: flex; gap: 0.5em; border-bottom: 1px dotted #c8b79c; padding: 0.35em 0; }
-.toc li span:first-child { min-width: 4.6em; color: var(--soft); font-size: 8.5pt; padding-top: 0.15em; }
-.toc li small { display: block; color: var(--soft); font-size: 7.8pt; }
-.signature { text-align: right; font-style: italic; margin-top: 1.4em; }
-.small { font-size: 8.3pt; color: var(--soft); }
-.cassette { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0.2em 1em; font-size: 9pt; margin: 0.6em 0 1em; }
-.cassette div:nth-child(odd) { font-weight: 700; color: var(--red); }
-.gloss dt { font-weight: 700; margin-top: 0.55em; }
-.gloss dd { margin: 0 0 0 1em; font-size: 9pt; }
-.cheat h2 { margin-top: 0.8em; }
-.cheat table { font-size: 7.8pt; }
-.stamp { display: inline-block; border: 1.5px solid var(--red); color: var(--red); padding: 0.05em 0.5em;
-  font-size: 7.5pt; letter-spacing: 0.1em; text-transform: uppercase; transform: rotate(-2deg); }
-
-pre.ascii {
-  background: var(--night); color: #d9d4e8; font-size: 7.2pt; line-height: 1.18;
-  font-family: 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
-  border-left: none; border-radius: 8px; padding: 0.7em 0.9em; text-align: left;
-  white-space: pre; word-break: normal; overflow: hidden; margin: 0.5em 0 0.2em;
-}
-pre.ascii .o { color: #e07a52; } pre.ascii .r { color: #ff5a5f; } pre.ascii .b { color: #6fa8ff; }
-pre.ascii .y { color: #ffd166; } pre.ascii .p { color: #ff6fa3; } pre.ascii .g { color: #8f8aa6; }
-pre.ascii .w { color: #ffffff; font-weight: 600; }
+h1.cont { margin-top: 0.9em; padding-top: 10pt; border-top: 1px solid var(--line); }
+h1.newpage { break-before: page; }
+h2 { font-size: 12.5pt; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; margin: 1.1em 0 0.3em; }
+h3 { font-size: 10.5pt; font-weight: 600; margin: 1.2em 0 0.2em; color: var(--muted); }
+p { margin: 0 0 0.7em; orphans: 2; widows: 2; text-wrap: pretty; }
+a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2pt; }
+strong { color: #fff; font-weight: 600; }
+ul, ol { margin: 0.3em 0 0.9em 1.3em; padding: 0; }
+li { margin-bottom: 0.3em; break-inside: avoid; }
+li::marker { color: var(--tone); font-weight: 600; }
 .center { text-align: center; }
+.small { font-size: 8.6pt; color: var(--muted); }
+.signature { text-align: right; font-style: italic; margin-top: 1.2em; color: var(--muted); }
+.fig { font-size: 8.4pt; line-height: 1.4; color: var(--muted); margin: 0.45em 0 1.1em; font-style: italic; break-before: avoid; }
+.rule-line { text-align: center; font-size: 12pt; }
+
+/* ---------- Chapter opening: glowing disc, small coloured line, very big title ---------- */
+.part-opener { padding-top: 0.42in; counter-increment: part; }
+.part-opener .tab {
+  position: relative; display: grid; place-items: center; width: 46pt; height: 46pt; margin: 0 0 22pt 2pt;
+  border-radius: 50%; background: var(--tone-deep); color: #fff; font: 600 19pt/1 var(--mono);
+}
+.part-opener .tab::before {
+  content: ""; position: absolute; inset: -27pt; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--tone-rgb), 0.55) 44%, rgba(var(--tone-rgb), 0.16) 70%, rgba(var(--tone-rgb), 0) 100%);
+}
+.part-opener .tab::after { content: counter(part); }
+.part-opener .label { color: var(--tone); font-size: 11.5pt; margin: 0 0 3pt; }
+.part-opener h1 { font-size: 36pt; line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 18pt; }
+.part-opener h1::before { content: none; }
+.part-opener img {
+  display: block; width: 100%; height: 4.2in; object-fit: cover;
+  border-radius: var(--radius); border: 1px solid var(--card-line);
+}
+img.strip { display: block; width: 100%; height: 1.1in; object-fit: cover; margin-top: 0.8em;
+  border-radius: var(--radius); border: 1px solid var(--card-line); }
+
+/* ---------- Code: the site's copy block (dark well, light border, a tab with the name) ---------- */
+code, pre { font-family: var(--mono); }
+code {
+  font-size: 0.88em; color: var(--accent-ink); background: rgba(255, 255, 255, 0.09);
+  padding: 0.08em 0.36em; border-radius: 3pt; overflow-wrap: break-word;
+}
+pre {
+  background: var(--well); color: #e7e9f3; font-size: 8.6pt; line-height: 1.55;
+  padding: 9pt 11pt; border: 1px solid var(--well-line); border-radius: var(--radius);
+  white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+  margin: 0.6em 0 1em; break-inside: avoid;
+}
+pre:not(.ascii).mac::before, pre:not(.ascii).win::before {
+  content: "Terminal"; display: block; margin: -9pt -11pt 8pt; padding: 4pt 11pt;
+  border-bottom: 1px solid #23272f; color: var(--muted); font-size: 7.6pt; line-height: 1.4;
+}
+pre:not(.ascii).win::before { content: "PowerShell"; }
+pre .c { color: var(--muted); }
+pre .k { color: var(--accent-ink); font-weight: 600; }
+
+/* Drawings made of characters: one font that has every box and block character, never wrapped. */
+pre.ascii {
+  font-family: 'Cascadia Mono', 'Cascadia Code', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+  /* --cols = the longest line of the drawing (set on each one): as big as the box allows, and centred.
+     0.61 = widest character of the fonts above, in em; 396pt = the box (5.76in) less its border and 8pt each side. */
+  --cols: 78; color: #d6d9e6; font-size: min(9.2pt, calc(396pt / var(--cols) / 0.61)); line-height: 1.2;
+  padding: 11pt 0 11pt calc((100% - 2px - var(--cols) * 1ch) / 2);
+  white-space: pre; overflow-wrap: normal; word-break: normal; overflow: hidden; margin: 0.6em 0 0.2em; break-after: avoid;
+}
+pre.ascii .r { color: var(--accent); } pre.ascii .p { color: var(--accent-ink); }
+pre.ascii .b { color: var(--blue); } pre.ascii .y { color: var(--wait); }
+pre.ascii .o { color: var(--violet); } pre.ascii .g { color: var(--muted); }
+pre.ascii .w { color: #fff; font-weight: 600; }
+pre.ascii .claw { color: #e9875f; }
+
+/* ---------- Cards: dark glass, faint border ---------- */
+.box {
+  background: var(--card); border: 1px solid var(--card-line); border-radius: var(--radius);
+  padding: 11pt 13pt; margin: 1em 0; break-inside: avoid; --mark: var(--accent);
+}
+.box.blue { --mark: var(--blue-deep); }
+.box p:last-child { margin-bottom: 0; }
+.box pre { margin: 0.7em 0 0; }
+/* The marker: a stroke of colour under the lead words. Kept under the baseline so the letters stay on the dark. */
+.box b.lead, .marked-small {
+  color: #fff; font-weight: 700;
+  text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 0.3em;
+  text-underline-offset: 0.1em; text-decoration-skip-ink: none;
+}
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 9.3pt; line-height: 1.4; margin: 0.7em 0 1.1em; break-inside: avoid; }
+th { text-align: left; font-weight: 600; font-size: 8.6pt; color: var(--muted); border-bottom: 1px solid var(--line); padding: 4pt 5pt; vertical-align: bottom; }
+td { border-bottom: 1px solid #232730; padding: 4pt 5pt; vertical-align: top; }
+td code { white-space: nowrap; }
+td.small { font-size: 8.2pt; }
+
+/* ---------- Front matter ---------- */
+.dedication { text-align: center; padding-top: 1.9in; font-size: 13pt; line-height: 1.55; color: var(--text); }
+.dedication .gem { display: block; width: 30pt; height: 46.5pt; margin: 0 auto 26pt; }
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { display: flex; gap: 12pt; border-bottom: 1px solid #232730; padding: 8pt 0; margin: 0; }
+.toc li span:first-child { min-width: 4.2em; color: var(--accent-ink); font: 9pt/1.5 var(--mono); padding-top: 1.5pt; }
+.toc li div { color: #fff; font-weight: 600; font-size: 11pt; }
+.toc li small { display: block; color: var(--muted); font-weight: 400; font-size: 8.8pt; margin-top: 1pt; }
+
+/* ---------- Pieces ---------- */
+.cassette { display: grid; grid-template-columns: 1fr 2.2fr; gap: 0; font-size: 9.6pt; margin: 0.7em 0 1em; break-inside: avoid; }
+.cassette div { padding: 4pt 5pt; border-bottom: 1px solid #232730; }
+.cassette div:nth-child(odd) { font-weight: 600; color: var(--accent-ink); }
+.gloss { columns: 2; column-gap: 20pt; margin: 0; }
+.gloss dt { font-weight: 600; color: #fff; margin-top: 0.5em; break-after: avoid; }
+.gloss dt:first-child { margin-top: 0; }
+.gloss dd { margin: 0; font-size: 9pt; line-height: 1.38; color: var(--text); break-before: avoid; break-inside: avoid; }
+.cheat h2 { margin-top: 0.9em; }
+.cheat table { font-size: 8.6pt; margin-bottom: 0.6em; }
+.cheat td { padding: 3.5pt 4pt; }
+.stamp {
+  display: inline-block; vertical-align: middle; margin-left: 8pt; padding: 3pt 7pt; border: 1.2pt solid var(--accent);
+  border-radius: 3pt; color: var(--accent-ink); font: 600 7.6pt/1 var(--mono); letter-spacing: 0.1em;
+  text-transform: uppercase; transform: rotate(-3deg);
+}
+
+/* ---------- The crystal ---------- */
+.gem { display: inline-block; }
+.gem svg { display: block; width: 100%; height: 100%; }
+/* In a drawing made of characters: exactly 7 characters wide, and it must not push the lines apart. */
+pre.ascii .gem { width: 7ch; height: 1.5em; margin: -0.4em 0; vertical-align: middle; }
+pre.ascii .gem svg { width: auto; margin: 0 auto 0 0.6ch; }
+.dedication .hi { color: var(--accent-ink); font: 9.5pt var(--mono); margin-top: 1.2em; }

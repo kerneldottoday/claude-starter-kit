@@ -5,6 +5,7 @@ Run: python -m pytest handbook
 import json
 import pathlib
 import re
+import subprocess
 
 import build
 import pytest
@@ -13,6 +14,15 @@ from playwright.sync_api import Error as PlaywrightError
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 GUIDE = (HERE / "guide.html").read_text(encoding="utf-8")
+TEXT_SUFFIXES = {".md", ".html", ".json", ".py"}
+
+
+def publishable_files() -> list[pathlib.Path]:
+    """Files git would publish (tracked, or new and not ignored): build output and node_modules stay out."""
+    listed = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+                            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    paths = (ROOT / name for name in listed.split("\0") if name)
+    return sorted(p for p in paths if p.suffix in TEXT_SUFFIXES and p.is_file())
 EDITION_FILES = sorted((HERE / "editions").glob("*.json"))
 PRIVATE_MARKERS = re.compile(r"abby|whatsapp|\+33|@gmail|recca", re.IGNORECASE)
 
@@ -65,8 +75,7 @@ def test_load_edition_reports_broken_json(tmp_path: pathlib.Path) -> None:
 
 @pytest.mark.parametrize(
     "path",
-    [p for p in ROOT.rglob("*") if p.suffix in {".md", ".html", ".json", ".py"} and ".git" not in p.parts
-     and p.name != "test_build.py"],
+    [p for p in publishable_files() if p.name != "test_build.py"],
     ids=lambda p: str(p.relative_to(ROOT)),
 )
 def test_no_private_details_in_the_repo(path: pathlib.Path) -> None:
@@ -82,7 +91,7 @@ def test_files_linked_from_readme_exist() -> None:
 
 @pytest.mark.parametrize(
     "path",
-    [p for p in ROOT.rglob("*") if p.suffix in {".md", ".html", ".json", ".py"} and ".git" not in p.parts],
+    publishable_files(),
     ids=lambda p: str(p.relative_to(ROOT)),
 )
 def test_no_invisible_control_characters(path: pathlib.Path) -> None:
