@@ -1,4 +1,4 @@
-/* The stage. Base rules = one still screen (reduced motion, or no WebGL). The pinned scene is added below. */
+/* The hero: one still screen, the logo above the title, the three steps below. */
 .stage {
   position: relative;
 }
@@ -21,12 +21,6 @@
   justify-content: center;
   min-height: calc(100svh - var(--header) - 80px);
   text-align: center;
-}
-
-.canvas,
-.halo,
-.chevrons {
-  display: none;
 }
 
 .logo {
@@ -98,92 +92,6 @@
 .captions p {
   margin: 6px 0 0;
   color: var(--muted);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .stage:not([data-live="off"]) {
-    height: 220svh;
-  }
-
-  .stage:not([data-live="off"]) .pin {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    justify-content: center;
-    padding-bottom: 24px;
-  }
-
-  .stage:not([data-live="off"]) .intro {
-    min-height: 0;
-    opacity: calc(1 - clamp(0, (var(--p, 0) - 0.03) / 0.17, 1));
-    transform: translateY(calc(var(--p, 0) * -140px));
-  }
-
-  /* Once it has faded, the button must not be reachable by keyboard. */
-  .stage[data-far] .intro {
-    visibility: hidden;
-  }
-
-  .stage:not([data-live="off"]) .logo {
-    display: none;
-  }
-
-  .stage:not([data-live="off"]) .canvas {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.8s ease;
-  }
-
-  .stage[data-live="on"] .canvas {
-    opacity: 1;
-  }
-
-  .stage:not([data-live="off"]) .halo {
-    display: block;
-    position: absolute;
-    left: 50%;
-    top: 46%;
-    width: min(900px, 120vw);
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(122, 86, 255, 0.34), rgba(255, 61, 127, 0.1) 48%, transparent 72%);
-    opacity: clamp(0, calc((var(--p, 0) - 0.42) / 0.3), 1);
-  }
-
-  .stage:not([data-live="off"]) .captions {
-    position: absolute;
-    left: 50%;
-    bottom: 7svh;
-    width: calc(100% - 48px);
-    translate: -50% 0;
-    opacity: clamp(0, calc((var(--p, 0) - 0.62) / 0.2), 1);
-    transform: translateY(calc((1 - clamp(0, calc((var(--p, 0) - 0.62) / 0.2), 1)) * 28px));
-  }
-
-  .stage:not([data-live="off"]) .chevrons {
-    display: block;
-    margin-top: 44px;
-    color: rgba(255, 255, 255, 0.4);
-    animation: nudge 2.4s ease-in-out infinite;
-  }
-}
-
-@keyframes nudge {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translateY(8px);
-    opacity: 1;
-  }
 }
 
 .statement {

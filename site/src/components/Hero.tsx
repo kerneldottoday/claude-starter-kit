@@ -5,7 +5,6 @@ import { WATCH } from "@/engine/watch";
 import { REPO_URL } from "@/site";
 import { Mascot } from "./Mascot";
 import { SectionHead } from "./SectionHead";
-import { Stage } from "./Stage";
 import { TerminalDemo } from "./TerminalDemo";
 import styles from "./Hero.module.css";
 
@@ -38,9 +37,6 @@ function Intro() {
       <a className={`btn-primary ${styles.cta}`} href="#setup">
         Start my setup <span aria-hidden="true">↓</span>
       </a>
-      <svg className={styles.chevrons} width="26" height="40" viewBox="0 0 26 40" aria-hidden="true" focusable="false">
-        <path d="M2 2l11 10L24 2M2 15l11 10 11-10M2 28l11 10 11-10" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
     </div>
   );
 }
@@ -92,19 +88,21 @@ export function Verified() {
 export function Hero() {
   return (
     <>
-      <Stage labelledBy="hero-title">
-        <Intro />
-        <ol className={styles.captions}>
-          {STEPS.map((step, i) => (
-            <li key={step.id}>
-              <strong>
-                <span>{i + 1}.</span> {step.title}
-              </strong>
-              <p>{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Stage>
+      <section className={styles.stage} aria-labelledby="hero-title">
+        <div className={styles.pin}>
+          <Intro />
+          <ol className={styles.captions}>
+            {STEPS.map((step, i) => (
+              <li key={step.id}>
+                <strong>
+                  <span>{i + 1}.</span> {step.title}
+                </strong>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
       <p className={`wrap ${styles.statement}`}>
         A setup for Claude Code. <br />
         Made only of <strong>official tools</strong>, each <strong>checked against its docs</strong>.
