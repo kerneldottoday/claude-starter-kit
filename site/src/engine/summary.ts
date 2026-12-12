@@ -1,4 +1,5 @@
 import { GENERIC_MISSIONS } from "./archetypes";
+import { PACKS } from "./catalogSkills";
 import { INTERVIEW, listOf } from "./text";
 import { normalizePicks } from "./selection";
 import type { Archetype, CatalogItem, Os, Profile } from "./types";
@@ -12,13 +13,18 @@ function hasSteps(item: CatalogItem, os: Os): boolean {
   return item.setup.some((s) => s.os === undefined || s.os === os);
 }
 
-/** One line per tool with something to set up. The connectors share one line, like in the prompt. */
+/** One line per tool with something to set up. The connectors share one line, like in the prompt; so does a pack. */
 function toolLines(items: readonly CatalogItem[], os: Os): readonly string[] {
   const connectors = items.filter((i) => i.connector !== undefined);
   return items.flatMap((i) => {
     if (i.connector !== undefined) {
       const line = `Connects ${listOf(connectors.map((c) => c.name))} in one trip to your browser${needs(connectors.map((c) => c.needsAccount))}`;
       return i === connectors[0] ? [line] : [];
+    }
+    if (i.pack !== undefined) {
+      const members = items.filter((m) => m.pack === i.pack);
+      const pack = PACKS.find((p) => p.id === i.pack);
+      return pack && i === members[0] ? [`Installs ${pack.name}: ${listOf(members.map((m) => m.name))}`] : [];
     }
     return hasSteps(i, os) ? [i.summary ?? `Sets up ${i.name}${needs([i.needsAccount])}`] : [];
   });

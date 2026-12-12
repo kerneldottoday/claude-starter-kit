@@ -101,7 +101,7 @@ def test_no_invisible_control_characters(path: pathlib.Path) -> None:
 
 
 @pytest.mark.skipif(not (HERE / "img" / "cover.jpg").exists(), reason="photos not downloaded (python fetch_images.py)")
-def test_full_build_produces_both_pdfs(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_full_build_produces_every_edition(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:
     pymupdf = pytest.importorskip("pymupdf")
     monkeypatch.setattr("sys.argv", ["build.py", "--edition", str(HERE / "editions" / "example-sam.json"),
                                      "--out", str(tmp_path)])

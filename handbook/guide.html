@@ -21,7 +21,8 @@
   <ul>
     <li><strong>Grey boxes</strong> are things you type. Don't retype long ones: copy them from the <strong>Starter Kit</strong> (Part 4 explains where it lives).</li>
     <li><strong>Dashed boxes</strong> are tips from people who learned things the hard way, so you don't have to.</li>
-    <li>This is the <strong>{{EDITION}} edition</strong>. If you're on the other kind of computer, grab the other PDF from the Starter Kit.</li>
+    <li>This is the <strong>{{EDITION}} edition</strong>. On another kind of computer? The Starter Kit has a PDF for Mac, Windows and Linux.</li>
+    <li><strong>In a hurry?</strong> The Startite website (<a>startite.pages.dev</a>) builds your setup prompt in a few clicks. This book explains what that prompt does, and why.</li>
   </ul>
 </section>
 
@@ -98,6 +99,7 @@
   <h2>2. Your computer</h2>
   <p class="mac">A Mac with <strong>macOS 13 (Ventura) or newer</strong>. Check: Apple menu (top left) → About This Mac.</p>
   <p class="win"><strong>Windows 10 (version 1809 or later) or Windows 11</strong>. Check: Start → type <em>winver</em> → Enter.</p>
+  <p class="linux"><strong>Ubuntu 20.04, Debian 10 or newer</strong> (other recent systems usually work too). Check: Settings → About.</p>
   <p>At least 4 GB of memory and an internet connection. That's it.</p>
   <h2>3. Ten quiet minutes</h2>
   <p>Seriously. Installing is easy, but the first time you see a terminal you'll want to read slowly.</p>
@@ -107,6 +109,10 @@
   <div class="mac">
     <p><strong>Open it:</strong> press <code>⌘ Cmd</code> + <code>Space</code>, type <em>Terminal</em>, press Enter.</p>
     <p><strong>Paste:</strong> <code>⌘ Cmd</code> + <code>V</code>. <strong>Run:</strong> press Enter.</p>
+  </div>
+  <div class="linux">
+    <p><strong>Open it:</strong> press <code>Ctrl</code> + <code>Alt</code> + <code>T</code>. If nothing opens, press the Super key (the one with the logo), type <em>Terminal</em>, press Enter.</p>
+    <p><strong>Paste:</strong> <code>Ctrl</code> + <code>Shift</code> + <code>V</code> (with Shift: plain Ctrl + V does nothing here). <strong>Run:</strong> press Enter.</p>
   </div>
   <div class="win">
     <p><strong>Open it:</strong> press the Windows key, type <em>PowerShell</em>, press Enter. (Not "PowerShell ISE", not "Command Prompt".) You'll see <code>PS C:\Users\you&gt;</code>: the <code>PS</code> means you're in the right place.</p>
@@ -121,25 +127,27 @@
   <h2>Step 1 — Paste one line</h2>
   <p>In the terminal, paste this and press Enter:</p>
   <pre class="mac">curl -fsSL https://claude.ai/install.sh | bash</pre>
+  <pre class="linux">if command -v curl &gt;/dev/null; then curl -fsSL https://claude.ai/install.sh | bash; else wget -qO- https://claude.ai/install.sh | bash; fi</pre>
   <pre class="win">irm https://claude.ai/install.ps1 | iex</pre>
-  <p>It stays silent for a minute while it downloads. That's fine. When it's done, <strong>close the terminal and open a new one</strong> (so it notices the new program).</p>
+  <p>It stays silent for a minute while it downloads. That's fine: wait until the terminal gives you a new line to type on.</p>
   <div class="win box blue"><p><b class="lead">Recommended extra for Windows:</b> install <strong>Git for Windows</strong> (git-scm.com → Download for Windows → next, next, next). Claude Code works without it, but it works better with it. You can also ask Claude to install it for you later.</p></div>
-  <h2>Step 2 — Check it's there</h2>
+  <h2>Step 2 — Tell your terminal where Claude lives</h2>
+  <p>The installer puts Claude Code on your computer, but it doesn't tell your terminal where to find it. Everyone does this once. Paste this and press Enter (it is also in the Kit: <code>1-setup/0-IF-CLAUDE-IS-NOT-FOUND.md</code>):</p>
+  <pre class="mac">grep -qs '.local/bin' ~/.zshrc || echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc; source ~/.zshrc</pre>
+  <pre class="linux">grep -qs '.local/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc; source ~/.bashrc</pre>
+  <pre class="win">$b = "$env:USERPROFILE\.local\bin"; $p = [Environment]::GetEnvironmentVariable('PATH', 'User'); if (-not "$p".Contains($b)) { [Environment]::SetEnvironmentVariable('PATH', "$p;$b", 'User') }; $env:PATH += ";$b"</pre>
+  <p>Nothing appears: that's the sign it worked. Now check:</p>
   <pre>claude --version</pre>
   <p>If you see a version number, congratulations: Claude Code is installed.</p>
-  <div class="box"><p><b class="lead">It says <span class="mac">“command not found”</span><span class="win">“'claude' is not recognized”</span>?</b> Claude Code is installed; your terminal just doesn't know where to look yet. The installer even says so in its last lines. Paste these two lines (they're also in the Kit: <code>1-setup/0-IF-CLAUDE-IS-NOT-FOUND.md</code>), press Enter, close the terminal, open a new one and try again. You only do this once.</p>
-  <pre class="mac">echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc
-source ~/.zshrc</pre>
-  <pre class="win">$p = [Environment]::GetEnvironmentVariable('PATH', 'User')
-[Environment]::SetEnvironmentVariable('PATH', "$p;$env:USERPROFILE\.local\bin", 'User')</pre></div>
+  <div class="box"><p><b class="lead">It says <span class="mac linux">“command not found”</span><span class="win">“'claude' is not recognized”</span>?</b> Close the terminal, open a new one and type <code>claude --version</code> again. Pasting the line of step 2 a second time is harmless.</p></div>
   <h2>Step 3 — Your first conversation</h2>
-  <pre class="mac">mkdir -p ~/Claude-test &amp;&amp; cd ~/Claude-test &amp;&amp; claude</pre>
+  <pre class="mac linux">mkdir -p ~/Claude-test &amp;&amp; cd ~/Claude-test &amp;&amp; claude</pre>
   <pre class="win">mkdir $HOME\Claude-test -Force; cd $HOME\Claude-test; claude</pre>
   <p>(That creates a practice folder, walks into it and starts Claude.) The first time, a browser window opens: <strong>log in with your Claude account</strong> and come back to the terminal. Claude asks whether you trust this folder: you do, press Enter.</p>
   <p>Now type, in plain English:</p>
   <pre>Hi! Create a file called hello.txt with a short poem about rain in Tokyo, then open it.</pre>
   <p>Claude will tell you what it plans to do and <strong>ask permission</strong> before creating the file. Press Enter to say yes. A moment later, a poem exists on your computer that didn't before. You just directed your first agent.</p>
-  <pre class="ascii mac"><span class="g">┌─ Terminal ──────────────────────────────────────────── </span><span class="r">●</span> <span class="y">●</span> <span class="b">●</span><span class="g"> ┐</span>
+  <pre class="ascii mac linux"><span class="g">┌─ Terminal ──────────────────────────────────────────── </span><span class="r">●</span> <span class="y">●</span> <span class="b">●</span><span class="g"> ┐</span>
 <span class="g">│</span> <span class="b">~/Claude-test $</span> claude --version
 <span class="g">│</span> <span class="y">2.x.x (Claude Code)</span>
 <span class="g">│</span> <span class="b">~/Claude-test $</span> claude
@@ -277,7 +285,7 @@ source ~/.zshrc</pre>
 <section class="page">
   <h1>Step 2 — Build Your Home Base</h1>
   <p>Create your real folder and start Claude inside it:</p>
-  <pre class="mac">mkdir -p ~/Claude &amp;&amp; cd ~/Claude &amp;&amp; claude</pre>
+  <pre class="mac linux">mkdir -p ~/Claude &amp;&amp; cd ~/Claude &amp;&amp; claude</pre>
   <pre class="win">mkdir $HOME\Claude -Force; cd $HOME\Claude; claude</pre>
   <p>Then copy <code>1-setup/2-SETUP-PROMPT.md</code> from the Kit and paste it. One prompt, five steps. Claude will:</p>
   <ol>
@@ -318,7 +326,7 @@ source ~/.zshrc</pre>
     <tr><td><code>CHECKUP</code></td><td>After a long break: checks that Claude Code and your tools still work, then sums up your projects</td></tr>
   </table>
   <h2>A typical day</h2>
-  <pre class="mac">cd ~/Claude &amp;&amp; claude
+  <pre class="mac linux">cd ~/Claude &amp;&amp; claude
 <span class="k">RESUME TRIP-BOOK</span>
 <span class="c">… you work …</span>
 <span class="k">save</span>
@@ -374,7 +382,7 @@ source ~/.zshrc</pre>
     <tr><td><code>/resume</code></td><td>Reopen a past chat</td><td><code>/rewind</code></td><td>Undo (chat + files)</td></tr>
     <tr><td><code>/effort</code></td><td>How hard it thinks</td><td><code>/doctor</code></td><td>Checks your install</td></tr>
   </table>
-  <p class="small">Also: type <code>@</code> then a file name to point at a file; drag an image into the terminal, or paste a screenshot with <span class="mac"><code>Ctrl</code> + <code>V</code></span><span class="win"><code>Alt</code> + <code>V</code></span>, to show it to Claude.</p>
+  <p class="small">Also: type <code>@</code> then a file name to point at a file; drag an image into the terminal, or paste a screenshot with <span class="mac linux"><code>Ctrl</code> + <code>V</code></span><span class="win"><code>Alt</code> + <code>V</code></span>, to show it to Claude.</p>
 </section>
 
 <section class="page">
@@ -446,7 +454,7 @@ source ~/.zshrc</pre>
     <tr><td>Create</td><td>PDFs, HTML pages</td><td>Canva · GitHub + Vercel</td></tr>
     <tr><td>Get organized</td><td>A one-file mini-app, notes in <code>.md</code></td><td>Obsidian · Google connectors</td></tr>
     <tr><td>Have a website</td><td>HTML/CSS on your computer</td><td>GitHub · Vercel · a domain name</td></tr>
-    <tr><td>Sell / freelance</td><td>A one-page site + contact link</td><td>Stripe (payments)</td></tr>
+    <tr><td>Sell / freelance</td><td>A one-page site + contact link</td><td>Marketing skills · Stripe (payments)</td></tr>
     <tr><td>Automate chores</td><td>Small Python scripts</td><td>A scheduled task</td></tr>
   </table>
   <h2>Who's who</h2>
@@ -455,8 +463,10 @@ source ~/.zshrc</pre>
     <li><strong>Vercel</strong> — puts a website online straight from GitHub. Free for personal sites.</li>
     <li><strong>Python</strong> — the language Claude uses for scripts. It installs it when needed.</li>
     <li><strong>HTML / CSS</strong> — what every web page is made of: content, then style.</li>
+    <li><strong>Skills</strong> — ready-made know-how you add to Claude: documents, posters, better-looking pages, marketing. Anthropic publishes some; independent authors publish others.</li>
   </ul>
   <div class="box"><p><b class="lead">The question that saves money:</b> "Do I really need this tool for my project, or can we do without?" Ask it every time someone (including Claude) suggests a new service.</p></div>
+  <div class="box"><p><b class="lead">The question that keeps you safe:</b> "Who makes this tool?" Anthropic, the company behind the app, or an independent author. A community tool can be excellent; it is simply yours to choose, never something added behind your back. The Startite site writes the answer on every tool.</p></div>
 </section>
 
 <!-- ============ PART 7 ============ -->
@@ -527,7 +537,7 @@ source ~/.zshrc</pre>
 <section class="page cheat">
   <h1>Cheat Sheet <span class="stamp">keep me</span></h1>
   <h2>Start</h2>
-  <pre class="mac">cd ~/Claude &amp;&amp; claude</pre>
+  <pre class="mac linux">cd ~/Claude &amp;&amp; claude</pre>
   <pre class="win">cd $HOME\Claude; claude</pre>
   <h2>Magic words</h2>
   <table>

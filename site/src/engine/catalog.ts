@@ -1,7 +1,11 @@
+import { GIT_HELP, SKILL_ITEMS } from "./catalogSkills";
 import type { CatalogItem, Category } from "./types";
 
+export { PACKS } from "./catalogSkills";
+
 /**
- * The Startite catalog: 20 entries max, official or vetted tools only, never an API key.
+ * The Startite catalog: 24 entries max, never an API key. Every entry says who makes it (origin).
+ * Community tools sit in their own category, are never ticked for the person and never part of a profile.
  * verifiedAt = date of the last manual check against the official docs (null = not verified yet).
  */
 
@@ -14,6 +18,7 @@ export const CATEGORIES: readonly Category[] = [
   { id: "data", title: "Data & charts" },
   { id: "create", title: "Create" },
   { id: "automate", title: "Automate" },
+  { id: "community", title: "Community picks" },
 ];
 
 /** The sentence typed after /statusline (tested in the handbook, 05/11/2026). */
@@ -24,7 +29,10 @@ export const STATUSLINE_REQUEST =
 export const STATUSLINE_COMMAND = `/statusline ${STATUSLINE_REQUEST}`;
 
 const ALL = ["mac", "windows", "linux"] as const;
-/** GitHub's official install on Linux needs an administrator password and changes with the distribution: not offered there yet. */
+/**
+ * GitHub's official install on Linux needs an administrator password and changes with the distribution: not offered there yet.
+ * Vercel goes with it: its steps publish a website through GitHub.
+ */
 const MAC_WINDOWS = ["mac", "windows"] as const;
 
 /** Checked against the official pages on 22/11/2026. */
@@ -36,7 +44,7 @@ const DEC = "2026-12-09";
 const GH_MAC_SCRIPT =
   "V=$(curl -fsSL https://api.github.com/repos/cli/cli/releases/latest | grep -m1 '\"tag_name\"' | cut -d'\"' -f4 | tr -d v); A=$(uname -m | sed 's/x86_64/amd64/'); curl -fsSL -o /tmp/gh.zip \"https://github.com/cli/cli/releases/download/v$V/gh_${V}_macOS_${A}.zip\" && unzip -oq /tmp/gh.zip -d /tmp && mkdir -p ~/.local/bin && cp \"/tmp/gh_${V}_macOS_${A}/bin/gh\" ~/.local/bin/ && ~/.local/bin/gh --version";
 
-export const CATALOG: readonly CatalogItem[] = [
+const BASE_ITEMS: readonly CatalogItem[] = [
   {
     id: "home-base",
     name: "Home base & save",
@@ -45,6 +53,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "builtin",
     os: ALL,
     needsAccount: null,
+    origin: "startite",
     source: "https://code.claude.com/docs/en/memory",
     verifiedAt: DEC,
     setup: [],
@@ -59,6 +68,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "builtin",
     os: ALL,
     needsAccount: null,
+    origin: "startite",
     source: "https://github.com/kerneldottoday/claude-starter-kit/blob/main/1-setup/1-IMPORT-FROM-CHATGPT.md",
     verifiedAt: DEC,
     setup: [
@@ -82,6 +92,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "builtin",
     os: ALL,
     needsAccount: null,
+    origin: "anthropic",
     source: "https://code.claude.com/docs/en/statusline",
     verifiedAt: DEC,
     setup: [
@@ -104,12 +115,14 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "skill",
     os: ALL,
     needsAccount: null,
+    origin: "anthropic",
     source: "https://github.com/anthropics/skills",
     verifiedAt: DEC,
     setup: [{ by: "claude", run: "claude plugin install document-skills --marketplace anthropics/skills" }],
     forClaude: "I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.",
     outside: "a plugin kept in Claude Code's own folder",
-    note: "Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.",
+    note: "Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins. " + GIT_HELP,
+    needsGit: true,
   },
   {
     id: "gmail",
@@ -119,6 +132,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "connector",
     os: ALL,
     needsAccount: "Google",
+    origin: "anthropic",
     source: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
     verifiedAt: DEC,
     connector: "Gmail",
@@ -133,6 +147,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "connector",
     os: ALL,
     needsAccount: "Google",
+    origin: "anthropic",
     source: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
     verifiedAt: DEC,
     connector: "Google Calendar",
@@ -147,6 +162,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "connector",
     os: ALL,
     needsAccount: "Google",
+    origin: "anthropic",
     source: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
     verifiedAt: DEC,
     connector: "Google Drive",
@@ -161,6 +177,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "connector",
     os: ALL,
     needsAccount: "Microsoft",
+    origin: "anthropic",
     source: "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365",
     verifiedAt: DEC,
     connector: "Microsoft 365",
@@ -175,6 +192,8 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "mcp",
     os: ALL,
     needsAccount: "Notion",
+    origin: "maker",
+    by: "Notion",
     source: "https://developers.notion.com/guides/mcp/get-started-with-mcp",
     verifiedAt: DEC,
     setup: [
@@ -192,6 +211,8 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "cli",
     os: MAC_WINDOWS,
     needsAccount: "GitHub (free)",
+    origin: "maker",
+    by: "GitHub",
     source: "https://github.com/cli/cli#installation",
     verifiedAt: DEC,
     setup: [
@@ -215,6 +236,7 @@ export const CATALOG: readonly CatalogItem[] = [
     ],
     forClaude: "GitHub is set up (gh). Explain what a commit and a push are the first time we use them.",
     outside: "the GitHub program (gh), installed on my computer",
+    needsGit: true,
   },
   {
     id: "vercel",
@@ -222,8 +244,10 @@ export const CATALOG: readonly CatalogItem[] = [
     blurb: "Put your website online with a real link, free for personal projects",
     category: "website",
     kind: "mcp",
-    os: ALL,
+    os: MAC_WINDOWS,
     needsAccount: "Vercel (free Hobby plan, personal use)",
+    origin: "maker",
+    by: "Vercel",
     source: "https://vercel.com/docs/agent-resources/vercel-mcp",
     verifiedAt: NOV,
     setup: [
@@ -242,6 +266,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "builtin",
     os: ALL,
     needsAccount: null,
+    origin: "anthropic",
     source: "https://code.claude.com/docs/en/tools-reference",
     verifiedAt: NOV,
     setup: [],
@@ -255,6 +280,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "builtin",
     os: ALL,
     needsAccount: null,
+    origin: "anthropic",
     source: "https://code.claude.com/docs/en/overview",
     verifiedAt: NOV,
     setup: [],
@@ -268,6 +294,8 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "connector",
     os: ALL,
     needsAccount: "Canva",
+    origin: "maker",
+    by: "Canva",
     source: "https://www.canva.com/help/mcp-agent-setup/",
     verifiedAt: NOV,
     connector: "Canva",
@@ -282,6 +310,8 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "connector",
     os: ALL,
     needsAccount: "Zapier (free plan: each action uses 2 tasks of the monthly quota)",
+    origin: "maker",
+    by: "Zapier",
     source: "https://zapier.com/mcp",
     verifiedAt: NOV,
     connector: "Zapier",
@@ -296,6 +326,7 @@ export const CATALOG: readonly CatalogItem[] = [
     kind: "extension",
     os: ALL,
     needsAccount: null,
+    origin: "anthropic",
     source: "https://code.claude.com/docs/en/chrome",
     verifiedAt: DEC,
     setup: [
@@ -311,3 +342,6 @@ export const CATALOG: readonly CatalogItem[] = [
     outside: "an extension in my web browser",
   },
 ];
+
+/** Catalog order is the order of the prompt: the skills come last. */
+export const CATALOG: readonly CatalogItem[] = [...BASE_ITEMS, ...SKILL_ITEMS];

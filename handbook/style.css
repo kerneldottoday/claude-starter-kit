@@ -18,7 +18,10 @@ body {
   color: var(--ink); font-size: 9.3pt; line-height: 1.5;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-body.mac .win, body.win .mac { display: none !important; }
+/* A passage tagged for one or two systems is hidden everywhere else. */
+body.mac :is(.win, .linux):not(.mac), body.win :is(.mac, .linux):not(.win), body.linux :is(.mac, .win):not(.linux) { display: none !important; }
+/* The hidden twin before it must not indent it like a second paragraph. */
+p.mac, p.win, p.linux { text-indent: 0; }
 
 .page { page-break-before: always; }
 .page:first-child { page-break-before: auto; }

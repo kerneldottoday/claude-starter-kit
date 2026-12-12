@@ -26,7 +26,7 @@ You don't need an account to read or copy anything here. You'll only need one la
 
 | Folder | What it's for | When |
 |---|---|---|
-| `guide/` | The handbook as PDF (Mac and Windows editions) | Start here |
+| `guide/` | The handbook as PDF (Mac, Windows and Linux editions) | Start here |
 | `1-setup/` | The prompts that build your home base and teach Claude who you are | Part 4 |
 | `2-status-bar/` | The one-line command for your status bar | Part 5 |
 | `3-missions/` | Your first three missions | Part 6 |

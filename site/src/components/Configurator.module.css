@@ -278,6 +278,38 @@
   color: var(--accent-ink);
 }
 
+/* Who makes the tool: a small tag before the date, on every card. */
+.origin,
+.originCommunity {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 6px;
+  font: 500 12px var(--mono);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.originCommunity {
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+/* The community shelf says what it is before its first tool. */
+.catNote {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* A community tool that fits the chosen profile: offered, never ticked. */
+.suggest {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
 /* Step 3: the one conversion moment. A single button, lit like a star. */
 .go {
   display: flex;

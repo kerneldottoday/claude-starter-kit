@@ -99,7 +99,7 @@ function unix(os: "mac" | "linux"): readonly InstallStep[] {
 
 function gitStep(required: boolean): InstallStep {
   return {
-    title: required ? "Install Git (GitHub needs it)" : "Recommended: install Git",
+    title: required ? "Install Git (your tools need it)" : "Recommended: install Git",
     command: "winget install --id Git.Git -e --source winget",
     note: `${required ? "" : "Claude works without it, but better with it. "}${PASTE.windows} If Windows asks to allow changes, click Yes. If it asks a yes or no question, type Y and press Enter.`,
     expect: "The line starting with PS comes back when it's done.",
@@ -167,7 +167,7 @@ function backStep(os: Os): InstallStep {
 }
 
 /**
- * Steps for one computer. `needsGit` = a picked tool requires Git (GitHub does): on Windows the Git step stops being optional.
+ * Steps for one computer. `needsGit` = a picked tool is installed with Git (GitHub, the skill packs): on Windows the Git step stops being optional.
  * "installed" skips the installer; "update" also skips the new folder and goes back into the existing one.
  */
 export function installSteps(os: Os, needsGit = false, situation: Situation = "fresh"): readonly InstallStep[] {

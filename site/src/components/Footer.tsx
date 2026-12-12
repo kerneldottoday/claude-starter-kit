@@ -92,7 +92,7 @@ export function Footer() {
                 <p className={styles.label}>Verified</p>
                 <ul className={styles.small}>
                   <li>Claude Code {WATCH.claudeCodeVersion}</li>
-                  <li>{CATALOG.length} official tools</li>
+                  <li>{CATALOG.length} tools, each with its maker</li>
                   <li>Checked {formatDay(WATCH.checkedAt)}</li>
                 </ul>
               </div>

@@ -17,7 +17,7 @@ export const HERO = {
   /** The small line above the title: who this page is for. */
   eyebrow: "For your first day with Claude Code",
   /** The line under the buttons: what the setup is made of. */
-  proof: "Made only of official tools, each checked against its docs.",
+  proof: "Every tool says who makes it, and is checked against its docs.",
 } as const;
 
 /** The three steps, in the band under the hero. Same words as the three sections below. */
@@ -30,7 +30,7 @@ export const STEPS: readonly Card[] = [
   {
     id: "pick",
     title: "Pick what Claude does",
-    body: "Tick the tools you want. Each one is official and has a free option.",
+    body: "Tick the tools you want. Each one says who makes it and has a free option.",
   },
   {
     id: "paste",
@@ -93,7 +93,8 @@ export const CARDS: readonly Card[] = [
 ];
 
 export const PROMISES: readonly string[] = [
-  "use only official tools, each checked against its documentation, with the date",
+  "say who makes each tool, check it against its documentation, and show the date",
+  "never tick a community tool for you: those are yours to choose",
   "let you choose Manual mode, where Claude asks before every action",
   "keep your files, notes and projects in one Claude folder on your computer",
   "say so each time a tool changes something outside that folder",
@@ -126,7 +127,7 @@ export const FAQ: readonly Card[] = [
   {
     id: "safety",
     title: "Is it safe to let an AI touch my computer?",
-    body: "Your files live in one Claude folder, and you choose how careful Claude is. In Manual mode it asks before every action. Tools come from official sources only, and nothing is sent, bought or deleted without asking you.",
+    body: "Your files live in one Claude folder, and you choose how careful Claude is. In Manual mode it asks before every action. Every tool says who makes it: Anthropic, the app\u2019s own company, or an independent author. Community tools are never ticked for you. Nothing is sent, bought or deleted without asking you.",
   },
   {
     id: "privacy",

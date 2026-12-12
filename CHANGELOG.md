@@ -5,6 +5,11 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
+- **Site, who makes each tool**: every tool now carries a label, "By Anthropic", "By Startite", "By" the app's own company, or "Community". The page no longer says "official tools only": it says who makes each one.
+- **Site, more skills**: four skills by Anthropic (long documents step by step, better-looking websites, posters and visuals, make your own skills). They come in one install, and the prompt says so.
+- **Site, community picks**: a separate shelf, never ticked for you and never part of a profile. Two tools to start: Marketing skills (Corey Haines, MIT) and a web scraper (Scrapling, Mac and Windows). Claude says who made a community tool before installing it.
+- **Site, three more profiles**: The Marketer, The Creator, The Student, and three more answers in the quiz.
+- **Handbook, Linux edition**: a third PDF, with its own terminal shortcuts and install line.
 - **Site, Linux**: a third choice next to Mac and Windows, with its own steps (terminal shortcut, paste shortcut, an install line that works with curl or wget). Every tool is offered there except GitHub, and the page says why.
 - **Site, pause button**: "Pause animations" stops the video, the crystal and the other moving parts, and remembers the choice.
 - `handbook/`: the source of the handbook (HTML + CSS + build script), so anyone can fix a typo, translate it or rebuild the PDFs.
@@ -14,6 +19,9 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 - Licenses: CC BY 4.0 for the handbook and prompts, MIT for the build scripts. Photos keep the Unsplash License.
 
 ### Fixed
+- **Site, Linux**: Vercel is no longer offered there. Its steps publish a website through GitHub, which is not offered on Linux yet.
+- **Site, Windows**: the Git step is no longer "recommended" but required as soon as you tick a tool installed as a plugin (the document skills, the skill packs): their install copies a repository with Git.
+- **Handbook**: telling the terminal where Claude lives is step 2 for everyone, with the same line as the site, instead of a repair box. The book now names the Startite site and explains skills and who makes a tool.
 - **Site, "claude not found" on a new computer**: telling the terminal where Claude lives is now a normal step for everyone (Mac, Windows, Linux), before starting Claude, instead of a repair shown after the error. The line is safe to run twice.
 - **Site, accessibility**: small grey labels are readable (contrast 5.7:1), the text blocks to copy can be scrolled with the keyboard, links and buttons are at least 44 px tall on touch screens, Windows contrast themes show the chosen answer, and the page says what to do when JavaScript is off.
 - **"command not found" right after installing** (tested on a clean machine: the installer doesn't add Claude Code to the PATH, it only prints a note). The handbook now shows the two-line fix for Mac and Windows, also in `1-setup/0-IF-CLAUDE-IS-NOT-FOUND.md`.

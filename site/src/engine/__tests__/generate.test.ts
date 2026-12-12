@@ -40,7 +40,7 @@ describe("installSteps", () => {
   it("windows makes Git a required step when a picked tool needs it", () => {
     const git = installSteps("windows", true).find((s) => s.command?.includes("Git.Git"));
     expect(git?.optional).toBe(false);
-    expect(git?.title).toMatch(/GitHub needs it/);
+    expect(git?.title).toMatch(/your tools need it/);
   });
 
   it("linux uses the official script, fetched with curl or with wget (Ubuntu has no curl)", () => {

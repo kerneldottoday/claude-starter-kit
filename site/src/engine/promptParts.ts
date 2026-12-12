@@ -1,5 +1,6 @@
+import { PACKS } from "./catalogSkills";
 import { listOf } from "./text";
-import type { CatalogItem, Os, Profile, SetupStep } from "./types";
+import type { CatalogItem, Os, Pack, Profile, SetupStep } from "./types";
 
 /** Pieces shared by the first-day prompt and the update prompt. */
 
@@ -26,12 +27,20 @@ function unverified(item: CatalogItem, subject: string): readonly string[] {
     : [];
 }
 
+/** A community tool is never a surprise: Claude says who made it before touching anything. */
+function community(item: CatalogItem): readonly string[] {
+  return item.origin === "community"
+    ? [`   - Tell me first that this one is a community tool: made by ${item.by}, not by Anthropic. I ticked it myself on the Startite page.`]
+    : [];
+}
+
 function toolBlock(item: CatalogItem, os: Os, careful: boolean): string | null {
   const steps = item.setup.filter((s) => s.os === undefined || s.os === os);
   if (steps.length === 0) return null;
   return [
     `- ${item.name}: ${item.blurb}.${account(item)}`,
     ...unverified(item, "This one"),
+    ...community(item),
     ...(item.outside ? [`   - Tell me first that this one changes something outside my Claude folder: ${item.outside}.`] : []),
     ...(item.note ? [`   - ${item.note}`] : []),
     ...steps.map((s) => stepLine(s, careful)),
@@ -50,12 +59,35 @@ function connectorBlock(items: readonly CatalogItem[]): string {
   ].join("\n");
 }
 
-/** Tool blocks in catalog order. The connectors share one block, placed where the first of them stands. */
+/** The picked members of one pack: a single install for all of them. */
+function packBlock(pack: Pack, members: readonly CatalogItem[], careful: boolean): string {
+  return [
+    `- ${pack.name} (for ${listOf(members.map((m) => m.name))}): one install brings them all.`,
+    ...members.map((m) => `   · ${m.name}: ${m.blurb}.`),
+    `   - Tell me first that this one changes something outside my Claude folder: ${pack.outside}.`,
+    `   - ${pack.note}`,
+    stepLine({ by: "claude", run: pack.run }, careful),
+  ].join("\n");
+}
+
+/** The pack of an item, and its picked members, when the item is the first of them. */
+function packOf(item: CatalogItem, items: readonly CatalogItem[]): readonly [Pack, readonly CatalogItem[]] | null {
+  const pack = PACKS.find((p) => p.id === item.pack);
+  const members = items.filter((i) => i.pack === item.pack);
+  return pack && members[0] === item ? [pack, members] : null;
+}
+
+/** Tool blocks in catalog order. The connectors share one block, placed where the first of them stands; so do the members of a pack. */
 export function toolBlocks(items: readonly CatalogItem[], profile: Profile): readonly string[] {
   const connectors = items.filter((i) => i.connector !== undefined);
+  const careful = profile.caution === "careful";
   return items.flatMap((i) => {
     if (i.connector !== undefined) return i === connectors[0] ? [connectorBlock(connectors)] : [];
-    const block = toolBlock(i, profile.os, profile.caution === "careful");
+    if (i.pack !== undefined) {
+      const found = packOf(i, items);
+      return found ? [packBlock(found[0], found[1], careful)] : [];
+    }
+    const block = toolBlock(i, profile.os, careful);
     return block === null ? [] : [block];
   });
 }

@@ -57,6 +57,40 @@ export const ARCHETYPES: readonly Archetype[] = [
       "My personal organization system (a small app made just for me)",
     ],
   },
+  {
+    id: "marketer",
+    name: "The Marketer",
+    tagline: "You have something to promote or sell, and you want people to notice.",
+    picks: ["documents", "web-research", "canva", "web-design"],
+    suggests: ["marketing"],
+    missions: [
+      "My one-page marketing plan: who I talk to, and what I tell them",
+      "A page that presents my offer, with words that make people act",
+      "A month of posts, written and ready to publish",
+    ],
+  },
+  {
+    id: "creator",
+    name: "The Creator",
+    tagline: "You want posters, visuals and pages that look like you.",
+    picks: ["web-design", "canva", "posters"],
+    missions: [
+      "My first poster, designed from one sentence",
+      "A one-page website that looks like me",
+      "A set of matching visuals for my posts",
+    ],
+  },
+  {
+    id: "student",
+    name: "The Student",
+    tagline: "You are learning something, and you want to understand it faster.",
+    picks: ["documents", "web-research", "long-docs"],
+    missions: [
+      "A study sheet made from my course notes",
+      "A quiz that tests me on one chapter (a small app made just for me)",
+      "My first PDF: a clean report, with its sources",
+    ],
+  },
 ];
 
 export const GENERIC_MISSIONS: readonly [string, string, string] = [

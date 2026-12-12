@@ -1,7 +1,8 @@
-import { STATUSLINE_COMMAND } from "@/engine/catalog";
+import { CATALOG, STATUSLINE_COMMAND } from "@/engine/catalog";
 import type { Device } from "@/engine/device";
 import { installSteps, returnCommand, SHELL_NAME } from "@/engine/install";
 import { MEMORY_IMPORT_PROMPT } from "@/engine/memoryPrompt";
+import { needsGit } from "@/engine/selection";
 import type { InstallStep, Profile, Situation } from "@/engine/types";
 import { CONTACT_EMAIL, OFFICIAL } from "@/site";
 import { SendLink } from "./BeforeStart";
@@ -59,7 +60,7 @@ function Install({ steps, shell, title }: InstallProps) {
 }
 
 export function Result({ profile, prompt, summary, device, shareUrl }: ResultProps) {
-  const steps = installSteps(profile.os, profile.picks.includes("github"), profile.situation);
+  const steps = installSteps(profile.os, needsGit(CATALOG, profile.picks), profile.situation);
   const updating = profile.situation === "update";
   const shell = SHELL_NAME[profile.os];
   return (

@@ -16,9 +16,13 @@ export type CategoryId =
   | "research"
   | "data"
   | "create"
-  | "automate";
+  | "automate"
+  | "community";
 
-export type ArchetypeId = "writer" | "organizer" | "builder" | "analyst" | "automator";
+export type ArchetypeId = "writer" | "organizer" | "builder" | "analyst" | "automator" | "marketer" | "creator" | "student";
+
+/** Who makes a tool: Anthropic, Startite, the company behind the app, or an independent author. */
+export type Origin = "anthropic" | "startite" | "maker" | "community";
 
 /** One setup action. "claude" = a shell command Claude runs (after asking); "you" = something the person does. */
 export type SetupStep =
@@ -39,6 +43,9 @@ export interface CatalogItem {
   readonly os: readonly Os[];
   /** Account the person needs, e.g. "GitHub (free)". null = none. */
   readonly needsAccount: string | null;
+  readonly origin: Origin;
+  /** Who makes it, when it is not Anthropic or Startite: "Notion", "Corey Haines". */
+  readonly by?: string;
   readonly source: string;
   /** ISO date of the last manual check against the official docs. null = not verified yet. */
   readonly verifiedAt: string | null;
@@ -57,6 +64,19 @@ export interface CatalogItem {
   readonly outside?: string;
   /** One extra instruction for Claude, given before the steps. */
   readonly note?: string;
+  /** Installed with others in one go: the id of its pack. A pack member has no steps of its own. */
+  readonly pack?: string;
+  /** Its install copies a repository with git: on Windows the Git step stops being optional. */
+  readonly needsGit?: boolean;
+}
+
+/** Several skills that come in one install. */
+export interface Pack {
+  readonly id: string;
+  readonly name: string;
+  readonly run: string;
+  readonly outside: string;
+  readonly note: string;
 }
 
 export interface Category {
@@ -69,6 +89,8 @@ export interface Archetype {
   readonly name: string;
   readonly tagline: string;
   readonly picks: readonly string[];
+  /** Community tools that fit the profile. Never ticked for the person: the page only offers them. */
+  readonly suggests?: readonly string[];
   readonly missions: readonly [string, string, string];
 }
 

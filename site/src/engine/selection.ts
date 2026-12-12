@@ -36,3 +36,8 @@ export function applyArchetype(
   const wanted = new Set([...initialPicks(catalog), ...archetype.picks]);
   return catalog.filter((i) => wanted.has(i.id)).map((i) => i.id);
 }
+
+/** True when a picked tool is installed with git: on Windows the Git step stops being optional. */
+export function needsGit(catalog: readonly CatalogItem[], picks: readonly string[]): boolean {
+  return catalog.some((i) => i.needsGit === true && picks.includes(i.id));
+}

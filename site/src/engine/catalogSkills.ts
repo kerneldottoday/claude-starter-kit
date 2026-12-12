@@ -1,0 +1,122 @@
+import type { CatalogItem, Pack } from "./types";
+
+/**
+ * Skills and community tools: the second half of the catalog.
+ * Every line here was checked against its source on 12/12/2026:
+ * - `claude plugin install <name> --marketplace <owner/repo>`: code.claude.com/docs/en/discover-plugins (shell form, v2.1.292+)
+ * - anthropics/skills, .claude-plugin/marketplace.json: the plugin "example-skills" holds 12 skills, the four below among them
+ * - coreyhaines31/marketingskills: one plugin "marketing-skills", skills only (no hook, no server), MIT
+ * - Scrapling: scrapling.readthedocs.io/en/latest/ai/mcp-server.html, and uv: docs.astral.sh/uv/getting-started/installation
+ */
+
+const ALL = ["mac", "windows", "linux"] as const;
+/** `scrapling install` fetches browsers with their system parts: on Linux that asks for an administrator password. */
+const MAC_WINDOWS = ["mac", "windows"] as const;
+const CHECKED = "2026-12-12";
+
+/** A plugin install copies a repository with git. A new Mac has no git until this box is accepted. */
+export const GIT_HELP =
+  "If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.";
+
+const PLUGIN_FOLDER = "a plugin kept in Claude Code's own folder";
+const RELOAD = "After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.";
+
+export const PACKS: readonly Pack[] = [
+  {
+    id: "anthropic-skills",
+    name: "Anthropic's creative skills",
+    run: "claude plugin install example-skills --marketplace anthropics/skills",
+    outside: PLUGIN_FOLDER,
+    note: `Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. ${RELOAD} ${GIT_HELP}`,
+  },
+];
+
+const PACK = { kind: "skill", os: ALL, needsAccount: null, origin: "anthropic", verifiedAt: CHECKED, setup: [], pack: "anthropic-skills", needsGit: true } as const;
+
+export const SKILL_ITEMS: readonly CatalogItem[] = [
+  {
+    ...PACK,
+    id: "long-docs",
+    name: "Long documents, step by step",
+    blurb: "Claude walks you through a long document: the plan, each part, then a test with a fresh reader",
+    category: "write",
+    source: "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+    forClaude: "I have the doc-coauthoring skill: use it when I want to write a long document with you.",
+  },
+  {
+    ...PACK,
+    id: "web-design",
+    name: "Better-looking websites",
+    blurb: "Pages with real design choices (type, colour, layout) instead of the usual template look",
+    category: "website",
+    source: "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+    forClaude: "I have the frontend-design skill: use it each time you build or restyle a web page for me.",
+  },
+  {
+    ...PACK,
+    id: "posters",
+    name: "Posters & visuals",
+    blurb: "A poster, a cover or a visual made from one sentence, saved as an image or a PDF",
+    category: "create",
+    source: "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+    forClaude: "I have the canvas-design skill: use it when I ask for a poster, a cover or a visual.",
+  },
+  {
+    ...PACK,
+    id: "skill-maker",
+    name: "Make your own skills",
+    blurb: "Teach Claude one of your tasks once, in plain words, and reuse it whenever you want",
+    category: "automate",
+    source: "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    forClaude: "I have the skill-creator skill: when I do the same task for the third time, offer to turn it into a skill.",
+  },
+  {
+    id: "marketing",
+    name: "Marketing skills",
+    blurb: "53 skills for sales pages, emails, SEO, pricing and launches, written by a marketer",
+    category: "community",
+    kind: "skill",
+    os: ALL,
+    needsAccount: null,
+    origin: "community",
+    by: "Corey Haines",
+    source: "https://github.com/coreyhaines31/marketingskills",
+    verifiedAt: CHECKED,
+    setup: [{ by: "claude", run: "claude plugin install marketing-skills --marketplace coreyhaines31/marketingskills" }],
+    forClaude:
+      "I have the marketing skills (a community pack by Corey Haines): use them for sales pages, emails, SEO, pricing and launches. They are advice, not rules: tell me when you disagree. Never run the programs in its tools folder, and never ask me for a secret key from another service.",
+    outside: PLUGIN_FOLDER,
+    note: `It only adds instructions for you (skills): it starts no program on my computer. ${RELOAD} ${GIT_HELP}`,
+    needsGit: true,
+  },
+  {
+    id: "scrapling",
+    name: "Web scraper (Scrapling)",
+    blurb: "Collect the same information from many web pages, into one clean table",
+    category: "community",
+    kind: "mcp",
+    os: MAC_WINDOWS,
+    needsAccount: null,
+    origin: "community",
+    by: "Karim Shoair",
+    source: "https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html",
+    verifiedAt: CHECKED,
+    setup: [
+      { by: "claude", run: "curl -LsSf https://astral.sh/uv/install.sh | sh", os: "mac" },
+      { by: "claude", run: 'powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"', os: "windows" },
+      { by: "claude", run: 'uv tool install "scrapling[ai]"' },
+      { by: "claude", run: "scrapling install" },
+      { by: "claude", run: "claude mcp add scrapling -- scrapling-mcp" },
+      {
+        by: "you",
+        where: "claude",
+        action:
+          "Type /mcp: scrapling should be listed as connected. If it isn't, close Claude, open it again in this folder and type RESUME HOME-BASE.",
+      },
+    ],
+    forClaude:
+      "Scrapling is set up to collect data from public web pages. Before each job, read the site's robots.txt and terms and tell me what they allow. Go slowly. Never log in for me, and never get around a login, a paywall or a block: if a site says no, stop and tell me.",
+    outside: "two programs (uv and Scrapling) and their own web browsers, in my user folder",
+    note: "This is the heaviest tool on the list: it downloads a Python and several browsers, which can take a few minutes. Say so before starting. If a command is not found right after its install, call it by its full path in the .local/bin folder of my home folder. If a step fails, stop and tell me instead of trying another way to install it.",
+  },
+];

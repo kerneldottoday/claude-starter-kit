@@ -28,7 +28,7 @@ Pas besoin de compte pour lire ou copier quoi que ce soit ici. Il n'en faudra un
 
 | Dossier | À quoi ça sert | Quand |
 |---|---|---|
-| `guide/` | Le livre en PDF (éditions Mac et Windows) | Commencez ici |
+| `guide/` | Le livre en PDF (éditions Mac, Windows et Linux) | Commencez ici |
 | `1-setup/` | Les prompts qui construisent votre base et apprennent à Claude qui vous êtes | Partie 4 |
 | `2-status-bar/` | La commande d'une ligne pour votre barre d'état | Partie 5 |
 | `3-missions/` | Vos trois premières missions | Partie 6 |

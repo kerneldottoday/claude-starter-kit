@@ -1,5 +1,6 @@
 import { z } from "zod";
-import type { Archetype, CatalogItem, Category } from "./types";
+import { PACKS } from "./catalogSkills";
+import type { Archetype, CatalogItem, Category, Pack } from "./types";
 
 const OS = z.enum(["mac", "windows", "linux"]);
 const CONTROL_CHARS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
@@ -25,6 +26,8 @@ function itemSchema(categoryIds: readonly string[]) {
     kind: z.enum(["builtin", "connector", "mcp", "skill", "cli", "extension"]),
     os: z.array(OS).min(1),
     needsAccount: z.string().min(1).nullable(),
+    origin: z.enum(["anthropic", "startite", "maker", "community"]),
+    by: z.string().min(1).max(40).optional(),
     source: z.string().url(),
     verifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
     setup: z.array(stepSchema),
@@ -35,14 +38,32 @@ function itemSchema(categoryIds: readonly string[]) {
     early: z.boolean().optional(),
     outside: z.string().min(1).max(120).optional(),
     note: z.string().min(1).optional(),
+    pack: z.string().min(1).optional(),
+    needsGit: z.boolean().optional(),
   });
 }
 
-function checkIntegrity(item: CatalogItem): void {
+/** Who makes it must be said for a maker or a community tool, and community tools stay on their own shelf. */
+function checkOrigin(item: CatalogItem): void {
+  const named = item.origin === "maker" || item.origin === "community";
+  if (named !== (item.by !== undefined)) throw new Error(`${item.id}: "by" goes with a maker or community tool, and only with one`);
+  if ((item.origin === "community") !== (item.category === "community")) throw new Error(`${item.id}: community tools live in the community category, and only there`);
+  if (item.origin === "community" && item.locked) throw new Error(`${item.id}: a community tool is never locked`);
+}
+
+function checkPack(item: CatalogItem, packs: readonly Pack[]): void {
+  if (item.pack === undefined) return;
+  if (!packs.some((p) => p.id === item.pack)) throw new Error(`${item.id}: unknown pack ${item.pack}`);
+  if (item.setup.length > 0) throw new Error(`${item.id}: a pack member takes no setup steps, its pack installs it`);
+}
+
+function checkIntegrity(item: CatalogItem, packs: readonly Pack[]): void {
+  checkOrigin(item);
+  checkPack(item, packs);
   const isConnector = item.connector !== undefined;
   if ((item.kind === "connector") !== isConnector) throw new Error(`${item.id}: a connector needs its claude.ai name, and only a connector has one`);
   if (isConnector && item.setup.length > 0) throw new Error(`${item.id}: connectors are set up together, they take no setup steps`);
-  if (item.kind !== "builtin" && !isConnector && item.setup.length === 0) throw new Error(`${item.id}: no setup steps`);
+  if (item.kind !== "builtin" && !isConnector && item.pack === undefined && item.setup.length === 0) throw new Error(`${item.id}: no setup steps`);
   for (const step of item.setup) {
     if (step.os !== undefined && !item.os.includes(step.os)) {
       throw new Error(`${item.id}: setup step for unsupported os ${step.os}`);
@@ -53,19 +74,19 @@ function checkIntegrity(item: CatalogItem): void {
 
 function textsOf(item: CatalogItem): readonly string[] {
   const steps = item.setup.map((s) => (s.by === "claude" ? s.run : s.action));
-  const extras = [item.needsAccount, item.connector, item.outside, item.note].flatMap((t) => (t ? [t] : []));
+  const extras = [item.needsAccount, item.connector, item.outside, item.note, item.by].flatMap((t) => (t ? [t] : []));
   return [item.name, item.blurb, item.forClaude, item.source, ...extras, ...steps];
 }
 
 /** Throws with a clear message if the catalog is malformed. */
-export function validateCatalog(catalog: readonly CatalogItem[], categories: readonly Category[]): void {
+export function validateCatalog(catalog: readonly CatalogItem[], categories: readonly Category[], packs: readonly Pack[] = PACKS): void {
   const schema = itemSchema(categories.map((c) => c.id));
   const seen = new Set<string>();
   for (const item of catalog) {
     schema.parse(item);
     if (seen.has(item.id)) throw new Error(`duplicate id: ${item.id}`);
     seen.add(item.id);
-    checkIntegrity(item);
+    checkIntegrity(item, packs);
   }
 }
 
@@ -77,6 +98,10 @@ export function validateArchetypes(archetypes: readonly Archetype[], catalog: re
       const item = byId.get(pick);
       if (!item) throw new Error(`${a.id}: unknown pick ${pick}`);
       if (item.locked) throw new Error(`${a.id}: locked pick ${pick} (essentials are implicit)`);
+      if (item.origin === "community") throw new Error(`${a.id}: community pick ${pick} (a profile never ticks a community tool)`);
+    }
+    for (const id of a.suggests ?? []) {
+      if (byId.get(id)?.origin !== "community") throw new Error(`${a.id}: ${id} is not a community tool, tick it instead of suggesting it`);
     }
   }
 }

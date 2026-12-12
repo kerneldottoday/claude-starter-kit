@@ -40,6 +40,9 @@ describe("scoreQuiz", () => {
     ["website", "builder"],
     ["data", "analyst"],
     ["automate", "automator"],
+    ["create", "creator"],
+    ["market", "marketer"],
+    ["learn", "student"],
   ] as const)("goal %s alone gives archetype %s", (goal, archetype) => {
     expect(score({ ...base, goals: [goal] }).archetype).toBe(archetype);
   });
@@ -72,6 +75,11 @@ describe("scoreQuiz", () => {
 
   it("keeps the tools a goal needs even if the person has no account yet", () => {
     expect(score({ goals: ["website"], tools: [] }).picks).toEqual(expect.arrayContaining(["github", "vercel"]));
+  });
+
+  it("never ticks a community tool, whatever the answers", () => {
+    const all = score({ goals: QUESTIONS[0]?.options.map((o) => o.value) ?? [], tools: [] });
+    for (const id of ["marketing", "scrapling"]) expect(all.picks).not.toContain(id);
   });
 
   it("rejects an unknown option value", () => {

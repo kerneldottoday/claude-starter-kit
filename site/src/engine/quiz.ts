@@ -38,7 +38,9 @@ export const QUESTIONS: readonly QuizQuestion[] = [
       opt("website", "Make a website or a small app", ["github", "vercel"], "builder"),
       opt("data", "Understand my numbers and spreadsheets", ["data-pages"], "analyst"),
       opt("automate", "Automate boring, repetitive tasks", ["zapier"], "automator"),
-      opt("create", "Create visuals and social posts", ["canva"], "writer"),
+      opt("create", "Create visuals and social posts", ["canva", "posters"], "creator"),
+      opt("market", "Promote or sell something", [], "marketer"),
+      opt("learn", "Study or learn something new", [], "student"),
     ],
   },
   {

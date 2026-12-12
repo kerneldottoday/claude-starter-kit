@@ -21,16 +21,18 @@ const LINUX: Profile = {
 };
 
 describe("Linux", () => {
-  it("offers every tool except GitHub, whose official install needs an administrator there", () => {
+  it("offers every tool except the three that need an administrator there, or a tool that does", () => {
     const missing = CATALOG.filter((i) => !i.os.includes("linux")).map((i) => i.id);
-    expect(missing).toEqual(["github"]);
+    expect(missing).toEqual(["github", "vercel", "scrapling"]);
     for (const item of CATALOG) expect(item.os, item.id).toEqual(expect.arrayContaining(["mac", "windows"]));
   });
 
-  it("drops GitHub from a profile and keeps the rest", () => {
+  it("drops GitHub and Vercel from a profile and keeps the rest: Vercel's steps go through GitHub", () => {
     const builder = normalizePicks(CATALOG, applyArchetype(CATALOG, ARCHETYPES, "builder"), "linux");
     expect(builder).not.toContain("github");
-    expect(builder).toEqual(expect.arrayContaining(["vercel", "web-research"]));
+    expect(builder).not.toContain("vercel");
+    expect(builder).toContain("web-research");
+    expect(buildPrompt({ ...LINUX, archetype: "builder", picks: builder }, CATALOG, ARCHETYPES)).not.toMatch(/Vercel|GitHub/);
   });
 
   it("writes house rules and a way back for a Linux computer", () => {
