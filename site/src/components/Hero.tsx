@@ -3,7 +3,7 @@ import { HERO, HONEST, STEPS } from "@/engine/content";
 import { checkSpan } from "@/engine/freshness";
 import { WATCH } from "@/engine/watch";
 import { REPO_URL } from "@/site";
-import { Mascot } from "./Mascot";
+import { HeroVideo } from "./HeroVideo";
 import { SectionHead } from "./SectionHead";
 import { TerminalDemo } from "./TerminalDemo";
 import styles from "./Hero.module.css";
@@ -20,23 +20,32 @@ function checkedBetween(): string {
 }
 
 const FEED_SAMPLE = ["notion", "documents", "claude-in-chrome"] as const;
-/** The title without its last words, which get the marker. */
-const TITLE_START = HERO.title.endsWith(HERO.marked) ? HERO.title.slice(0, -HERO.marked.length) : `${HERO.title} `;
-const TITLE_END = HERO.title.endsWith(HERO.marked) ? HERO.marked : "";
+/** The title breaks after its comma: "Set up Claude for you," then "in one prompt." */
+const COMMA = HERO.title.indexOf(", ");
+const TITLE_LINES = COMMA > 0 ? [HERO.title.slice(0, COMMA + 1), HERO.title.slice(COMMA + 2)] : [HERO.title];
 
 function Intro() {
   return (
-    <div className={styles.intro}>
-      <Mascot size={84} alive className={styles.logo} />
-      <p className={styles.eyebrow}>{HERO.eyebrow}</p>
+    <div className={`wrap ${styles.intro}`}>
+      <p className={`label ${styles.eyebrow}`}>{HERO.eyebrow}</p>
       <h1 id="hero-title" className={styles.title}>
-        {TITLE_START}
-        {TITLE_END ? <span className={styles.marked}>{TITLE_END}</span> : null}
+        {TITLE_LINES.map((line, i) => (
+          <span key={line} className={styles.line}>
+            {line}
+            {i === TITLE_LINES.length - 1 ? "." : " "}
+          </span>
+        ))}
       </h1>
       <p className={styles.subtitle}>{HERO.subtitle}</p>
-      <a className={`btn-primary ${styles.cta}`} href="#setup">
-        Start my setup <span aria-hidden="true">↓</span>
-      </a>
+      <div className={styles.actions}>
+        <a className="btn-primary" href="#setup">
+          Start my setup <span aria-hidden="true">↓</span>
+        </a>
+        <a className="btn-secondary" href="#understand">
+          How it works
+        </a>
+      </div>
+      <p className={styles.proof}>{HERO.proof}</p>
     </div>
   );
 }
@@ -44,12 +53,11 @@ function Intro() {
 /** What we check and when, next to a Claude window doing the setup. */
 export function Verified() {
   return (
-    <section className="section" data-tone="violet" aria-labelledby="verified-title">
+    <section className="section" aria-labelledby="verified-title">
       <div className="wrap">
-        <SectionHead id="verified-title" badge=">_" eyebrow="Always verified" title="Honest by design." />
+        <SectionHead id="verified-title" eyebrow="Always verified" title="Honest by design." lead="Tools and commands change. We check them against the official docs, and say when." />
         <div className={styles.split}>
           <div>
-            <p className={styles.lead}>Tools and commands change. We check them against the official docs, and say when.</p>
             <ul className={styles.feed}>
               <li>
                 Claude Code changelog read up to {WATCH.claudeCodeVersion}
@@ -85,29 +93,28 @@ export function Verified() {
   );
 }
 
+/** The opening screen: a lake at dawn, the promise, then the three steps in a band of hairlines. */
 export function Hero() {
   return (
     <>
       <section className={styles.stage} aria-labelledby="hero-title">
-        <div className={styles.pin}>
-          <Intro />
-          <ol className={styles.captions}>
-            {STEPS.map((step, i) => (
-              <li key={step.id}>
-                <strong>
-                  <span>{i + 1}.</span> {step.title}
-                </strong>
-                <p>{step.body}</p>
-              </li>
-            ))}
-          </ol>
+        <div className={styles.media} aria-hidden="true">
+          <HeroVideo className={styles.video} />
+          <div className={styles.shade} />
         </div>
+        <Intro />
       </section>
-      <p className={`wrap ${styles.statement}`}>
-        A setup for Claude Code. <br />
-        Made only of <strong>official tools</strong>, each <strong>checked against its docs</strong>.
-      </p>
-
+      <div className="wrap">
+        <ol className={styles.steps} aria-label="How it goes">
+          {STEPS.map((step, i) => (
+            <li key={step.id}>
+              <span className="label">{String(i + 1).padStart(2, "0")}</span>
+              <strong>{step.title}</strong>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </>
   );
 }

@@ -166,7 +166,7 @@
 }
 
 .chipOn:hover {
-  box-shadow: 0 0 22px rgba(255, 61, 127, 0.5);
+  box-shadow: none;
 }
 
 .chipOn {
@@ -222,7 +222,7 @@
   margin-top: 4px;
   width: 16px;
   height: 16px;
-  border-radius: 3px;
+  border-radius: 0;
   background: var(--accent);
   color: var(--night);
   font: 700 11px/16px var(--sans);
@@ -249,7 +249,7 @@
   font: 500 11px var(--mono);
   color: var(--accent-ink);
   background: var(--accent-soft);
-  border-radius: 4px;
+  border-radius: 0;
   padding: 1px 6px;
   white-space: nowrap;
 }
@@ -289,7 +289,7 @@
 .bigCta {
   font-size: 20px;
   padding: 20px 36px;
-  box-shadow: 0 0 44px rgba(255, 61, 127, 0.55);
+  box-shadow: none;
 }
 
 .recap {
@@ -349,7 +349,7 @@
   font: 500 11.5px var(--mono);
   color: var(--muted);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
   padding: 1px 6px;
 }
 
@@ -365,7 +365,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--radius);
   overflow: hidden;
-  background: #070b13;
+  background: #050505;
 }
 
 .copyBar {
@@ -382,7 +382,7 @@
   background: var(--accent);
   color: var(--night);
   border: 0;
-  border-radius: 4px;
+  border-radius: 0;
   padding: 7px 16px;
   font: 650 13px var(--sans);
   cursor: pointer;
@@ -391,14 +391,14 @@
 
 .copyBtn:hover {
   background: #ff5c93;
-  box-shadow: 0 0 18px rgba(255, 61, 127, 0.5);
+  box-shadow: none;
 }
 
 .pre,
 .preTall {
   margin: 0;
   padding: 14px 16px;
-  color: #e7e9f3;
+  color: #e8e8e8;
   font-size: 13.5px;
   line-height: 1.6;
   white-space: pre-wrap;
@@ -418,15 +418,15 @@
 .dialog {
   width: min(560px, calc(100vw - 32px));
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 0;
   padding: 28px 30px;
   background: var(--night-2);
   color: var(--text);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(122, 86, 255, 0.18);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
 .dialog::backdrop {
-  background: rgba(5, 8, 14, 0.72);
+  background: rgba(0, 0, 0, 0.78);
 }
 
 .quizQ {

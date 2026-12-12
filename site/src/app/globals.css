@@ -1,13 +1,14 @@
 :root {
   color-scheme: dark;
-  --night: #0a0f19;
-  --night-2: #121829;
-  --night-line: rgba(255, 255, 255, 0.14);
+  --night: #000;
+  --night-2: #0a0a0a;
+  --night-line: #1f1f1f;
   --paper: var(--night);
-  --card: #141a27;
-  --text: rgba(255, 255, 255, 0.92);
-  --muted: rgba(255, 255, 255, 0.64);
-  --line: rgba(255, 255, 255, 0.16);
+  --card: #070707;
+  --text: #ededed;
+  --muted: #8f8f8f;
+  --line: #222;
+  --line-strong: #2e2e2e;
   --accent: #ff3d7f;
   --accent-ink: #ff8db3;
   --accent-soft: rgba(255, 61, 127, 0.16);
@@ -19,9 +20,9 @@
   --violet-deep: #6a48e0;
   --ok: #34d58a;
   --wait: #ffc44d;
-  --radius: 6px;
+  --radius: 0px;
   --max: 1232px;
-  --header: 72px;
+  --header: 64px;
   --sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: var(--font-geist-mono), ui-monospace, "Cascadia Mono", Menlo, monospace;
 }
@@ -55,12 +56,12 @@ body {
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--accent-ink);
+  color: #fff;
   text-underline-offset: 3px;
 }
 
@@ -86,15 +87,16 @@ a:hover {
 h1,
 h2,
 h3 {
-  line-height: 1.15;
+  line-height: 1.1;
   margin: 0;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   color: #fff;
 }
 
 strong {
   color: #fff;
-  font-weight: 650;
+  font-weight: 550;
 }
 
 code,
@@ -104,8 +106,8 @@ pre {
 
 :focus-visible {
   outline: 3px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
+  border-radius: 0;
 }
 
 .wrap {
@@ -114,42 +116,19 @@ pre {
   padding: 0 24px;
 }
 
-/* One section = a hairline, a soft glow in its own colour, then the content. */
+/* One section = a hairline across the page, then the content with plenty of air. */
 .section {
-  --tone: var(--accent);
-  --tone-deep: var(--accent);
+  /* One tone for every section: white. Colour stays for the logo and the ticked choices. */
+  --tone: #e8e8e8;
+  --tone-deep: #e8e8e8;
   position: relative;
-}
-
-.section[data-tone="blue"] {
-  --tone: var(--blue);
-  --tone-deep: var(--blue-deep);
-}
-
-.section[data-tone="green"] {
-  --tone: var(--green);
-  --tone-deep: var(--green-deep);
-}
-
-.section[data-tone="violet"] {
-  --tone: var(--violet);
-  --tone-deep: var(--violet-deep);
 }
 
 .section > .wrap {
   position: relative;
-  padding-top: 44px;
-  padding-bottom: 72px;
-}
-
-.section > .wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0 24px auto;
-  height: 220px;
+  padding-top: clamp(72px, 9vw, 128px);
+  padding-bottom: clamp(72px, 9vw, 128px);
   border-top: 1px solid var(--line);
-  background: radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, var(--tone) 13%, transparent), transparent 100%);
-  pointer-events: none;
 }
 
 .section > .wrap > * {
@@ -169,33 +148,61 @@ pre {
   white-space: nowrap;
 }
 
-.btn-primary {
+/* Buttons: square, white on black for the main action, a hairline frame for the rest. */
+.btn-primary,
+.btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  background: var(--accent);
-  color: var(--night);
-  border: 0;
-  border-radius: var(--radius);
-  padding: 16px 28px;
-  font: 650 18px/1 var(--sans);
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 0;
+  font: 500 15px/1 var(--sans);
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 0 0 0 rgba(255, 61, 127, 0.5);
-  transition: transform 0.15s ease, box-shadow 0.25s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: #fff;
+  color: #000;
+  border: 1px solid #fff;
 }
 
 .btn-primary:hover {
-  color: var(--night);
-  background: #ff5c93;
-  transform: translateY(-1px);
-  box-shadow: 0 0 34px 2px rgba(255, 61, 127, 0.55);
+  color: #000;
+  background: #d9d9d9;
+  border-color: #d9d9d9;
+}
+
+.btn-secondary {
+  background: #000;
+  color: #fafafa;
+  border: 1px solid var(--line-strong);
+}
+
+.btn-secondary:hover {
+  color: #fff;
+  border-color: #5a5a5a;
+  background: #0d0d0d;
+}
+
+.btn-primary span,
+.btn-secondary span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.btn-primary:hover span,
+.btn-secondary:hover span {
+  transform: translateY(2px);
 }
 
 .btn-ghost {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: #000;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
   padding: 10px 16px;
   font: 500 14px/1 var(--sans);
   color: var(--text);
@@ -204,6 +211,13 @@ pre {
 }
 
 .btn-ghost:hover {
-  border-color: var(--accent-ink);
-  background: var(--accent-soft);
+  border-color: #5a5a5a;
+  background: #0d0d0d;
+}
+
+/* A small label in mono, grey: "01", "Step 1", the eyebrow of a section. */
+.label {
+  font: 400 13px/1.4 var(--mono);
+  letter-spacing: 0.02em;
+  color: #6f6f6f;
 }

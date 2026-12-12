@@ -5,9 +5,9 @@ import styles from "./Sections.module.css";
 
 export function Promises() {
   return (
-    <section className="section" data-tone="green" aria-labelledby="promises-title">
+    <section className="section" aria-labelledby="promises-title">
       <div className="wrap">
-        <SectionHead id="promises-title" badge="✓" eyebrow="What you can count on" title="Startite will" />
+        <SectionHead id="promises-title" eyebrow="What you can count on" title="Startite will" />
         <div className={styles.promisesGrid}>
           <ul className={styles.promises}>
             {PROMISES.map((p) => (

@@ -1,49 +1,40 @@
 .head,
 .headCentered {
-  margin-bottom: 40px;
+  max-width: 760px;
+  margin-bottom: clamp(40px, 5vw, 64px);
 }
 
 .headCentered {
+  margin-inline: auto;
   text-align: center;
 }
 
-.badge {
-  display: inline-grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 30px;
-  border-radius: 50%;
-  background: var(--tone-deep);
-  color: #fff;
-  font: 650 24px/1 var(--mono);
-  box-shadow: 0 0 34px color-mix(in srgb, var(--tone) 55%, transparent);
-}
-
 .eyebrow {
-  margin: 0 0 4px;
-  color: var(--tone);
-  font-size: 16px;
+  margin: 0 0 18px;
 }
 
 .title {
-  font-size: clamp(34px, 4.6vw, 52px);
-  font-weight: 750;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-@media (max-width: 640px) {
-  .head,
-  .headCentered {
-    margin-bottom: 28px;
-  }
+.lead {
+  max-width: 34em;
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+}
 
-  .badge {
-    width: 52px;
-    height: 52px;
-    margin-bottom: 22px;
-    font-size: 20px;
+.headCentered .lead {
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .eyebrow {
+    margin-bottom: 12px;
   }
 }

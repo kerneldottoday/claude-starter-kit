@@ -24,9 +24,9 @@ export function Configurator() {
 
   return (
     <>
-      <section id="setup" className="section" data-tone="blue" aria-labelledby="step1">
+      <section id="setup" className="section" aria-labelledby="step1">
         <div className="wrap">
-          <SectionHead id="step1" badge="1" eyebrow="Step 1" title="Tell us about you." />
+          <SectionHead id="step1" eyebrow="Step 1" title="Tell us about you." />
           <BeforeStart device={c.device} shareUrl={c.shareUrl} />
           {c.fromLink ? (
             <p className={styles.fromLink} role="status">
@@ -46,14 +46,14 @@ export function Configurator() {
 
       <section className="section" aria-labelledby="step2" ref={pickerRef}>
         <div className="wrap">
-          <SectionHead id="step2" badge="2" eyebrow="Step 2" title="Pick what you want Claude to do." />
+          <SectionHead id="step2" eyebrow="Step 2" title="Pick what you want Claude to do." />
           <ToolPicker os={c.state.settings.os} archetype={c.state.archetype} picks={c.profile.picks} onArchetype={c.chooseArchetype} onToggle={c.toggle} />
         </div>
       </section>
 
-      <section className="section" data-tone="green" aria-labelledby="step3">
+      <section className="section" aria-labelledby="step3">
         <div className="wrap">
-          <SectionHead id="step3" badge="3" eyebrow="Step 3" title="Get your Startite." />
+          <SectionHead id="step3" eyebrow="Step 3" title="Get your Startite." />
           <div className={styles.go}>
             <button type="button" className={`btn-primary ${styles.bigCta}`} onClick={reveal} aria-expanded={revealed} aria-controls="result">
               Show my prompt

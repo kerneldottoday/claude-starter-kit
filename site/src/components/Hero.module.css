@@ -1,113 +1,120 @@
-/* The hero: one still screen, the logo above the title, the three steps below. */
+/* The hero: a crystal blooming on the right, the promise on the left, big and plain. */
 .stage {
   position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(100svh, 980px);
+  padding: calc(var(--header) + 48px) 0 96px;
+  overflow: clip;
+  isolation: isolate;
 }
 
-.pin {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: calc(var(--header) + 24px) 24px 56px;
-  overflow: clip;
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #000;
+}
+
+/* The clip sits in the right two thirds; an oval mask melts its edges (and the lens flare) into the black. */
+.video {
+  position: absolute;
+  top: 0;
+  right: -10%;
+  width: 60%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 48% 56% at 54% 50%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse 48% 56% at 54% 50%, #000 50%, transparent 100%);
+}
+
+/* A veil on the text side, so the crystal's points fade under the letters; the bottom melts into the page. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.75) 42%, rgba(0, 0, 0, 0) 66%),
+    linear-gradient(180deg, transparent 70%, #000 100%);
 }
 
 .intro {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(100svh - var(--header) - 80px);
-  text-align: center;
-}
-
-.logo {
-  margin-bottom: 22px;
-  filter: drop-shadow(0 10px 24px rgba(255, 61, 127, 0.45));
+  width: 100%;
 }
 
 .eyebrow {
-  margin: 0 0 10px;
-  color: var(--muted);
-  font-size: clamp(17px, 1.5vw, 20px);
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .title {
   max-width: 15ch;
-  font-size: clamp(40px, 5.2vw, 68px);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  font-weight: 750;
+  font-size: clamp(46px, 6vw, 96px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
-/* The marker: a pink stroke under the last words, the letters stand on it. */
-.marked {
-  background: linear-gradient(transparent 68%, var(--accent) 68%, var(--accent) 93%, transparent 93%);
+.line {
+  display: block;
 }
 
 .subtitle {
-  max-width: 34ch;
-  margin: 20px 0 30px;
-  color: var(--muted);
-  font-size: clamp(17px, 1.5vw, 20px);
-  text-wrap: balance;
+  max-width: 30em;
+  margin: 28px 0 36px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
 }
 
-.cta span {
-  display: inline-block;
-  transition: transform 0.2s ease;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.cta:hover span {
-  transform: translateY(3px);
+.proof {
+  margin: 22px 0 0;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
 }
 
-.captions {
-  position: relative;
-  z-index: 2;
+/* Three steps in a band of hairlines, like a spec sheet. */
+.steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 40px;
-  width: 100%;
-  max-width: calc(var(--max) - 48px);
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
-.captions strong {
-  display: block;
-  font-size: 22px;
-  letter-spacing: -0.01em;
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 44px 32px 48px;
+  border-left: 1px solid var(--line);
 }
 
-.captions strong span {
-  color: var(--accent-ink);
-  font-family: var(--mono);
+.steps li:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
-.captions p {
-  margin: 6px 0 0;
+.steps strong {
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.steps p {
+  max-width: 30ch;
+  margin: 0;
   color: var(--muted);
-}
-
-.statement {
-  margin: 0 auto;
-  padding-top: 72px;
-  padding-bottom: 96px;
-  text-align: center;
-  color: var(--muted);
-  font-size: clamp(20px, 2.2vw, 26px);
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-.statement strong {
-  color: var(--accent);
-  font-weight: 700;
+  font-size: 15px;
 }
 
 /* "Honest by design": words on the left, a Claude window on the right. */
@@ -116,12 +123,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 48px;
   align-items: start;
-}
-
-.lead {
-  margin: 0 0 22px;
-  color: var(--muted);
-  font-size: 18px;
 }
 
 .feed {
@@ -169,35 +170,44 @@
   }
 }
 
-@media (max-width: 760px) {
-  .captions {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .captions strong {
-    font-size: 18px;
-  }
-
-  .captions p {
-    margin-top: 2px;
-    font-size: 14px;
-  }
-
-  .statement {
-    padding-top: 48px;
-    padding-bottom: 64px;
-  }
-}
-
 @media (max-width: 480px) {
   .feed {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-height: 620px) {
-  .captions p {
-    display: none;
+
+@media (max-width: 960px) {
+  .video {
+    right: -20%;
+    width: 120%;
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 760px) {
+  .stage {
+    min-height: 0;
+    padding: calc(var(--header) + 56px) 0 72px;
+  }
+
+  .video {
+    right: -45%;
+    width: 150%;
+    opacity: 0.4;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .steps li,
+  .steps li:first-child {
+    padding: 28px 0;
+    border-left: 0;
+  }
+
+  .steps li + li {
+    border-top: 1px solid var(--line);
   }
 }

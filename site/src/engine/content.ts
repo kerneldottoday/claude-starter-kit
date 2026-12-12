@@ -15,12 +15,12 @@ export const HERO = {
   title: "Set up Claude for you, in\u00a0one\u00a0prompt",
   subtitle: "No code to write. Pick what you want, paste one prompt, and go.",
   /** The small line above the title: who this page is for. */
-  eyebrow: "For your first day with Claude Code:",
-  /** The end of the title that gets the pink marker. Must be the title's last words. */
-  marked: "one prompt",
+  eyebrow: "For your first day with Claude Code",
+  /** The line under the buttons: what the setup is made of. */
+  proof: "Made only of official tools, each checked against its docs.",
 } as const;
 
-/** The three steps, shown under the crystal once it is whole. Same words as the three sections below. */
+/** The three steps, in the band under the hero. Same words as the three sections below. */
 export const STEPS: readonly Card[] = [
   {
     id: "about",

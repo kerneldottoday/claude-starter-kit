@@ -1,10 +1,10 @@
 .window {
   margin: 0;
-  background: #070b13;
+  background: #050505;
   border: 1px solid var(--night-line);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 70px rgba(255, 61, 127, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   max-width: 600px;
   width: 100%;
   justify-self: end;
@@ -23,19 +23,19 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #3a3f5c;
+  background: #333;
 }
 
 .barTitle {
   margin-left: 10px;
   font: 12px var(--mono);
-  color: #8a8fa6;
+  color: #8a8a8a;
 }
 
 .body {
   padding: 14px 16px 12px;
   font: 13px/1.6 var(--mono);
-  color: #d6d9e6;
+  color: #d6d6d6;
 }
 
 .line {
@@ -48,8 +48,8 @@
 
 .progress {
   height: 8px;
-  background: #1d2133;
-  border-radius: 4px;
+  background: #1a1a1a;
+  border-radius: 0;
   overflow: hidden;
   margin-bottom: 10px;
 }
@@ -74,7 +74,7 @@
 .table th {
   text-align: left;
   font-weight: 500;
-  color: #8a8fa6;
+  color: #8a8a8a;
   border-bottom: 1px solid var(--night-line);
   padding-bottom: 4px;
 }
@@ -92,18 +92,18 @@
 }
 
 .wait {
-  color: #7d82a1;
+  color: #7d7d7d;
 }
 
 .mode {
   margin: 10px 0 0;
-  color: #8a8fa6;
+  color: #8a8a8a;
   font-size: 12px;
 }
 
 .caption {
   padding: 8px 16px 10px;
   border-top: 1px solid var(--night-line);
-  color: #8a8fa6;
+  color: #8a8a8a;
   font-size: 12.5px;
 }

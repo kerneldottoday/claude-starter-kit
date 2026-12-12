@@ -7,7 +7,7 @@
   text-align: center;
   padding: calc(var(--header) + 40px) 24px 64px;
   background: radial-gradient(700px 320px at 50% 30%, rgba(255, 61, 127, 0.16), transparent 70%);
-  color: #e7e9f3;
+  color: #e8e8e8;
 }
 
 .mascot {
@@ -29,7 +29,7 @@
 .text {
   max-width: 460px;
   margin: 14px 0 28px;
-  color: #b9bdd0;
+  color: #b3b3b3;
   font-size: 17px;
 }
 
