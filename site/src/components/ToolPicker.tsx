@@ -1,4 +1,4 @@
-import { ARCHETYPES } from "@/engine/archetypes";
+import { ARCHETYPES, chosenArchetypes, MAX_ARCHETYPES } from "@/engine/archetypes";
 import { CATALOG, CATEGORIES } from "@/engine/catalog";
 import { OS_NAME } from "@/engine/install";
 import type { ArchetypeId, CatalogItem, Os } from "@/engine/types";
@@ -6,7 +6,7 @@ import styles from "./Configurator.module.css";
 
 interface ToolPickerProps {
   readonly os: Os;
-  readonly archetype: ArchetypeId | null;
+  readonly archetypes: readonly ArchetypeId[];
   readonly picks: readonly string[];
   readonly onArchetype: (id: ArchetypeId) => void;
   readonly onToggle: (id: string) => void;
@@ -25,31 +25,45 @@ function originLabel(item: CatalogItem): string {
   return item.origin === "maker" ? `By ${item.by}` : `Community · ${item.by}`;
 }
 
-export function ToolPicker({ os, archetype, picks, onArchetype, onToggle }: ToolPickerProps) {
+export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: ToolPickerProps) {
   const missing = CATALOG.filter((i) => !i.os.includes(os));
-  const profile = ARCHETYPES.find((a) => a.id === archetype);
-  const suggested = CATALOG.filter((i) => profile?.suggests?.includes(i.id) && i.os.includes(os) && !picks.includes(i.id));
+  const chosen = chosenArchetypes(archetypes, ARCHETYPES);
+  const full = chosen.length >= MAX_ARCHETYPES;
+  const wanted = chosen.flatMap((a) => a.suggests ?? []);
+  const suggested = CATALOG.filter((i) => wanted.includes(i.id) && i.os.includes(os) && !picks.includes(i.id));
   return (
     <>
-      <div className={styles.archetypes} role="group" aria-label="Start from a profile">
-        <span className="muted">Start from a profile:</span>
-        {ARCHETYPES.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            className={a.id === archetype ? styles.chipOn : styles.chip}
-            aria-pressed={a.id === archetype}
-            title={a.tagline}
-            onClick={() => onArchetype(a.id)}
-          >
-            {a.name}
-          </button>
-        ))}
+      <div className={styles.archetypes} role="group" aria-label="Start from one or more profiles">
+        <span className="muted">Start from one or more profiles:</span>
+        {ARCHETYPES.map((a) => {
+          const on = archetypes.includes(a.id);
+          return (
+            <button
+              key={a.id}
+              type="button"
+              className={on ? styles.chipOn : full ? styles.chipOff : styles.chip}
+              aria-pressed={on}
+              aria-disabled={full && !on}
+              title={a.tagline}
+              onClick={() => onArchetype(a.id)}
+            >
+              {a.name}
+            </button>
+          );
+        })}
       </div>
-      {profile ? <p className={styles.tagline}>{profile.tagline}</p> : null}
+      <p className={styles.tagline} aria-live="polite">
+        {chosen.length === 0 ? `Pick up to ${MAX_ARCHETYPES}: their tools add up. Click one again to turn it off.` : null}
+        {chosen.map((a) => (
+          <span key={a.id} className={styles.taglineLine}>
+            <strong>{a.name}.</strong> {a.tagline}
+          </span>
+        ))}
+        {full ? <span className={styles.taglineLine}>That is {MAX_ARCHETYPES} profiles, the most you can light. Turn one off to choose another.</span> : null}
+      </p>
       {suggested.map((item) => (
         <p key={item.id} className={styles.suggest}>
-          Goes well with this profile: {item.name}, a community tool by {item.by}. It is yours to choose.{" "}
+          Goes well with what you chose: {item.name}, a community tool by {item.by}. It is yours to choose.{" "}
           <button type="button" className={styles.linkButton} onClick={() => onToggle(item.id)}>
             Add {item.name}
           </button>

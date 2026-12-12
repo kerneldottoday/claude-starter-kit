@@ -9,6 +9,7 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 - **Site, more skills**: four skills by Anthropic (long documents step by step, better-looking websites, posters and visuals, make your own skills). They come in one install, and the prompt says so.
 - **Site, community picks**: a separate shelf, never ticked for you and never part of a profile. Two tools to start: Marketing skills (Corey Haines, MIT) and a web scraper (Scrapling, Mac and Windows). Claude says who made a community tool before installing it.
 - **Site, three more profiles**: The Marketer, The Creator, The Student, and three more answers in the quiz.
+- **Site, several profiles at once**: light up to three profiles and their tools add up. Turning one off keeps the tools another profile asks for and the ones you ticked yourself. The roadmap takes a mission from each, the house rules name them all, and the quiz lights every profile you answered for. Links made with one profile still open.
 - **Handbook, Linux edition**: a third PDF, with its own terminal shortcuts and install line.
 - **Site, Linux**: a third choice next to Mac and Windows, with its own steps (terminal shortcut, paste shortcut, an install line that works with curl or wget). Every tool is offered there except GitHub, and the page says why.
 - **Site, pause button**: "Pause animations" stops the video, the crystal and the other moving parts, and remembers the choice.

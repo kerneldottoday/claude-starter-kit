@@ -15,7 +15,7 @@ function profileFor(archetype: ArchetypeId, os: Os = "mac", extra: Partial<Profi
     level: "new",
     caution: "careful",
     situation: "fresh",
-    archetype,
+    archetypes: [archetype],
     picks: applyArchetype(CATALOG, ARCHETYPES, archetype),
     name: null,
     ...extra,
@@ -241,7 +241,7 @@ describe("buildPrompt", () => {
   });
 
   it("without an archetype it still builds, with generic missions", () => {
-    const p = { ...profileFor("writer"), archetype: null };
+    const p = { ...profileFor("writer"), archetypes: [] };
     expect(buildPrompt(p, CATALOG, ARCHETYPES)).toMatch(/my first PDF/i);
   });
 

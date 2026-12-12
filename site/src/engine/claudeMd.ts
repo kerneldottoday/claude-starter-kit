@@ -1,4 +1,6 @@
+import { chosenArchetypes } from "./archetypes";
 import { normalizePicks } from "./selection";
+import { listOf } from "./text";
 import type { Archetype, CatalogItem, Language, Plan, Profile } from "./types";
 
 const PLAN_NAMES: Readonly<Record<Plan, string>> = { pro: "Pro", max: "Max", ultra: "Ultra" };
@@ -11,14 +13,15 @@ export const LANGUAGE_NAMES: Readonly<Record<Language, string>> = {
 };
 
 function aboutMe(profile: Profile, archetypes: readonly Archetype[]): string {
-  const archetype = archetypes.find((a) => a.id === profile.archetype);
+  const chosen = chosenArchetypes(profile.archetypes, archetypes);
+  const label = chosen.length > 1 ? "My profiles" : "My profile";
   const lines = [
     profile.name ? `- Call me ${profile.name}.` : null,
     `- I use a ${COMPUTER[profile.os]} and the Claude ${PLAN_NAMES[profile.plan]} plan.`,
     profile.level === "new"
       ? "- I had never used a terminal before: explain every command in one simple sentence."
       : "- I have used a terminal a few times: keep explanations short.",
-    archetype ? `- My profile: ${archetype.name}. ${archetype.tagline}` : null,
+    chosen.length > 0 ? `- ${label}: ${listOf(chosen.map((a) => a.name))}. ${chosen.map((a) => a.tagline).join(" ")}` : null,
     "- Read memory/me.md at the start of every session.",
   ];
   return lines.filter((l): l is string => l !== null).join("\n");

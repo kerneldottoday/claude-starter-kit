@@ -19,7 +19,7 @@ function profile(situation: Situation, os: Os = "windows", extra: Partial<Profil
     level: "new",
     caution: "careful",
     situation,
-    archetype: "organizer",
+    archetypes: ["organizer"],
     picks: applyArchetype(CATALOG, ARCHETYPES, "organizer"),
     name: null,
     ...extra,
@@ -60,7 +60,7 @@ describe("the situation in a link", () => {
     level: "new",
     caution: "careful",
     situation: "fresh",
-    archetype: null,
+    archetypes: [],
     picks: initialPicks(CATALOG),
   };
 

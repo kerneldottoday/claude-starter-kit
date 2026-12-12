@@ -101,7 +101,8 @@ export interface Profile {
   readonly level: Level;
   readonly caution: Caution;
   readonly situation: Situation;
-  readonly archetype: ArchetypeId | null;
+  /** The profiles the person lit, in the order they chose them. Empty = none. */
+  readonly archetypes: readonly ArchetypeId[];
   readonly picks: readonly string[];
   /** Optional first name Claude should use. Never leaves the browser. */
   readonly name: string | null;
@@ -124,6 +125,7 @@ export interface Shareable {
   readonly level: Level;
   readonly caution: Caution;
   readonly situation: Situation;
-  readonly archetype: ArchetypeId | null;
+  /** The profiles the person lit, in the order they chose them. Empty = none. */
+  readonly archetypes: readonly ArchetypeId[];
   readonly picks: readonly string[];
 }

@@ -1,4 +1,4 @@
-import { GENERIC_MISSIONS } from "./archetypes";
+import { missionsFor } from "./archetypes";
 import { PACKS } from "./catalogSkills";
 import { INTERVIEW, listOf } from "./text";
 import { normalizePicks } from "./selection";
@@ -54,7 +54,7 @@ export function planSummary(profile: Profile, catalog: readonly CatalogItem[], a
   const picks = normalizePicks(catalog, profile.picks, profile.os);
   const picked = catalog.filter((i) => picks.includes(i.id));
   if (profile.situation === "update") return updateSummary(profile, picked.filter((i) => i.early !== true));
-  const missions = archetypes.find((a) => a.id === profile.archetype)?.missions ?? GENERIC_MISSIONS;
+  const missions = missionsFor(profile.archetypes, archetypes);
   return [
     modeLine(profile),
     "Creates your Claude folder, your house rules (CLAUDE.md) and a START-HERE note",

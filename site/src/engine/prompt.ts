@@ -1,4 +1,4 @@
-import { GENERIC_MISSIONS } from "./archetypes";
+import { missionsFor } from "./archetypes";
 import { buildClaudeMd, LANGUAGE_NAMES } from "./claudeMd";
 import { returnCommand } from "./install";
 import { normalizePicks } from "./selection";
@@ -21,9 +21,6 @@ function startHereIntro(profile: Profile): string {
     : `Write START-HERE.txt with this content, translated into ${LANGUAGE_NAMES[profile.language]}. Keep the commands and the words save, RESUME, /clear and CHECKUP as they are:`;
 }
 
-function missionsFor(profile: Profile, archetypes: readonly Archetype[]): readonly string[] {
-  return archetypes.find((a) => a.id === profile.archetype)?.missions ?? GENERIC_MISSIONS;
-}
 
 /**
  * The single prompt pasted into Claude Code. Same profile = same text.
@@ -37,7 +34,7 @@ export function buildPrompt(profile: Profile, catalog: readonly CatalogItem[], a
   const picked = catalog.filter((i) => picks.includes(i.id));
   const early = toolBlocks(picked.filter((i) => i.early === true), profile);
   const late = toolBlocks(picked.filter((i) => i.early !== true), profile);
-  const missions = missionsFor(profile, archetypes).map((m, n) => `  ${n + 1}. ${m}`);
+  const missions = missionsFor(profile.archetypes, archetypes).map((m, n) => `  ${n + 1}. ${m}`);
   return [
     "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.",
     `Talk to me in ${LANGUAGE_NAMES[profile.language]}. Before each step, tell me in one line what you're about to do.`,

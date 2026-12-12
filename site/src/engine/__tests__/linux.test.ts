@@ -15,7 +15,7 @@ const LINUX: Profile = {
   caution: "careful",
   level: "new",
   situation: "fresh",
-  archetype: null,
+  archetypes: [],
   picks: normalizePicks(CATALOG, [], "linux"),
   name: null,
 };
@@ -32,7 +32,7 @@ describe("Linux", () => {
     expect(builder).not.toContain("github");
     expect(builder).not.toContain("vercel");
     expect(builder).toContain("web-research");
-    expect(buildPrompt({ ...LINUX, archetype: "builder", picks: builder }, CATALOG, ARCHETYPES)).not.toMatch(/Vercel|GitHub/);
+    expect(buildPrompt({ ...LINUX, archetypes: ["builder"], picks: builder }, CATALOG, ARCHETYPES)).not.toMatch(/Vercel|GitHub/);
   });
 
   it("writes house rules and a way back for a Linux computer", () => {

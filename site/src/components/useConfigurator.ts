@@ -6,7 +6,7 @@ import { CATALOG } from "@/engine/catalog";
 import type { Device } from "@/engine/device";
 import { buildPrompt } from "@/engine/prompt";
 import { scoreQuiz, sanitizeName, type QuizAnswers } from "@/engine/quiz";
-import { applyArchetype, initialPicks, normalizePicks, togglePick } from "@/engine/selection";
+import { handPicked, initialPicks, normalizePicks, toggleArchetype, toggleByHand } from "@/engine/selection";
 import { encodeShare, SHARE_PREFIX } from "@/engine/share";
 import { startFrom, type Start } from "@/engine/start";
 import { planSummary } from "@/engine/summary";
@@ -25,28 +25,32 @@ export interface Settings {
 
 interface State {
   readonly settings: Settings;
-  readonly archetype: ArchetypeId | null;
+  readonly archetypes: readonly ArchetypeId[];
   readonly picks: readonly string[];
+  /** The boxes the person ticked themselves: turning a profile off never takes them away. */
+  readonly byHand: readonly string[];
   /** false until the person picks their computer or we can see it: a phone must not put a guess in the link. */
   readonly osKnown: boolean;
 }
 
 const INITIAL: State = {
   settings: { os: "windows", plan: "pro", language: "en", caution: "careful", level: "new", situation: "fresh", name: "" },
-  archetype: null,
+  archetypes: [],
   picks: initialPicks(CATALOG),
+  byHand: [],
   osKnown: true,
 };
 
 function toShareable(state: State): Shareable {
   const { os, plan, language, caution, level, situation } = state.settings;
-  return { os, plan, language, caution, level, situation, archetype: state.archetype, picks: state.picks };
+  return { os, plan, language, caution, level, situation, archetypes: state.archetypes, picks: state.picks };
 }
 
 /** The name never travels in a link: it starts empty on the computer that opens it. */
 function toState(start: Start): State {
-  const { archetype, picks, ...settings } = start.setup;
-  return { settings: { ...settings, name: "" }, archetype, picks, osKnown: start.osKnown };
+  const { archetypes, picks, ...settings } = start.setup;
+  const byHand = handPicked(CATALOG, ARCHETYPES, archetypes, picks);
+  return { settings: { ...settings, name: "" }, archetypes, picks, byHand, osKnown: start.osKnown };
 }
 
 function readBrowser(): Start {
@@ -96,7 +100,7 @@ export function useConfigurator() {
   const profile = useMemo<Profile>(
     () => ({
       ...state.settings,
-      archetype: state.archetype,
+      archetypes: state.archetypes,
       picks: normalizePicks(CATALOG, state.picks, state.settings.os),
       name: sanitizeName(state.settings.name),
     }),
@@ -113,13 +117,16 @@ export function useConfigurator() {
   const setSetting = <K extends keyof Settings>(key: K, value: Settings[K]) =>
     change((s) => ({ ...s, settings: { ...s.settings, [key]: value }, osKnown: s.osKnown || key === "os" }));
 
-  const chooseArchetype = (id: ArchetypeId) =>
-    change((s) => ({ ...s, archetype: id, picks: applyArchetype(CATALOG, ARCHETYPES, id) }));
+  const chooseArchetype = (id: ArchetypeId) => change((s) => ({ ...s, ...toggleArchetype(CATALOG, ARCHETYPES, s, id) }));
 
-  const toggle = (id: string) => change((s) => ({ ...s, picks: togglePick(CATALOG, s.picks, id) }));
+  const toggle = (id: string) => change((s) => ({ ...s, ...toggleByHand(CATALOG, s, id) }));
 
+  /** The quiz starts again from its own answers: what it ticks is explained by its profiles and its questions, not by hand. */
   const applyQuiz = (answers: QuizAnswers) =>
-    change((s) => ({ ...s, ...scoreQuiz(answers, CATALOG, ARCHETYPES, s.settings.os) }));
+    change((s) => {
+      const result = scoreQuiz(answers, CATALOG, ARCHETYPES, s.settings.os);
+      return { ...s, ...result, byHand: handPicked(CATALOG, ARCHETYPES, result.archetypes, result.picks) };
+    });
 
   /** true = the plan or the experience is not the default one: the folded "More options" must be shown. */
   const extras = state.settings.plan !== INITIAL.settings.plan || state.settings.level !== INITIAL.settings.level;

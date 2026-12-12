@@ -49,7 +49,7 @@ export function Configurator() {
       <section className="section" aria-labelledby="step2" ref={pickerRef}>
         <div className="wrap">
           <SectionHead id="step2" eyebrow="Step 2" title="Pick what you want Claude to do." />
-          <ToolPicker os={c.state.settings.os} archetype={c.state.archetype} picks={c.profile.picks} onArchetype={c.chooseArchetype} onToggle={c.toggle} />
+          <ToolPicker os={c.state.settings.os} archetypes={c.state.archetypes} picks={c.profile.picks} onArchetype={c.chooseArchetype} onToggle={c.toggle} />
         </div>
       </section>
 

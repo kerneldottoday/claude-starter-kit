@@ -11,12 +11,12 @@ const base: Profile = {
   level: "new",
   caution: "careful",
   situation: "fresh",
-  archetype: "builder",
+  archetypes: ["builder"],
   picks: applyArchetype(CATALOG, ARCHETYPES, "builder"),
   name: null,
 };
 
-const organizer: Profile = { ...base, archetype: "organizer", picks: applyArchetype(CATALOG, ARCHETYPES, "organizer") };
+const organizer: Profile = { ...base, archetypes: ["organizer"], picks: applyArchetype(CATALOG, ARCHETYPES, "organizer") };
 
 describe("planSummary", () => {
   it("starts with the permission mode and ends with the line to come back", () => {

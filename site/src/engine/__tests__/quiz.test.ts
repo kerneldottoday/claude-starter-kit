@@ -44,18 +44,29 @@ describe("scoreQuiz", () => {
     ["market", "marketer"],
     ["learn", "student"],
   ] as const)("goal %s alone gives archetype %s", (goal, archetype) => {
-    expect(score({ ...base, goals: [goal] }).archetype).toBe(archetype);
+    expect(score({ ...base, goals: [goal] }).archetypes).toEqual([archetype]);
   });
 
-  it("breaks ties in archetype order (stable, deterministic)", () => {
+  it("lights every profile that got an answer, and their boxes add up", () => {
+    const both = score({ goals: ["market", "create"], tools: [] });
+    expect(both.archetypes).toEqual(["marketer", "creator"]);
+    expect(both.picks).toEqual(expect.arrayContaining(["documents", "web-research", "web-design", "canva", "posters"]));
+  });
+
+  it("lights three profiles at most: the most voted, then the order of the list", () => {
+    const all = score({ goals: QUESTIONS[0]?.options.map((o) => o.value) ?? [], tools: [] });
+    expect(all.archetypes).toEqual(["writer", "organizer", "builder"]);
+  });
+
+  it("gives the same profiles whatever the order of the answers", () => {
     const a = score({ ...base, goals: ["automate", "write"] });
     const b = score({ ...base, goals: ["write", "automate"] });
-    expect(a.archetype).toBe("writer");
+    expect(a.archetypes).toEqual(["writer", "automator"]);
     expect(b).toEqual(a);
   });
 
   it("defaults to organizer when no goal is chosen", () => {
-    expect(score({ goals: [], tools: [] }).archetype).toBe("organizer");
+    expect(score({ goals: [], tools: [] }).archetypes).toEqual(["organizer"]);
   });
 
   it("adds the services the person says they use", () => {
@@ -64,7 +75,7 @@ describe("scoreQuiz", () => {
 
   it("never ticks a mail, calendar or notes service the person did not name", () => {
     const outlookOnly = score({ goals: ["organize"], tools: ["microsoft-365"] });
-    expect(outlookOnly.archetype).toBe("organizer");
+    expect(outlookOnly.archetypes).toEqual(["organizer"]);
     expect(outlookOnly.picks).toContain("microsoft-365");
     for (const id of ["gmail", "google-calendar", "google-drive", "notion"]) expect(outlookOnly.picks).not.toContain(id);
   });

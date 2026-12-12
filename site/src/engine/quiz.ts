@@ -1,3 +1,4 @@
+import { MAX_ARCHETYPES } from "./archetypes";
 import { applyArchetype, normalizePicks } from "./selection";
 import type { Archetype, ArchetypeId, CatalogItem, Os } from "./types";
 
@@ -8,7 +9,8 @@ export interface QuizAnswers {
 }
 
 export interface QuizResult {
-  readonly archetype: ArchetypeId;
+  /** Every profile that got an answer, the most voted first, three at most. */
+  readonly archetypes: readonly ArchetypeId[];
   readonly picks: readonly string[];
 }
 
@@ -72,18 +74,18 @@ export function sanitizeName(raw: string): string | null {
   return clean === "" ? null : clean;
 }
 
-function chooseArchetype(goals: readonly QuizOption[], archetypes: readonly Archetype[]): ArchetypeId {
+/** Profiles with at least one vote: most votes first, then the order of the list. Same answers = same result. */
+function chooseArchetypes(goals: readonly QuizOption[], archetypes: readonly Archetype[]): readonly ArchetypeId[] {
   const votes = goals.flatMap((g) => (g.votes ? [g.votes] : []));
-  if (votes.length === 0) return "organizer";
+  if (votes.length === 0) return ["organizer"];
   const count = (id: ArchetypeId) => votes.filter((v) => v === id).length;
-  const best = Math.max(...archetypes.map((a) => count(a.id)));
-  const winner = archetypes.find((a) => count(a.id) === best);
-  if (!winner) throw new Error("no archetype");
-  return winner.id;
+  const voted = archetypes.filter((a) => count(a.id) > 0);
+  const ranked = [...voted].sort((a, b) => count(b.id) - count(a.id) || voted.indexOf(a) - voted.indexOf(b));
+  return ranked.slice(0, MAX_ARCHETYPES).map((a) => a.id);
 }
 
 /**
- * Turn quiz answers into a profile and its ticked boxes. Same answers = same result.
+ * Turn quiz answers into profiles and their ticked boxes. Same answers = same result.
  * The services of the second question (mail, calendar, notes) are only ticked when the person
  * says they use them: a profile never connects an account the person doesn't have.
  */
@@ -95,9 +97,9 @@ export function scoreQuiz(
 ): QuizResult {
   const goals = answers.goals.map((g) => pick("goals", g));
   const tools = answers.tools.map((t) => pick("tools", t));
-  const archetype = chooseArchetype(goals, archetypes);
+  const chosen = chooseArchetypes(goals, archetypes);
   const services = new Set(optionsOf("tools").flatMap((o) => o.adds));
-  const fromProfile = [...applyArchetype(catalog, archetypes, archetype), ...goals.flatMap((o) => o.adds)];
+  const fromProfile = [...chosen.flatMap((id) => applyArchetype(catalog, archetypes, id)), ...goals.flatMap((o) => o.adds)];
   const wanted = [...fromProfile.filter((id) => !services.has(id)), ...tools.flatMap((o) => o.adds)];
-  return { archetype, picks: normalizePicks(catalog, wanted, os) };
+  return { archetypes: chosen, picks: normalizePicks(catalog, wanted, os) };
 }

@@ -11,7 +11,7 @@ const fallback: Shareable = {
   level: "new",
   caution: "careful",
   situation: "fresh",
-  archetype: null,
+  archetypes: [],
   picks: initialPicks(CATALOG),
 };
 
@@ -22,7 +22,7 @@ const organizer: Shareable = {
   level: "some",
   caution: "relaxed",
   situation: "fresh",
-  archetype: "organizer",
+  archetypes: ["organizer"],
   picks: applyArchetype(CATALOG, ARCHETYPES, "organizer"),
 };
 

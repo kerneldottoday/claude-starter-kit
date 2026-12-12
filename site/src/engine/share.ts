@@ -1,5 +1,6 @@
+import { chosenArchetypes } from "./archetypes";
 import { normalizePicks } from "./selection";
-import type { Archetype, CatalogItem, Os, Shareable } from "./types";
+import type { Archetype, ArchetypeId, CatalogItem, Os, Shareable } from "./types";
 
 /**
  * A setup written in the page address, after the "#". That part of an address is never sent
@@ -29,7 +30,7 @@ export function sharedOs(hash: string): Os | null {
 }
 
 /**
- * "#my?os=mac&plan=pro&lang=fr&level=new&mode=careful&from=update&profile=organizer&tools=gmail.notion" ("from" only when not a fresh start)
+ * "#my?os=mac&plan=pro&lang=fr&level=new&mode=careful&from=update&profile=organizer.writer&tools=gmail.notion" ("from" only when not a fresh start)
  * `osKnown` false = leave the computer out: a link made on a phone must not force a guess on the computer that opens it.
  */
 export function encodeShare(state: Shareable, catalog: readonly CatalogItem[], osKnown = true): string {
@@ -41,10 +42,16 @@ export function encodeShare(state: Shareable, catalog: readonly CatalogItem[], o
     mode: state.caution,
   });
   if (state.situation !== "fresh") params.set("from", state.situation);
-  if (state.archetype) params.set("profile", state.archetype);
+  if (state.archetypes.length > 0) params.set("profile", state.archetypes.join("."));
   const tools = catalog.filter((i) => !i.locked && state.picks.includes(i.id)).map((i) => i.id);
   if (tools.length > 0) params.set("tools", tools.join("."));
   return `${SHARE_PREFIX}${params.toString()}`;
+}
+
+/** One profile (the links made before several could be lit) or several, joined by dots. Unknown names are dropped. */
+function profilesOf(value: string | null, archetypes: readonly Archetype[]): readonly ArchetypeId[] {
+  const named = (value ?? "").split(".").flatMap((name) => archetypes.find((a) => a.id === name)?.id ?? []);
+  return chosenArchetypes(named, archetypes).map((a) => a.id);
 }
 
 /**
@@ -69,7 +76,7 @@ export function decodeShare(
     level: oneOf(params.get("level"), LEVELS, fallback.level),
     caution: oneOf(params.get("mode"), CAUTIONS, fallback.caution),
     situation: oneOf(params.get("from"), SITUATIONS, fallback.situation),
-    archetype: archetypes.find((a) => a.id === params.get("profile"))?.id ?? null,
+    archetypes: profilesOf(params.get("profile"), archetypes),
     picks: normalizePicks(catalog, tools, os),
   };
 }

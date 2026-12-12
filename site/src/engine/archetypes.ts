@@ -1,4 +1,4 @@
-import type { Archetype } from "./types";
+import type { Archetype, ArchetypeId } from "./types";
 
 /** Order matters: it breaks ties in the quiz. Picks never include essentials (they are implicit). */
 export const ARCHETYPES: readonly Archetype[] = [
@@ -98,3 +98,23 @@ export const GENERIC_MISSIONS: readonly [string, string, string] = [
   "My personal organization system (a small app made just for me)",
   "My first website",
 ];
+
+/** More than three and every box is ticked: the profile stops meaning anything. */
+export const MAX_ARCHETYPES = 3;
+
+/** The chosen profiles that exist, without doubles, in the order chosen, three at most. */
+export function chosenArchetypes(ids: readonly ArchetypeId[], archetypes: readonly Archetype[]): readonly Archetype[] {
+  const unique = ids.filter((id, n) => ids.indexOf(id) === n);
+  return unique.flatMap((id) => archetypes.find((a) => a.id === id) ?? []).slice(0, MAX_ARCHETYPES);
+}
+
+/**
+ * Three missions, dealt in turn: each chosen profile gives its next mission that is not already taken.
+ * One profile = its three missions. Two = first of each, then the second of the first. Three = one each.
+ */
+export function missionsFor(ids: readonly ArchetypeId[], archetypes: readonly Archetype[]): readonly string[] {
+  const chosen = chosenArchetypes(ids, archetypes);
+  if (chosen.length === 0) return GENERIC_MISSIONS;
+  const rounds = [0, 1, 2].flatMap((round) => chosen.flatMap((a) => a.missions[round] ?? []));
+  return rounds.filter((m, n) => rounds.indexOf(m) === n).slice(0, 3);
+}

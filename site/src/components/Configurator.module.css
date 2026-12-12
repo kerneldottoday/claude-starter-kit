@@ -149,7 +149,8 @@
 }
 
 .chip,
-.chipOn {
+.chipOn,
+.chipOff {
   border: 1px solid var(--line);
   background: var(--card);
   border-radius: var(--radius);
@@ -169,6 +170,13 @@
   box-shadow: none;
 }
 
+/* Three profiles are lit: the others wait, still readable, until one is turned off. */
+.chipOff {
+  color: var(--muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
 .chipOn {
   background: var(--accent);
   border-color: var(--accent);
@@ -179,6 +187,15 @@
 .tagline {
   color: var(--muted);
   margin: 12px 0 0;
+}
+
+.taglineLine {
+  display: block;
+}
+
+.taglineLine strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .grid {
@@ -536,6 +553,7 @@
 @media (pointer: coarse) {
   .chip,
   .chipOn,
+  .chipOff,
   .seg,
   .segOn {
     min-height: 44px;
