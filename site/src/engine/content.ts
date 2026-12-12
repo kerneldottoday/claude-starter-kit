@@ -159,3 +159,17 @@ export const FAQ: readonly Card[] = [
     link: { label: `Write to ${CONTACT_EMAIL}`, href: `mailto:${CONTACT_EMAIL}?subject=Stuck%20with%20Startite` },
   },
 ];
+
+/** What the crystal says under itself, one line per click. Short, true, no jargon. */
+export const MASCOT_LINES: readonly string[] = [
+  "Ready when you are.",
+  "Careful. Facets are sharp.",
+  "One prompt. That's the whole trick.",
+  "Type save. Claude remembers.",
+  "No account. No tracking. Just me.",
+  "Spin me again. I like it.",
+  "Free and open source, by the way.",
+  "Go on. Scroll up and start.",
+];
+/** Said once when it is spun too fast. */
+export const MASCOT_DIZZY = "Whoa. Too fast.";

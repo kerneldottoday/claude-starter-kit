@@ -1,16 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { prefersStill } from "./motion";
 
 const SRC = "/media/hero-crystal.mp4";
 const POSTER = "/media/hero-crystal.webp";
-
-/** Wants the still picture only: reduced motion, or a data saver turned on. */
-function prefersStill(): boolean {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-  return reduce || saveData;
-}
 
 /**
  * A crystal blooming behind the hero (the Startite mineral): plays silently in a loop, or stays a still picture.

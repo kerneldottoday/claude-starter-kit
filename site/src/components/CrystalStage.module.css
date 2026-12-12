@@ -1,0 +1,96 @@
+/* The 3D crystal in characters: four layers of the same grid, stacked, each in its own colour. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 552px;
+  /* 54 characters, each 0.6em wide, fill the width of the stage. */
+  font: 400 min(17px, calc(100cqw / 54 / 0.6)) / 1.04 var(--mono);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.stage[data-alive="true"] {
+  cursor: grab;
+}
+
+.stage[data-alive="true"]:active {
+  cursor: grabbing;
+}
+
+.stage pre {
+  margin: 0;
+  font: inherit;
+  letter-spacing: 0;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.stage pre + pre {
+  position: absolute;
+  inset: 0;
+}
+
+.body {
+  color: #5c5c5c;
+}
+
+.edges {
+  color: #b9b9b9;
+}
+
+.glow {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.face {
+  color: var(--accent);
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(255, 61, 127, 0.75);
+}
+
+.caption {
+  margin: 6px 0 0;
+  min-height: 1.4em;
+  font: 400 15px/1.4 var(--mono);
+  color: var(--text);
+  text-align: center;
+}
+
+.prompt {
+  color: var(--accent);
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--text);
+  animation: caret 1.1s steps(1, end) infinite;
+}
+
+@keyframes caret {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.hint {
+  margin: 10px 0 0;
+}

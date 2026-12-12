@@ -1,52 +1,127 @@
-import { CONTACT_EMAIL, HANDBOOK_URL, KERNEL_URL, REPO_URL } from "@/site";
-import { Mascot } from "./Mascot";
-import styles from "./Sections.module.css";
+import { CATALOG } from "@/engine/catalog";
+import { WATCH } from "@/engine/watch";
+import { CONTACT_EMAIL, HANDBOOK_URL, KERNEL_URL, OFFICIAL, REPO_URL, SUGGEST_URL } from "@/site";
+import { GiantLogo } from "./GiantLogo";
+import styles from "./Footer.module.css";
 
-interface Entry {
-  readonly key: string;
+interface FooterLink {
   readonly label: string;
   readonly href: string;
 }
 
-const ENTRIES: readonly Entry[] = [
-  { key: "setup", label: "/#setup", href: "/#setup" },
-  { key: "howItWorks", label: "/#understand", href: "/#understand" },
-  { key: "questions", label: "/#faq", href: "/#faq" },
-  { key: "openSource", label: "github", href: REPO_URL },
-  { key: "handbook", label: "handbook.pdf", href: HANDBOOK_URL },
-  { key: "security", label: "SECURITY.md", href: `${REPO_URL}/blob/main/SECURITY.md` },
-  { key: "help", label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
-  { key: "madeBy", label: "Kernel", href: KERNEL_URL },
+const MAIN: readonly (readonly FooterLink[])[] = [
+  [
+    { label: "Your setup", href: "/#setup" },
+    { label: "How it works", href: "/#understand" },
+    { label: "Questions", href: "/#faq" },
+  ],
+  [
+    { label: "Handbook", href: HANDBOOK_URL },
+    { label: "Source code", href: REPO_URL },
+    { label: "Suggest a tool", href: SUGGEST_URL },
+  ],
 ];
 
-/** The brand on the left; on the right, every link written like a small settings file. */
+const HELP: readonly FooterLink[] = [
+  { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+  { label: "Install problems", href: OFFICIAL.troubleshoot },
+  { label: "Uninstall Claude Code", href: OFFICIAL.uninstall },
+];
+
+const LEGAL: readonly FooterLink[] = [
+  { label: "License", href: `${REPO_URL}/blob/main/LICENSE-CODE` },
+  { label: "Security", href: `${REPO_URL}/blob/main/SECURITY.md` },
+  { label: "GitHub", href: REPO_URL },
+];
+
+function formatDay(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+function LinkList({ links, className }: { readonly links: readonly FooterLink[]; readonly className: string | undefined }) {
+  return (
+    <ul className={className}>
+      {links.map((l) => (
+        <li key={l.label}>
+          <a href={l.href}>{l.label}</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A round stamp, like a certificate: the licence of the code, written around a circle. */
+function OpenSourceBadge() {
+  return (
+    <svg className={styles.badge} viewBox="0 0 100 100" role="img" aria-label="Open source, MIT licence">
+      <defs>
+        <path id="ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+      </defs>
+      <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.45" />
+      <text className={styles.badgeRing}>
+        {/* textLength = the circle's length (2π × 38), so the words meet exactly where they started. */}
+        <textPath href="#ring" startOffset="0" textLength="238" lengthAdjust="spacing">
+          OPEN SOURCE · OPEN SOURCE · OPEN SOURCE ·
+        </textPath>
+      </text>
+      <text x="50" y="56" textAnchor="middle" className={styles.badgeCenter}>
+        MIT
+      </text>
+    </svg>
+  );
+}
+
+/** A black panel framed by a hairline: big links on the left, small columns on the right, the name huge at the bottom. */
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={`wrap ${styles.footerInner}`}>
-        <div className={styles.footerBrand}>
-          <p className={styles.footerName}>
-            <Mascot size={28} />
-            Startite
-          </p>
-          <p>A setup for Claude Code, made for your first day.</p>
-          <p className={styles.legal}>
-            Startite is independent and not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.
-          </p>
+      <div className={styles.panel}>
+        <div className={styles.inner}>
+          <div className={styles.top}>
+            <nav aria-label="Footer" className={styles.nav}>
+              <p className={styles.label}>Navigation</p>
+              <div className={styles.navCols}>
+                {MAIN.map((col) => (
+                  <LinkList key={col[0]?.label} links={col} className={styles.big} />
+                ))}
+              </div>
+            </nav>
+            <div className={styles.side}>
+              <div>
+                <p className={styles.label}>Verified</p>
+                <ul className={styles.small}>
+                  <li>Claude Code {WATCH.claudeCodeVersion}</li>
+                  <li>{CATALOG.length} official tools</li>
+                  <li>Checked {formatDay(WATCH.checkedAt)}</li>
+                </ul>
+              </div>
+              <div>
+                <p className={styles.label}>Help</p>
+                <LinkList links={HELP} className={styles.small} />
+              </div>
+              <div>
+                <p className={styles.label}>Contribute</p>
+                <LinkList
+                  links={[
+                    { label: "Suggest by email", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("A tool for Startite")}` },
+                    { label: "Open an issue", href: SUGGEST_URL },
+                  ]}
+                  className={styles.small}
+                />
+              </div>
+              <div>
+                <p className={styles.label}>Made by</p>
+                <LinkList links={[{ label: "Kernel", href: KERNEL_URL }]} className={styles.small} />
+              </div>
+            </div>
+            <OpenSourceBadge />
+          </div>
+          <div className={styles.bottom}>
+            <p>© {new Date().getFullYear()} Startite · Not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+            <LinkList links={LEGAL} className={styles.legal} />
+          </div>
+          <GiantLogo />
         </div>
-        <nav aria-label="Footer" className={styles.json}>
-          <span aria-hidden="true">{"{"}</span>
-          <ul>
-            {ENTRIES.map((e, i) => (
-              <li key={e.key}>
-                <span className={styles.key}>{e.key}:</span>{" "}
-                <a href={e.href}>&quot;{e.label}&quot;</a>
-                {i < ENTRIES.length - 1 ? <span aria-hidden="true">,</span> : null}
-              </li>
-            ))}
-          </ul>
-          <span aria-hidden="true">{"}"}</span>
-        </nav>
       </div>
     </footer>
   );

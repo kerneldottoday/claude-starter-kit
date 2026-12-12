@@ -1,6 +1,7 @@
 import { FAQ } from "@/engine/content";
 import { REPO_URL } from "@/site";
 import { SectionHead } from "./SectionHead";
+import { CrystalStage } from "./CrystalStage";
 import { GithubMark } from "./GithubMark";
 import styles from "./Sections.module.css";
 import extras from "./Extras.module.css";
@@ -42,23 +43,25 @@ export function Why() {
 }
 
 
-/** The last word of the page: the promise of open source, and a crystal drawn in dots. */
+/** The last word of the page: the promise of open source, and the mascot (a 3D crystal in characters, to play with), right above the footer. */
 export function Ready() {
   return (
     <section className={`wrap ${styles.ready}`} aria-labelledby="ready-title">
-      <div className={styles.dots} aria-hidden="true" />
-      <p className="label">Open source</p>
-      <h2 id="ready-title">Free and open source.</h2>
-      <p className={styles.readyLead}>Every line of Startite is on GitHub. Read it before you paste anything.</p>
-      <div className={styles.readyActions}>
-        <a className="btn-primary" href={REPO_URL}>
-          <GithubMark size={16} />
-          View on GitHub
-        </a>
-        <a className="btn-secondary" href="#setup">
-          Start my setup <span aria-hidden="true">↑</span>
-        </a>
+      <div>
+        <p className="label">Open source</p>
+        <h2 id="ready-title">Free and open source.</h2>
+        <p className={styles.readyLead}>Every line of Startite is on GitHub. Read it before you paste anything.</p>
+        <div className={styles.readyActions}>
+          <a className="btn-primary" href={REPO_URL}>
+            <GithubMark size={16} />
+            View on GitHub
+          </a>
+          <a className="btn-secondary" href="#setup">
+            Start my setup <span aria-hidden="true">↑</span>
+          </a>
+        </div>
       </div>
+      <CrystalStage />
     </section>
   );
 }
