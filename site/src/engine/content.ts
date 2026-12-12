@@ -44,7 +44,7 @@ export const BEFORE: readonly Card[] = [
   {
     id: "computer",
     title: "A Mac, Windows or Linux computer",
-    body: "Not a phone or a tablet. On a phone? Pick your options here, then send yourself the link.",
+    body: "Not a phone or a tablet. On one of those? Pick your options here, then send yourself the link.",
   },
   {
     id: "plan",

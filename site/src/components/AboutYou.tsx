@@ -54,7 +54,7 @@ export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps)
   return (
     <div className={styles.about}>
       <Segmented
-        legend={onPhone ? "Your computer (not this phone)" : "Your computer"}
+        legend={onPhone ? "Your computer (not this device)" : "Your computer"}
         name="os"
         value={settings.os}
         choices={[

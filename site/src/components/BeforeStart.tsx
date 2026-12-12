@@ -100,7 +100,7 @@ export function BeforeStart({ device, shareUrl }: BeforeStartProps) {
       </ul>
       {device === "phone" ? (
         <div className={styles.phone} role="note">
-          <strong>You&apos;re on a phone.</strong>
+          <strong>You&apos;re on a phone or a tablet.</strong>
           <SendLink url={shareUrl} lead="Make your choices below, then send this link to your computer and finish there. It keeps your choices." />
         </div>
       ) : null}
