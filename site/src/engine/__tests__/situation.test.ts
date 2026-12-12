@@ -9,7 +9,7 @@ import { buildStartHere } from "../startHere";
 import { planSummary } from "../summary";
 import type { Os, Profile, Shareable, Situation } from "../types";
 
-const OSES = ["mac", "windows"] as const;
+const OSES = ["mac", "windows", "linux"] as const;
 
 function profile(situation: Situation, os: Os = "windows", extra: Partial<Profile> = {}): Profile {
   return {

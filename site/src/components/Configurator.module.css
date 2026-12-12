@@ -225,7 +225,7 @@
   border-radius: 0;
   background: var(--accent);
   color: var(--night);
-  font: 700 11px/16px var(--sans);
+  font: 700 12px/16px var(--sans);
   text-align: center;
 }
 
@@ -246,7 +246,7 @@
 .always {
   display: inline-block;
   margin-left: 6px;
-  font: 500 11px var(--mono);
+  font: 500 12px var(--mono);
   color: var(--accent-ink);
   background: var(--accent-soft);
   border-radius: 0;
@@ -263,7 +263,7 @@
 
 .toolMeta {
   display: block;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -406,6 +406,12 @@
   overflow: auto;
 }
 
+.pre:focus-visible,
+.preTall:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
 .pre {
   max-height: 220px;
 }
@@ -464,5 +470,56 @@
 @media (max-width: 860px) {
   .about {
     grid-template-columns: 1fr;
+  }
+}
+
+/* A tool that this computer cannot have yet: said plainly under the grid. */
+.notHere {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* No script: the button above cannot build anything, so say it. */
+.noscript {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  max-width: 62ch;
+}
+
+/* Windows contrast themes repaint everything: keep the chosen answer as visible as the others are not. */
+@media (forced-colors: active) {
+  .segOn,
+  .optOn,
+  .chipOn {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
+
+/* Fingers need room: 44 px tall at least on touch screens. */
+@media (pointer: coarse) {
+  .chip,
+  .chipOn,
+  .seg,
+  .segOn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .linkButton {
+    padding-block: 12px;
+  }
+
+  .copyBtn {
+    min-height: 44px;
+  }
+
+  .toolMeta a {
+    padding-block: 12px;
   }
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Mascot } from "./Mascot";
-import { prefersStill, watchInView } from "./motion";
+import { useStill, watchInView } from "./motion";
 import styles from "./Footer.module.css";
 
 const WORD = "Startite";
@@ -16,18 +16,31 @@ type Stage = "still" | "waiting" | "in";
 export function GiantLogo() {
   const ref = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState<Stage>("still");
+  /** Once the letters have been seen standing, they don't go back under the edge: a resume only brings the glint back. */
+  const shown = useRef(false);
+  const still = useStill();
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersStill()) return;
+    if (!el || still === null) return;
+    if (still) {
+      shown.current = true;
+      setStage("still");
+      return;
+    }
+    if (shown.current) {
+      setStage("in");
+      return;
+    }
     setStage("waiting");
     const unwatch = watchInView(el, (inView) => {
       if (!inView) return;
+      shown.current = true;
       setStage("in");
       unwatch();
     });
     return unwatch;
-  }, []);
+  }, [still]);
 
   return (
     <div ref={ref} className={styles.giant} data-stage={stage} aria-hidden="true">

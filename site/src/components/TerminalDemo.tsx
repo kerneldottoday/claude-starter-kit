@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ARCHETYPES } from "@/engine/archetypes";
 import { CATALOG } from "@/engine/catalog";
+import { useStill } from "./motion";
 import styles from "./TerminalDemo.module.css";
 
 const EXAMPLE = ARCHETYPES.find((a) => a.id === "organizer");
@@ -18,16 +19,21 @@ function statusAt(row: number, tick: number): Status {
   return tick === row ? "Setting up" : "Waiting";
 }
 
-/** Fake Claude Code window, like Ninite's installer screenshot. Static when reduced motion is on. */
+/** Fake Claude Code window, like Ninite's installer screenshot. Static when reduced motion is on or the animations are paused. */
 export function TerminalDemo() {
   const [tick, setTick] = useState<number>(ROWS.length);
 
+  const still = useStill();
+
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (still !== false) {
+      setTick(ROWS.length);
+      return;
+    }
     setTick(0);
     const id = window.setInterval(() => setTick((t) => (t >= ROWS.length + 3 ? 0 : t + 1)), TICK_MS);
     return () => window.clearInterval(id);
-  }, []);
+  }, [still]);
 
   const done = Math.min(tick, ROWS.length);
   return (

@@ -2,7 +2,7 @@
 .footer {
   --ink: #ededed;
   --ink-2: #9a9a9a;
-  --ink-3: #6f6f6f;
+  --ink-3: #858585;
   --rule: var(--line);
   padding: 8px;
 }
@@ -227,5 +227,27 @@
 
   .giant {
     font-size: 21.8vw;
+  }
+}
+
+/* Fingers need room: 44 px tall at least on touch screens. */
+@media (pointer: coarse) {
+  .big a,
+  .small a,
+  .legal a {
+    display: inline-block;
+    padding-block: 11px;
+  }
+
+  .big li + li {
+    margin-top: 0;
+  }
+
+  .small {
+    gap: 0;
+  }
+
+  .legal {
+    align-items: center;
   }
 }

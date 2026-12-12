@@ -2,6 +2,7 @@ import { CATALOG } from "@/engine/catalog";
 import { WATCH } from "@/engine/watch";
 import { CONTACT_EMAIL, HANDBOOK_URL, KERNEL_URL, OFFICIAL, REPO_URL, SUGGEST_URL } from "@/site";
 import { GiantLogo } from "./GiantLogo";
+import { MotionToggle } from "./MotionToggle";
 import styles from "./Footer.module.css";
 
 interface FooterLink {
@@ -119,6 +120,7 @@ export function Footer() {
           <div className={styles.bottom}>
             <p>© {new Date().getFullYear()} Startite · Not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
             <LinkList links={LEGAL} className={styles.legal} />
+            <MotionToggle />
           </div>
           <GiantLogo />
         </div>

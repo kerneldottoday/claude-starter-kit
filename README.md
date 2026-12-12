@@ -1,4 +1,10 @@
-# Claude Starter Kit
+# Startite · Claude Starter Kit
+
+> **New here? Start on the site: [startite.pages.dev](https://startite.pages.dev).**
+> Pick what you want Claude to do and get one prompt that sets up Claude Code for you, on Mac, Windows or Linux.
+> Free, no account, no tracking. The site's code is in [`site/`](site/): read it before you paste anything.
+
+The rest of this page is the kit that goes with the handbook.
 
 Everything you need to copy-paste while reading the **Handbook for New Claude Users**.
 

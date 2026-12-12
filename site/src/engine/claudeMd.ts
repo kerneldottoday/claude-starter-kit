@@ -14,7 +14,7 @@ function aboutMe(profile: Profile, archetypes: readonly Archetype[]): string {
   const archetype = archetypes.find((a) => a.id === profile.archetype);
   const lines = [
     profile.name ? `- Call me ${profile.name}.` : null,
-    `- I use a ${profile.os === "mac" ? "Mac" : "Windows PC"} and the Claude ${PLAN_NAMES[profile.plan]} plan.`,
+    `- I use a ${COMPUTER[profile.os]} and the Claude ${PLAN_NAMES[profile.plan]} plan.`,
     profile.level === "new"
       ? "- I had never used a terminal before: explain every command in one simple sentence."
       : "- I have used a terminal a few times: keep explanations short.",
@@ -31,6 +31,8 @@ function safety(profile: Profile): string {
 }
 
 /** The CLAUDE.md written in the person's home base. Deterministic. */
+const COMPUTER: Readonly<Record<Profile["os"], string>> = { mac: "Mac", windows: "Windows PC", linux: "Linux computer" };
+
 export function buildClaudeMd(profile: Profile, catalog: readonly CatalogItem[], archetypes: readonly Archetype[]): string {
   const picks = normalizePicks(catalog, profile.picks, profile.os);
   const tools = catalog.filter((i) => picks.includes(i.id)).map((i) => `- ${i.forClaude}`);

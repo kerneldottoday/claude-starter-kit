@@ -119,3 +119,22 @@
     display: none;
   }
 }
+
+/* Fingers need room: 44 px tall at least on touch screens. */
+@media (pointer: coarse) {
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0;
+  }
+
+  .brand {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .end a {
+    min-height: 44px;
+  }
+}

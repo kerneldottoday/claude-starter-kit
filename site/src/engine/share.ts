@@ -7,7 +7,7 @@ import type { Archetype, CatalogItem, Os, Shareable } from "./types";
  */
 export const SHARE_PREFIX = "#my?";
 
-const OSES = ["mac", "windows"] as const;
+const OSES = ["mac", "windows", "linux"] as const;
 const PLANS = ["pro", "max", "ultra"] as const;
 const LANGUAGES = ["en", "fr", "es", "de"] as const;
 const LEVELS = ["new", "some"] as const;

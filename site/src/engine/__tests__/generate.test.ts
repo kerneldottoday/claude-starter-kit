@@ -22,6 +22,8 @@ function profileFor(archetype: ArchetypeId, os: Os = "mac", extra: Partial<Profi
   };
 }
 
+const OSES = ["mac", "windows", "linux"] as const;
+
 describe("installSteps", () => {
   it("mac uses the official install script", () => {
     const cmds = installSteps("mac").map((s) => s.command);
@@ -41,16 +43,24 @@ describe("installSteps", () => {
     expect(git?.title).toMatch(/GitHub needs it/);
   });
 
-  it("the last required step starts Claude in a dedicated folder, after a fresh window", () => {
-    for (const os of ["mac", "windows"] as const) {
-      const last = installSteps(os).filter((s) => !s.optional).at(-1);
+  it("linux uses the official script, fetched with curl or with wget (Ubuntu has no curl)", () => {
+    const install = installSteps("linux").find((s) => s.title === "Install Claude Code");
+    expect(install?.command).toContain("curl -fsSL https://claude.ai/install.sh | bash");
+    expect(install?.command).toContain("wget -qO- https://claude.ai/install.sh | bash");
+    expect(install?.note).toContain("Ctrl + Shift + V");
+  });
+
+  it("the last step starts Claude in a dedicated folder", () => {
+    for (const os of OSES) {
+      const last = installSteps(os).at(-1);
+      expect(last?.optional).toBe(false);
       expect(last?.command).toMatch(/Claude.*claude$/);
-      expect(last?.note).toMatch(/open it again first|Open a new Terminal window first/);
     }
+    expect(installSteps("windows").at(-1)?.note).toMatch(/open it again first/);
   });
 
   it("says what you should see after every step, and how to paste every command", () => {
-    for (const os of ["mac", "windows"] as const) {
+    for (const os of OSES) {
       for (const step of installSteps(os, true)) {
         expect(step.expect.length, step.title).toBeGreaterThan(10);
         if (step.command && !step.optional) expect(step.note, step.title).toMatch(/[Pp]aste/);
@@ -60,12 +70,24 @@ describe("installSteps", () => {
     }
   });
 
-  it("puts the PATH fix last, and only for people who hit the error", () => {
-    for (const os of ["mac", "windows"] as const) {
-      const last = installSteps(os).at(-1);
-      expect(last?.optional).toBe(true);
-      expect(last?.title).toMatch(/^Only if the step above said/);
+  it("tells the computer where Claude lives before starting it, for everyone: the installer does not", () => {
+    for (const os of OSES) {
+      const steps = installSteps(os);
+      const path = steps.findIndex((s) => /where Claude lives/.test(s.title));
+      expect(path, os).toBe(steps.length - 2);
+      expect(steps[path]?.optional).toBe(false);
+      expect(steps[path]?.command).toContain(".local");
+      expect(steps.some((s) => /^Only if/.test(s.title))).toBe(false);
     }
+  });
+
+  it("writes the PATH line once, in the file of each system's own shell", () => {
+    const line = (os: "mac" | "linux") => installSteps(os).find((s) => /where Claude lives/.test(s.title))?.command ?? "";
+    expect(line("mac")).toBe(`grep -qs '.local/bin' ~/.zshrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc; source ~/.zshrc`);
+    expect(line("linux")).toContain("~/.bashrc");
+    const win = installSteps("windows").find((s) => /where Claude lives/.test(s.title))?.command ?? "";
+    expect(win).toContain("if (-not \"$p\".Contains($b))");
+    expect(win).not.toContain("&&");
   });
 
   it("gives one line to come back another day", () => {

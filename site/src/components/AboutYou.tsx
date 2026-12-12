@@ -60,6 +60,7 @@ export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps)
         choices={[
           { value: "mac", label: "Mac" },
           { value: "windows", label: "Windows" },
+          { value: "linux", label: "Linux" },
         ]}
         onChange={(v) => onChange("os", v)}
       />

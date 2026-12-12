@@ -15,9 +15,14 @@ describe("detectDevice", () => {
 });
 
 describe("detectOs", () => {
-  it("reads Mac or Windows on a computer", () => {
+  it("reads Mac, Windows or Linux on a computer", () => {
     expect(detectOs(MAC)).toBe("mac");
     expect(detectOs(WIN)).toBe("windows");
+    expect(detectOs("Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0")).toBe("linux");
+  });
+
+  it("does not take a Chromebook for a Linux computer", () => {
+    expect(detectOs("Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36")).toBeNull();
   });
 
   it("does not guess on a phone: an iPhone says nothing about the person's computer", () => {

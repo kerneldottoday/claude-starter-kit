@@ -136,3 +136,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Fingers need room: 44 px tall at least on touch screens. */
+@media (pointer: coarse) {
+  .faqLink {
+    padding-block: 13px;
+  }
+}

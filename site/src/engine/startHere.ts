@@ -6,8 +6,14 @@ import type { Os } from "./types";
  * The note left at the top of the Claude folder: how to come back another day.
  * A plain .txt on purpose: a double-click opens it on any computer.
  */
+const OPEN_SHELL: Readonly<Record<Os, string>> = {
+  mac: "the Terminal (Cmd + Space, type Terminal, Enter)",
+  windows: "PowerShell (Windows key, type PowerShell, Enter)",
+  linux: "a terminal (Ctrl + Alt + T)",
+};
+
 export function buildStartHere(os: Os): string {
-  const shell = os === "mac" ? "the Terminal (Cmd + Space, type Terminal, Enter)" : "PowerShell (Windows key, type PowerShell, Enter)";
+  const shell = OPEN_SHELL[os];
   return [
     "START HERE: your Claude folder (made with Startite)",
     "",

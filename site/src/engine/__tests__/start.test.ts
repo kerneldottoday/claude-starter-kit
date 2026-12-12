@@ -35,9 +35,11 @@ describe("startFrom", () => {
     expect(start(encodeShare({ ...defaults, os: "mac" }, CATALOG), WIN).setup.os).toBe("mac");
   });
 
-  it("treats an iPad (a Macintosh with a touch screen) as a tablet, and guesses nothing on Linux", () => {
+  it("treats an iPad (a Macintosh with a touch screen) as a tablet, sees Linux, and guesses nothing on a Chromebook", () => {
     expect(start("", MAC, 5)).toMatchObject({ device: "phone", osKnown: false });
-    expect(start("", LINUX)).toMatchObject({ device: "computer", setup: { os: "windows" }, osKnown: false });
+    expect(start("", LINUX)).toMatchObject({ device: "computer", setup: { os: "linux" }, osKnown: true });
+    const chromebook = "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
+    expect(start("", chromebook)).toMatchObject({ device: "computer", setup: { os: "windows" }, osKnown: false });
   });
 
   it.each(["#my", "#my?", "#my?os=mac&os=windows", "#my?OS=Mac", "#my?tools=..", "#my?tools=gmail..notion", "#my?tools=__proto__.constructor", "#my?lang=%E0%A4%A&mode=%", `#my?tools=${"x.".repeat(50000)}`])(

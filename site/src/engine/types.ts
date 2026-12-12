@@ -1,6 +1,6 @@
 /** Shared types for the Startite engine. Pure data, no logic. */
 
-export type Os = "mac" | "windows";
+export type Os = "mac" | "windows" | "linux";
 export type Plan = "pro" | "max" | "ultra";
 export type Language = "en" | "fr" | "es" | "de";
 export type Level = "new" | "some";

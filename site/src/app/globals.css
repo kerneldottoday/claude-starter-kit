@@ -51,6 +51,17 @@ html {
   }
 }
 
+/* "Pause animations" was pressed: nothing moves by itself any more. */
+html[data-motion="off"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+}
+
 body {
   margin: 0;
   color: var(--text);
@@ -219,5 +230,13 @@ pre {
 .label {
   font: 400 13px/1.4 var(--mono);
   letter-spacing: 0.02em;
-  color: #6f6f6f;
+  color: #858585;
+}
+
+/* Fingers need room: 44 px tall at least on touch screens. */
+@media (pointer: coarse) {
+  .go-link {
+    display: inline-block;
+    padding-block: 13px;
+  }
 }

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Archetype, CatalogItem, Category } from "./types";
 
-const OS = z.enum(["mac", "windows"]);
+const OS = z.enum(["mac", "windows", "linux"]);
 const CONTROL_CHARS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
 
 const stepSchema = z.discriminatedUnion("by", [

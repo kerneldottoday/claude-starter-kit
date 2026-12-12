@@ -76,7 +76,7 @@ interface BeforeStartProps {
 /** What you need before step 1, and what to do if you opened the page on a phone. */
 export function BeforeStart({ device, shareUrl }: BeforeStartProps) {
   return (
-    <aside className={styles.before} aria-labelledby="before-title">
+    <section className={styles.before} aria-labelledby="before-title">
       <h2 id="before-title" className={styles.beforeTitle}>
         Before you start
       </h2>
@@ -104,6 +104,6 @@ export function BeforeStart({ device, shareUrl }: BeforeStartProps) {
           <SendLink url={shareUrl} lead="Make your choices below, then send this link to your computer and finish there. It keeps your choices." />
         </div>
       ) : null}
-    </aside>
+    </section>
   );
 }

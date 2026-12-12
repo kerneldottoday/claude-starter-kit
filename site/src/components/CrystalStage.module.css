@@ -5,14 +5,15 @@
   align-items: center;
   min-width: 0;
   container-type: inline-size;
+  overflow: hidden;
 }
 
 .stage {
   position: relative;
-  width: 100%;
-  max-width: 552px;
-  /* 54 characters, each 0.6em wide, fill the width of the stage. */
-  font: 400 min(17px, calc(100cqw / 54 / 0.6)) / 1.04 var(--mono);
+  /* 54 characters wide. The size follows the column, between 12 px (below, the sides are cropped: only air is lost) and 17 px. */
+  flex: none;
+  width: 54ch;
+  font: 400 clamp(12px, calc(100cqw / 54 / 0.6), 17px) / 1.04 var(--mono);
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y;

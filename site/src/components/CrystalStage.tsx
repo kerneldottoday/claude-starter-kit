@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { MASCOT_DIZZY, MASCOT_LINES } from "@/engine/content";
 import { COLS, ROWS, STILL, render, type Mood } from "@/engine/crystal3d";
 import { burst, seeded, step, trail, type Spark } from "@/engine/sparks";
-import { prefersStill, watchInView } from "./motion";
+import { onMotion, wantsStill, watchInView } from "./motion";
 import styles from "./CrystalStage.module.css";
 
 /** Radians per second: how fast it turns by itself, and above which it gets dizzy (then calms down). */
@@ -72,7 +72,7 @@ function advance(live: Live, dt: number): void {
 /**
  * The Startite mascot: a 3D crystal drawn in characters, in real time.
  * Its face follows the pointer; drag it to spin it, click it for sparks and a new line; spin it too fast and it gets dizzy.
- * Runs only while on screen. With reduced motion or no script it is a still drawing.
+ * Runs only while on screen. With reduced motion, paused animations or no script it is a still drawing.
  */
 export function CrystalStage({ className }: { readonly className?: string | undefined }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -85,8 +85,7 @@ export function CrystalStage({ className }: { readonly className?: string | unde
 
   useEffect(() => {
     const el = stage.current;
-    if (!el || prefersStill()) return;
-    setAlive(true);
+    if (!el) return;
     const rand = seeded(Date.now());
     const live: Live = {
       yaw: STILL.yaw, pitch: STILL.pitch, spin: CRUISE, time: 0, lookX: 0, lookY: 0, aimX: 0, aimY: 0,
@@ -133,6 +132,7 @@ export function CrystalStage({ className }: { readonly className?: string | unde
       return { col: u * COLS, row: v * ROWS, x: u * 2 - 1, y: v * 2 - 1 };
     };
     const onMove = (e: PointerEvent) => {
+      if (!running) return;
       const at = locate(e);
       live.aimX = at.x;
       live.aimY = at.y;
@@ -146,6 +146,7 @@ export function CrystalStage({ className }: { readonly className?: string | unde
       live.drag = { x: e.clientX, moved: live.drag.moved + Math.abs(dx) };
     };
     const onDown = (e: PointerEvent) => {
+      if (!running) return;
       live.drag = { x: e.clientX, moved: 0 };
       el.setPointerCapture(e.pointerId);
     };
@@ -173,9 +174,22 @@ export function CrystalStage({ className }: { readonly className?: string | unde
     el.addEventListener("pointerup", onUp);
     el.addEventListener("pointercancel", onLeave);
     el.addEventListener("pointerleave", onLeave);
-    const unwatch = watchInView(el, setRunning);
+    /** It moves only on screen, and only if nothing asks for stillness (the system, or the pause button). */
+    let inView = false;
+    const sync = () => {
+      const still = wantsStill();
+      setAlive(!still);
+      setRunning(inView && !still);
+    };
+    const unwatch = watchInView(el, (seen) => {
+      inView = seen;
+      sync();
+    });
+    const unlisten = onMotion(sync);
+    sync();
     return () => {
       unwatch();
+      unlisten();
       setRunning(false);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerdown", onDown);

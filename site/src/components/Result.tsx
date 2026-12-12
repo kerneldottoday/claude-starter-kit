@@ -1,6 +1,6 @@
 import { STATUSLINE_COMMAND } from "@/engine/catalog";
 import type { Device } from "@/engine/device";
-import { installSteps, returnCommand } from "@/engine/install";
+import { installSteps, returnCommand, SHELL_NAME } from "@/engine/install";
 import { MEMORY_IMPORT_PROMPT } from "@/engine/memoryPrompt";
 import type { InstallStep, Profile, Situation } from "@/engine/types";
 import { CONTACT_EMAIL, OFFICIAL } from "@/site";
@@ -61,7 +61,7 @@ function Install({ steps, shell, title }: InstallProps) {
 export function Result({ profile, prompt, summary, device, shareUrl }: ResultProps) {
   const steps = installSteps(profile.os, profile.picks.includes("github"), profile.situation);
   const updating = profile.situation === "update";
-  const shell = profile.os === "mac" ? "Terminal" : "PowerShell";
+  const shell = SHELL_NAME[profile.os];
   return (
     <div className={styles.result}>
       {device === "phone" ? (

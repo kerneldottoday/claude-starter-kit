@@ -42,7 +42,10 @@ export function CopyBlock({ label, text, tall = false }: CopyBlockProps) {
           {status === "copied" ? "Copied ✓" : "Copy"}
         </button>
       </div>
-      <pre ref={preRef} className={tall ? styles.preTall : styles.pre}>{text}</pre>
+      {/* Long texts scroll: the block takes the focus so the arrow keys can scroll it. */}
+      <pre ref={preRef} className={tall ? styles.preTall : styles.pre} tabIndex={0} role="group" aria-label={`${label}: text to copy`}>
+        {text}
+      </pre>
       <span className="visually-hidden" aria-live="polite">
         {status === "copied" ? "Copied to the clipboard" : status === "select" ? "Text selected, press Ctrl+C or Cmd+C" : ""}
       </span>

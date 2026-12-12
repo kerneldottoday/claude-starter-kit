@@ -1,4 +1,10 @@
-# Claude Starter Kit (français)
+# Startite · Claude Starter Kit (français)
+
+> **Vous débutez ? Commencez par le site : [startite.pages.dev](https://startite.pages.dev)** (en anglais pour l'instant).
+> Vous choisissez ce que Claude doit faire, et vous recevez un seul prompt qui installe Claude Code pour vous, sur Mac, Windows ou Linux.
+> Gratuit, sans compte, sans pistage. Le code du site est dans [`site/`](site/).
+
+La suite de cette page est le kit qui accompagne le livre.
 
 Tout ce qu'il faut copier-coller en lisant le **Handbook for New Claude Users**.
 

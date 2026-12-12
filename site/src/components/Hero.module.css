@@ -211,3 +211,19 @@
     border-top: 1px solid var(--line);
   }
 }
+
+/* The pause button sits in the corner of the picture it stops. */
+.motion {
+  position: absolute;
+  right: clamp(16px, 4vw, 48px);
+  bottom: 20px;
+  z-index: 2;
+}
+
+@media (max-width: 760px) {
+  .motion {
+    right: auto;
+    left: 24px;
+    bottom: 14px;
+  }
+}

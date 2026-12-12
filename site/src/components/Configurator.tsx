@@ -1,5 +1,7 @@
 "use client";
 
+import { OS_NAME } from "@/engine/install";
+import { HANDBOOK_URL } from "@/site";
 import { useRef, useState } from "react";
 import { AboutYou } from "./AboutYou";
 import { BeforeStart } from "./BeforeStart";
@@ -59,9 +61,15 @@ export function Configurator() {
               Show my prompt
             </button>
             <p className={styles.recap}>
-              {c.profile.picks.length} tools · {c.state.settings.os === "mac" ? "Mac" : "Windows"} · works with Claude Pro, Max and Ultra
+              {c.profile.picks.length} tools · {OS_NAME[c.state.settings.os]} · works with Claude Pro, Max and Ultra
             </p>
           </div>
+          <noscript>
+            <p className={styles.noscript}>
+              This page builds your prompt inside your browser, so it needs JavaScript. Turn JavaScript on and reload the page, or read the{" "}
+              <a href={HANDBOOK_URL}>handbook</a> instead.
+            </p>
+          </noscript>
           {revealed ? (
             <div id="result" ref={resultRef} tabIndex={-1} className={styles.resultWrap}>
               <Result profile={c.profile} prompt={c.prompt} summary={c.summary} device={c.device} shareUrl={c.shareUrl} />

@@ -12,11 +12,12 @@ export function detectDevice(userAgent: string, touchPoints = 0): Device {
 }
 
 /**
- * Mac or Windows, from the browser. null when we can't know: a phone or tablet says nothing about
- * the person's computer, and Startite has no steps for other systems (Linux, ChromeOS).
+ * Mac, Windows or Linux, from the browser. null when we can't know: a phone or tablet says nothing about
+ * the person's computer, and Startite has no steps for a Chromebook (ChromeOS says "Linux" too).
  */
 export function detectOs(userAgent: string, touchPoints = 0): Os | null {
   if (detectDevice(userAgent, touchPoints) === "phone") return null;
   if (/Macintosh|Mac OS X/i.test(userAgent)) return "mac";
-  return /Windows/i.test(userAgent) ? "windows" : null;
+  if (/Windows/i.test(userAgent)) return "windows";
+  return /Linux|X11/i.test(userAgent) && !/CrOS/i.test(userAgent) ? "linux" : null;
 }

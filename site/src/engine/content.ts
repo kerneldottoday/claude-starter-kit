@@ -43,7 +43,7 @@ export const STEPS: readonly Card[] = [
 export const BEFORE: readonly Card[] = [
   {
     id: "computer",
-    title: "A Mac or a Windows computer",
+    title: "A Mac, Windows or Linux computer",
     body: "Not a phone or a tablet. On a phone? Pick your options here, then send yourself the link.",
   },
   {

@@ -1,5 +1,6 @@
 import { ARCHETYPES } from "@/engine/archetypes";
 import { CATALOG, CATEGORIES } from "@/engine/catalog";
+import { OS_NAME } from "@/engine/install";
 import type { ArchetypeId, Os } from "@/engine/types";
 import styles from "./Configurator.module.css";
 
@@ -18,6 +19,7 @@ function shortDate(iso: string | null): string {
 }
 
 export function ToolPicker({ os, archetype, picks, onArchetype, onToggle }: ToolPickerProps) {
+  const missing = CATALOG.filter((i) => !i.os.includes(os));
   return (
     <>
       <div className={styles.archetypes} role="group" aria-label="Start from a profile">
@@ -70,6 +72,12 @@ export function ToolPicker({ os, archetype, picks, onArchetype, onToggle }: Tool
           );
         })}
       </div>
+      {missing.length > 0 ? (
+        <p className={styles.notHere}>
+          Not on {OS_NAME[os]} yet: {missing.map((i) => i.name).join(", ")}. Its official install there needs an administrator password, which
+          Claude can&apos;t type for you.
+        </p>
+      ) : null}
     </>
   );
 }

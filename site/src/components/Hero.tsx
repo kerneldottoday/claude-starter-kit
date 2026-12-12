@@ -4,6 +4,7 @@ import { checkSpan } from "@/engine/freshness";
 import { WATCH } from "@/engine/watch";
 import { REPO_URL } from "@/site";
 import { HeroVideo } from "./HeroVideo";
+import { MotionToggle } from "./MotionToggle";
 import { SectionHead } from "./SectionHead";
 import { TerminalDemo } from "./TerminalDemo";
 import styles from "./Hero.module.css";
@@ -97,12 +98,15 @@ export function Verified() {
 export function Hero() {
   return (
     <>
+      {/* The still picture behind the title is the biggest thing on the first screen: fetch it first. */}
+      <link rel="preload" as="image" href="/media/hero-crystal.webp" fetchPriority="high" />
       <section className={styles.stage} aria-labelledby="hero-title">
         <div className={styles.media} aria-hidden="true">
           <HeroVideo className={styles.video} />
           <div className={styles.shade} />
         </div>
         <Intro />
+        <MotionToggle className={styles.motion} />
       </section>
       <div className="wrap">
         <ol className={styles.steps} aria-label="How it goes">
