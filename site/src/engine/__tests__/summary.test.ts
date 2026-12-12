@@ -58,7 +58,7 @@ describe("planSummary", () => {
   it("uses a plain sentence for the essentials, not their catalog name", () => {
     const s = planSummary(base, CATALOG, ARCHETYPES).join(" | ");
     expect(s).toContain("Asks for your ChatGPT memory (or you skip it)");
-    expect(s).toContain("Has you paste one line for your status bar");
+    expect(s).toContain("Sets up your status bar itself: you only say yes when a box asks");
     expect(s).not.toContain("Sets up Bring your ChatGPT memory");
   });
 

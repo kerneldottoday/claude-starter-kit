@@ -1,10 +1,12 @@
+import { DIRECTORY_ITEMS } from "./catalogDirectory";
 import { GIT_HELP, SKILL_ITEMS } from "./catalogSkills";
 import type { CatalogItem, Category } from "./types";
 
+export { DIRECTORY_URL } from "./catalogDirectory";
 export { PACKS } from "./catalogSkills";
 
 /**
- * The Startite catalog: 24 entries max, never an API key. Every entry says who makes it (origin).
+ * The Startite catalog: 32 entries max, never an API key. Every entry says who makes it (origin).
  * Community tools sit in their own category, are never ticked for the person and never part of a profile.
  * verifiedAt = date of the last manual check against the official docs (null = not verified yet).
  */
@@ -15,6 +17,7 @@ export const CATEGORIES: readonly Category[] = [
   { id: "organize", title: "Organize my life" },
   { id: "website", title: "Build a website" },
   { id: "research", title: "Research" },
+  { id: "learn", title: "Learn" },
   { id: "data", title: "Data & charts" },
   { id: "create", title: "Create" },
   { id: "automate", title: "Automate" },
@@ -25,8 +28,14 @@ export const CATEGORIES: readonly Category[] = [
 export const STATUSLINE_REQUEST =
   'Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.';
 
-/** The whole line the person pastes in Claude. The page shows it in its own Copy block. */
+/** The fallback line, kept at the bottom of START-HERE.txt: Claude sets the bar up itself, this is for the day it is gone. */
 export const STATUSLINE_COMMAND = `/statusline ${STATUSLINE_REQUEST}`;
+
+/**
+ * Claude sets the bar up itself (tested on Windows, 13/12/2026: it writes and tests the script, then Claude Code
+ * shows a box before any file in its own folder changes). A bar already there is never replaced.
+ */
+const STATUSLINE_NOTE = `Set it up yourself: I type nothing. Use your statusline-setup agent if you have one (it is what /statusline uses); otherwise follow https://code.claude.com/docs/en/statusline: a small script in Claude Code's own folder, and the statusLine setting in its settings.json, leaving every other setting as it is. If a status bar is already set there, don't replace it: show me what it does and ask. Tell me beforehand that Claude Code will show me a box, maybe two, asking to change a file in its own folder, and that I choose Yes. The request, word for word: ${STATUSLINE_REQUEST} Then test the script yourself with a made-up input before telling me it works. If it still fails after two tries, ask me to paste the /statusline line written at the bottom of START-HERE.txt.`;
 
 const ALL = ["mac", "windows", "linux"] as const;
 /**
@@ -39,6 +48,8 @@ const MAC_WINDOWS = ["mac", "windows"] as const;
 const NOV = "2026-11-22";
 /** Rechecked on 09/12/2026, with the Claude Code changelog read up to 2.1.340. */
 const DEC = "2026-12-09";
+/** Who makes each connector, read in Claude's own directory on 13/12/2026: the three Google ones say "Made by Google". */
+const DIRECTORY = "2026-12-13";
 
 /** Official gh binary for this Mac's chip, put next to claude in ~/.local/bin (the .pkg installer is unsigned). */
 const GH_MAC_SCRIPT =
@@ -99,13 +110,16 @@ const BASE_ITEMS: readonly CatalogItem[] = [
       {
         by: "you",
         where: "claude",
-        action: `Paste the status bar line you copied from the Startite page (block D) and press Enter. If you don't have it any more, copy it from here: ${STATUSLINE_COMMAND}`,
+        action:
+          'Look at the line just under the box where you type: it should now show the model, your folder, "ctx", "5h", "7d" and "save". If nothing is there yet, send any short message like "ok" and look again.',
       },
     ],
-    summary: "Has you paste one line for your status bar",
-    forClaude: 'My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME.',
+    summary: "Sets up your status bar itself: you only say yes when a box asks",
+    forClaude:
+      'My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.',
     locked: true,
     outside: "a small script and one setting in Claude Code's own folder, used by all my sessions",
+    note: STATUSLINE_NOTE,
   },
   {
     id: "documents",
@@ -132,9 +146,10 @@ const BASE_ITEMS: readonly CatalogItem[] = [
     kind: "connector",
     os: ALL,
     needsAccount: "Google",
-    origin: "anthropic",
+    origin: "maker",
+    by: "Google",
     source: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-    verifiedAt: DEC,
+    verifiedAt: DIRECTORY,
     connector: "Gmail",
     setup: [],
     forClaude: "Gmail is connected. Never send an email without showing me the draft first.",
@@ -147,9 +162,10 @@ const BASE_ITEMS: readonly CatalogItem[] = [
     kind: "connector",
     os: ALL,
     needsAccount: "Google",
-    origin: "anthropic",
+    origin: "maker",
+    by: "Google",
     source: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-    verifiedAt: DEC,
+    verifiedAt: DIRECTORY,
     connector: "Google Calendar",
     setup: [],
     forClaude: "Google Calendar is connected. Ask me before creating or changing an event.",
@@ -162,9 +178,10 @@ const BASE_ITEMS: readonly CatalogItem[] = [
     kind: "connector",
     os: ALL,
     needsAccount: "Google",
-    origin: "anthropic",
+    origin: "maker",
+    by: "Google",
     source: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
-    verifiedAt: DEC,
+    verifiedAt: DIRECTORY,
     connector: "Google Drive",
     setup: [],
     forClaude: "Google Drive is connected: search it when I mention one of my documents.",
@@ -344,4 +361,4 @@ const BASE_ITEMS: readonly CatalogItem[] = [
 ];
 
 /** Catalog order is the order of the prompt: the skills come last. */
-export const CATALOG: readonly CatalogItem[] = [...BASE_ITEMS, ...SKILL_ITEMS];
+export const CATALOG: readonly CatalogItem[] = [...BASE_ITEMS, ...DIRECTORY_ITEMS, ...SKILL_ITEMS];

@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL } from "../../site";
+import { STATUSLINE_COMMAND } from "../catalog";
 import { returnCommand } from "../install";
 import { buildStartHere } from "../startHere";
 
@@ -18,6 +19,16 @@ describe("buildStartHere", () => {
   });
 
   it("stays short enough to read in one screen", () => {
-    expect(buildStartHere("windows").split("\n").length).toBeLessThanOrEqual(24);
+    expect(buildStartHere("windows").split("\n").length).toBeLessThanOrEqual(25);
+  });
+
+  it("ends with the line that rebuilds the status bar, word for word", () => {
+    for (const os of ["mac", "windows", "linux"] as const) {
+      const lines = buildStartHere(os).split("\n");
+      expect(lines.at(-1)).toBe(STATUSLINE_COMMAND);
+      expect(lines.at(-2)).toMatch(/^Status bar gone/);
+    }
+    expect(STATUSLINE_COMMAND).toMatch(/^\/statusline Show one line/);
+    expect(STATUSLINE_COMMAND).toContain("do not install anything");
   });
 });

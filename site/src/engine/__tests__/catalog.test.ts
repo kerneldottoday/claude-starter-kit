@@ -1,4 +1,4 @@
-import { CATALOG, CATEGORIES, PACKS } from "../catalog";
+import { CATALOG, CATEGORIES, DIRECTORY_URL, PACKS, STATUSLINE_REQUEST } from "../catalog";
 import { needsGit } from "../selection";
 import { ARCHETYPES } from "../archetypes";
 import { validateCatalog, validateArchetypes } from "../validate";
@@ -9,8 +9,8 @@ describe("catalog data", () => {
     expect(() => validateCatalog(CATALOG, CATEGORIES)).not.toThrow();
   });
 
-  it("stays small: 24 entries max", () => {
-    expect(CATALOG.length).toBeLessThanOrEqual(24);
+  it("stays small: 32 entries max", () => {
+    expect(CATALOG.length).toBeLessThanOrEqual(32);
   });
 
   it("never needs an API key", () => {
@@ -81,9 +81,58 @@ describe("catalog data", () => {
     }
   });
 
+  it("names the true maker of every connector: Google makes its own three, Anthropic makes Microsoft 365", () => {
+    const makerOf = (id: string) => {
+      const item = CATALOG.find((i) => i.id === id);
+      return item?.origin === "maker" ? item.by : item?.origin;
+    };
+    for (const id of ["gmail", "google-calendar", "google-drive"]) expect(makerOf(id), id).toBe("Google");
+    expect(makerOf("microsoft-365")).toBe("anthropic");
+    expect(makerOf("todoist")).toBe("Doist");
+    expect(makerOf("wordpress")).toBe("Automattic");
+    expect(makerOf("wolfram")).toBe("Wolfram Research");
+    expect(makerOf("claude-academy")).toBe("anthropic");
+  });
+
+  it("takes from Claude's directory only tools with a free way in, and says which", () => {
+    const added = ["todoist", "hubspot", "wordpress", "claude-academy", "quizlet", "wolfram", "unsplash", "marketing-anthropic"];
+    for (const id of added) {
+      const item = CATALOG.find((i) => i.id === id);
+      expect(item, id).toBeDefined();
+      expect(item?.verifiedAt, id).toBe("2026-12-13");
+      expect(item?.needsAccount === null || /free/.test(item?.needsAccount ?? ""), id).toBe(true);
+      expect(item?.origin, id).not.toBe("community");
+    }
+    expect(CATALOG.some((i) => i.id === "figma")).toBe(false);
+    expect(DIRECTORY_URL).toBe("https://claude.com/connectors");
+  });
+
+  it("adds the two tools with no sign-in through one command Claude runs, no key and no login", () => {
+    for (const id of ["claude-academy", "wolfram"]) {
+      const item = CATALOG.find((i) => i.id === id);
+      expect(item?.needsAccount, id).toBeNull();
+      expect(item?.setup, id).toHaveLength(1);
+      const step = item?.setup[0];
+      expect(step?.by === "claude" ? step.run : "", id).toMatch(/^claude mcp add --transport http [a-z-]+ https:\/\//);
+      expect(item?.note, id).toMatch(/No account and no login/);
+    }
+  });
+
+  it("sets the status bar up without a trip back to the page, and never replaces a bar already there", () => {
+    const bar = CATALOG.find((i) => i.id === "status-bar");
+    expect(bar?.note).toContain(STATUSLINE_REQUEST);
+    expect(bar?.note).toMatch(/Set it up yourself: I type nothing/);
+    expect(bar?.note).toMatch(/If a status bar is already set there, don't replace it/);
+    expect(bar?.note).toMatch(/I choose Yes/);
+    expect(bar?.note).toMatch(/bottom of START-HERE\.txt/);
+    const texts = [bar?.note, ...(bar?.setup ?? []).map((s) => (s.by === "you" ? s.action : s.run))].join(" ");
+    expect(texts).not.toMatch(/block D|Startite page|copied/);
+    expect(STATUSLINE_REQUEST).toMatch(/do not install anything\.$/);
+  });
+
   it("asks for Git on Windows for every tool installed as a plugin, and for GitHub", () => {
     const withGit = CATALOG.filter((i) => i.needsGit).map((i) => i.id);
-    expect(withGit).toEqual(["documents", "github", "long-docs", "web-design", "posters", "skill-maker", "marketing"]);
+    expect(withGit).toEqual(["documents", "github", "marketing-anthropic", "long-docs", "web-design", "posters", "skill-maker", "marketing"]);
     expect(needsGit(CATALOG, ["home-base", "gmail"])).toBe(false);
     expect(needsGit(CATALOG, ["home-base", "posters"])).toBe(true);
   });

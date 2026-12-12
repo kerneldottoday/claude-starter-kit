@@ -14,6 +14,7 @@ export type CategoryId =
   | "organize"
   | "website"
   | "research"
+  | "learn"
   | "data"
   | "create"
   | "automate"

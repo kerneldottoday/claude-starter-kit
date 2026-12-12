@@ -1,4 +1,4 @@
-import { CATALOG, STATUSLINE_COMMAND } from "@/engine/catalog";
+import { CATALOG } from "@/engine/catalog";
 import type { Device } from "@/engine/device";
 import { installSteps, returnCommand, SHELL_NAME } from "@/engine/install";
 import { MEMORY_IMPORT_PROMPT } from "@/engine/memoryPrompt";
@@ -93,16 +93,6 @@ export function Result({ profile, prompt, summary, device, shareUrl }: ResultPro
         <p>Claude is open in your Claude folder (step A). Paste everything, press Enter, and follow along.</p>
         <CopyBlock label="Claude Code" text={prompt} tall />
       </article>
-
-      {profile.picks.includes("status-bar") ? (
-        <article className={styles.part}>
-          <h3 className={styles.partTitle}>
-            <span className="step-num">{updating ? "C" : "D"}</span>Later: your status bar line
-          </h3>
-          <p>Leave this page open. Near the end, Claude asks you for this line: come back here, copy it and paste it into Claude.</p>
-          <CopyBlock label="Claude Code" text={STATUSLINE_COMMAND} />
-        </article>
-      ) : null}
 
       <article className={styles.part}>
         <h3 className={styles.partTitle}>What Claude will do</h3>

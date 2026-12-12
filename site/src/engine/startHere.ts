@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL } from "../site";
+import { STATUSLINE_COMMAND } from "./catalog";
 import { returnCommand } from "./install";
 import type { Os } from "./types";
 
@@ -37,5 +38,8 @@ export function buildStartHere(os: Os): string {
     "",
     "To leave Claude: type exit and press Enter.",
     `Stuck? Tell Claude what you see on screen. Still stuck: ${CONTACT_EMAIL}`,
+    "",
+    "Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:",
+    STATUSLINE_COMMAND,
   ].join("\n");
 }

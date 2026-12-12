@@ -10,6 +10,8 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 - **Site, community picks**: a separate shelf, never ticked for you and never part of a profile. Two tools to start: Marketing skills (Corey Haines, MIT) and a web scraper (Scrapling, Mac and Windows). Claude says who made a community tool before installing it.
 - **Site, three more profiles**: The Marketer, The Creator, The Student, and three more answers in the quiz.
 - **Site, several profiles at once**: light up to three profiles and their tools add up. Turning one off keeps the tools another profile asks for and the ones you ticked yourself. The roadmap takes a mission from each, the house rules name them all, and the quiz lights every profile you answered for. Links made with one profile still open.
+- **Site, eight tools from Claude's directory**: Todoist, HubSpot, WordPress.com, Quizlet and Unsplash (connectors, each with a free plan), Claude Academy and Wolfram (no account, no login), and Anthropic's own marketing plugin. A new "Learn" shelf. The Student, the Analyst and the Marketer get the ones that need no account. Figma was left out: its free plan allows 20 tool calls a month.
+- **Site, find more**: under the tools, a link to Claude's own directory with three checks to do before adding a connector (who makes it, what it asks for, what it can do).
 - **Handbook, Linux edition**: a third PDF, with its own terminal shortcuts and install line.
 - **Site, Linux**: a third choice next to Mac and Windows, with its own steps (terminal shortcut, paste shortcut, an install line that works with curl or wget). Every tool is offered there except GitHub, and the page says why.
 - **Site, pause button**: "Pause animations" stops the video, the crystal and the other moving parts, and remembers the choice.
@@ -20,6 +22,8 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 - Licenses: CC BY 4.0 for the handbook and prompts, MIT for the build scripts. Photos keep the Unsplash License.
 
 ### Fixed
+- **Site, Gmail, Google Calendar and Google Drive are made by Google**: the page said "By Anthropic". Claude's own directory says "Made by Google"; the labels now say so.
+- **Site, the status bar no longer needs a trip back to the page**: Claude sets it up itself during the prompt (it writes and tests the script; you say yes when Claude Code asks to change a file in its own folder). It never replaces a status bar already there. The fourth block of the result ("Later: your status bar line") is gone; the line that rebuilds the bar is kept at the bottom of START-HERE.txt.
 - **Site, Linux**: Vercel is no longer offered there. Its steps publish a website through GitHub, which is not offered on Linux yet.
 - **Site, Windows**: the Git step is no longer "recommended" but required as soon as you tick a tool installed as a plugin (the document skills, the skill packs): their install copies a repository with Git.
 - **Handbook**: telling the terminal where Claude lives is step 2 for everyone, with the same line as the site, instead of a repair box. The book now names the Startite site and explains skills and who makes a tool.

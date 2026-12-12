@@ -190,6 +190,30 @@ describe("buildPrompt", () => {
     }
   });
 
+  it("has Claude set up the status bar itself: the person never goes back to the page", () => {
+    for (const os of OSES) {
+      const prompt = buildPrompt(profileFor("writer", os), CATALOG, ARCHETYPES);
+      const bar = prompt.slice(prompt.indexOf("- Status bar:"));
+      expect(bar, os).toMatch(/Set it up yourself: I type nothing/);
+      expect(bar, os).toMatch(/Look at the line just under the box where you type/);
+      expect(prompt, os).not.toMatch(/block D|you copied from the Startite page/);
+      expect(prompt.match(/\/statusline Show one line/g), os).toHaveLength(1);
+    }
+    const fr = buildPrompt(profileFor("writer", "windows", { language: "fr" }), CATALOG, ARCHETYPES);
+    expect(fr).toContain("Keep the commands, the whole /statusline line and the words save, RESUME, /clear and CHECKUP as they are");
+  });
+
+  it("gives the Student and the Analyst tools that need no account, and the Marketer Anthropic's own plugin", () => {
+    const student = buildPrompt(profileFor("student", "windows"), CATALOG, ARCHETYPES);
+    expect(student).toContain("claude mcp add --transport http claude-academy https://academy.claude.com/mcp");
+    expect(student).toContain("claude mcp add --transport http wolfram https://agenttools.wolfram.com/mcp");
+    expect(buildPrompt(profileFor("analyst"), CATALOG, ARCHETYPES)).toContain("- Wolfram:");
+    const marketer = buildPrompt(profileFor("marketer", "windows"), CATALOG, ARCHETYPES);
+    expect(marketer).toContain("claude plugin install marketing --marketplace anthropics/knowledge-work-plugins");
+    expect(marketer).toMatch(/Never ask me to log in to one unless I ask for that app/);
+    expect(marketer).not.toContain("marketing-skills");
+  });
+
   it("adds every connector in one trip to the browser", () => {
     const prompt = buildPrompt(profileFor("organizer"), CATALOG, ARCHETYPES);
     expect(prompt.match(/claude\.ai\/customize\/connectors/g)).toHaveLength(1);

@@ -523,6 +523,30 @@
 }
 
 /* A tool that this computer cannot have yet: said plainly under the grid. */
+/* The way out of the catalog: Claude's own directory, with the three checks to do first. */
+.findMore {
+  margin: 24px 0 0;
+  padding: 16px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.findMore p {
+  margin: 0;
+}
+
+.findMore strong {
+  color: var(--text);
+}
+
+.findMore ol {
+  margin: 8px 0;
+  padding-left: 22px;
+}
+
 .notHere {
   margin: 20px 0 0;
   color: var(--muted);

@@ -18,8 +18,8 @@ const CHECKED = "2026-12-12";
 export const GIT_HELP =
   "If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.";
 
-const PLUGIN_FOLDER = "a plugin kept in Claude Code's own folder";
-const RELOAD = "After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.";
+export const PLUGIN_FOLDER = "a plugin kept in Claude Code's own folder";
+export const RELOAD = "After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.";
 
 export const PACKS: readonly Pack[] = [
   {

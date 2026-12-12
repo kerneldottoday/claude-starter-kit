@@ -1,5 +1,5 @@
 import { ARCHETYPES, chosenArchetypes, MAX_ARCHETYPES } from "@/engine/archetypes";
-import { CATALOG, CATEGORIES } from "@/engine/catalog";
+import { CATALOG, CATEGORIES, DIRECTORY_URL } from "@/engine/catalog";
 import { OS_NAME } from "@/engine/install";
 import type { ArchetypeId, CatalogItem, Os } from "@/engine/types";
 import styles from "./Configurator.module.css";
@@ -108,6 +108,18 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
             </fieldset>
           );
         })}
+      </div>
+      <div className={styles.findMore}>
+        <p>
+          <strong>Looking for another app?</strong> <a href={DIRECTORY_URL}>Claude&apos;s own directory</a> lists more than a thousand
+          connectors. Before you add one, check three things on its page:
+        </p>
+        <ol>
+          <li>Who makes it: &ldquo;Made by&rdquo; should name the company behind the app, one you already know.</li>
+          <li>What it asks for: a sign-in to an account you already have, with a free plan that covers it.</li>
+          <li>What it can do: read its list of tools, and skip it if it can do more than you need.</li>
+        </ol>
+        <p>Anthropic lists them but says it cannot verify that each one works as intended: only add connectors from makers you trust.</p>
       </div>
       {missing.length > 0 ? (
         <p className={styles.notHere}>

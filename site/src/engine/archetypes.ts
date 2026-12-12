@@ -39,7 +39,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "analyst",
     name: "The Analyst",
     tagline: "You want answers from your numbers and files.",
-    picks: ["documents", "data-pages", "google-drive", "web-research"],
+    picks: ["documents", "data-pages", "google-drive", "web-research", "wolfram"],
     missions: [
       "My first chart page, made from one of my spreadsheets",
       "A dashboard that updates from my files",
@@ -61,7 +61,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "marketer",
     name: "The Marketer",
     tagline: "You have something to promote or sell, and you want people to notice.",
-    picks: ["documents", "web-research", "canva", "web-design"],
+    picks: ["documents", "web-research", "canva", "web-design", "marketing-anthropic"],
     suggests: ["marketing"],
     missions: [
       "My one-page marketing plan: who I talk to, and what I tell them",
@@ -84,7 +84,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "student",
     name: "The Student",
     tagline: "You are learning something, and you want to understand it faster.",
-    picks: ["documents", "web-research", "long-docs"],
+    picks: ["documents", "web-research", "long-docs", "claude-academy", "wolfram"],
     missions: [
       "A study sheet made from my course notes",
       "A quiz that tests me on one chapter (a small app made just for me)",
