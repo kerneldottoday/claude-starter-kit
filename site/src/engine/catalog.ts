@@ -43,19 +43,31 @@ export const STATUSLINE_COMMAND = `/statusline ${STATUSLINE_REQUEST}`;
 const STATUSLINE_NOTE = `Set it up yourself: I type nothing. Use your statusline-setup agent if you have one (it is what /statusline uses); otherwise follow https://code.claude.com/docs/en/statusline: a small script in Claude Code's own folder, and the statusLine setting in its settings.json, leaving every other setting as it is. If a status bar is already set there, don't replace it: show me what it does and ask. Tell me beforehand that Claude Code will show me a box, maybe two, asking to change a file in its own folder, and that I choose Yes. The request, word for word: ${STATUSLINE_REQUEST} Then test the script yourself with a made-up input before telling me it works. If it still fails after two tries, ask me to paste the /statusline line written at the bottom of START-HERE.txt.`;
 
 /**
- * The "done" sound: a notification sound that ships with the system, so nothing is downloaded and no licence is involved.
- * Windows: "Windows Notify System Generic" (C:\Windows\Media); Mac: Glass (/System/Library/Sounds);
- * Linux: freedesktop "complete" (sound-theme-freedesktop), silent if the theme or paplay is missing.
+ * The "done" sound: startite-pop.wav in the kit (Kenney "Interface Sounds" drop_002, CC0, see kit/sounds/README.md),
+ * downloaded into .claude/sounds/ of the Claude folder. If the file is missing, the system's own sound plays instead:
+ * Windows "Windows Notify System Generic" (C:\Windows\Media), Mac Glass, Linux freedesktop "complete" (silent if missing).
+ * The hook finds the folder with CLAUDE_PROJECT_DIR (hooks doc, 13/12/2026); when Claude runs it by hand, the current folder.
  */
+export const SOUND_URL = "https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/sounds/startite-pop.wav";
+const SOUND_FILE = ".claude/sounds/startite-pop.wav";
+
 export const SOUND_COMMAND: Readonly<Record<"mac" | "windows" | "linux", string>> = {
-  windows: "(New-Object Media.SoundPlayer ($env:windir + '\\Media\\Windows Notify System Generic.wav')).PlaySync()",
-  mac: "afplay /System/Library/Sounds/Glass.aiff",
-  linux: "paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null || true",
+  windows:
+    "$d = $env:CLAUDE_PROJECT_DIR; if (-not $d) { $d = (Get-Location).Path }; $f = Join-Path $d '.claude\\sounds\\startite-pop.wav'; if (-not (Test-Path $f)) { $f = $env:windir + '\\Media\\Windows Notify System Generic.wav' }; (New-Object Media.SoundPlayer $f).PlaySync()",
+  mac: `f="\${CLAUDE_PROJECT_DIR:-$PWD}/${SOUND_FILE}"; [ -f "$f" ] || f=/System/Library/Sounds/Glass.aiff; afplay "$f"`,
+  linux: `f="\${CLAUDE_PROJECT_DIR:-$PWD}/${SOUND_FILE}"; [ -f "$f" ] || f=/usr/share/sounds/freedesktop/stereo/complete.oga; paplay "$f" 2>/dev/null || true`,
+};
+
+/** One download per system: in Windows PowerShell, "curl" alone is another program. */
+export const SOUND_DOWNLOAD: Readonly<Record<"mac" | "windows" | "linux", string>> = {
+  windows: `curl.exe -fsSL --create-dirs -o ${SOUND_FILE} ${SOUND_URL}`,
+  mac: `curl -fsSL --create-dirs -o ${SOUND_FILE} ${SOUND_URL}`,
+  linux: `curl -fsSL --create-dirs -o ${SOUND_FILE} ${SOUND_URL}`,
 };
 
 /** Hooks doc (code.claude.com/docs/en/hooks, read 13/12/2026): Stop = Claude has finished; Notification permission_prompt = a box waits for me. */
 const SOUND_NOTE =
-  'Run the command below once, so I hear the sound now and say if I like it. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <that same command, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.';
+  'The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer\'s own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.';
 
 const ALL = ["mac", "windows", "linux"] as const;
 /**
@@ -152,8 +164,11 @@ const BASE_ITEMS: readonly CatalogItem[] = [
     origin: "startite",
     source: "https://code.claude.com/docs/en/hooks",
     verifiedAt: DIRECTORY,
-    setup: (["windows", "mac", "linux"] as const).map((os) => ({ by: "claude" as const, run: SOUND_COMMAND[os], os })),
-    summary: "Plays your computer's own soft sound when it's done or needs your yes",
+    setup: (["windows", "mac", "linux"] as const).flatMap((os) => [
+      { by: "claude" as const, run: SOUND_DOWNLOAD[os], os },
+      { by: "claude" as const, run: SOUND_COMMAND[os], os },
+    ]),
+    summary: "Plays a soft pop when it's done or needs your yes",
     forClaude:
       'A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.',
     locked: true,
