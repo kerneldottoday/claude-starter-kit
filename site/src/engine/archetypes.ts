@@ -28,7 +28,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "builder",
     name: "The Builder",
     tagline: "You want to make websites and small apps.",
-    picks: ["github", "vercel", "web-research"],
+    picks: ["github", "vercel", "web-research", "grill-me"],
     missions: [
       "My first website, online with a real link",
       "A small app that solves one of my daily problems",
@@ -84,7 +84,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "student",
     name: "The Student",
     tagline: "You are learning something, and you want to understand it faster.",
-    picks: ["documents", "web-research", "long-docs", "claude-academy", "wolfram"],
+    picks: ["documents", "web-research", "long-docs", "claude-academy", "wolfram", "show-me"],
     missions: [
       "A study sheet made from my course notes",
       "A quiz that tests me on one chapter (a small app made just for me)",

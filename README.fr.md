@@ -33,6 +33,7 @@ Pas besoin de compte pour lire ou copier quoi que ce soit ici. Il n'en faudra un
 | `2-status-bar/` | La commande d'une ligne pour votre barre d'état | Partie 5 |
 | `3-missions/` | Vos trois premières missions | Partie 6 |
 | `4-stacks/` | Les outils à ajouter selon ce que vous voulez faire | Partie 6 |
+| `5-skills/` | Deux petits skills pour débutants : des questions avant de construire, et des schémas à la place des longs textes | Quand vous lancez un projet |
 | `CHEATSHEET.md` | Une page avec tout ce qui compte | À garder ouverte |
 | `handbook/` | La source du livre, pour le corriger, le traduire ou le personnaliser | Si vous êtes curieux |
 

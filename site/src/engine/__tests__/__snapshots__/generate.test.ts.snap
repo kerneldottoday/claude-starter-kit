@@ -499,6 +499,7 @@ Write CLAUDE.md with exactly this content:
 - GitHub is set up (gh). Explain what a commit and a push are the first time we use them.
 - Vercel is connected: to put a website online, use GitHub + Vercel.
 - When I ask a question about the world, search the web and always give me your sources as links.
+- I have the /grill-me skill in this folder: before you build something new for me (a site, an app, a long document, a plan), use it, unless I tell you to go straight ahead.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -563,6 +564,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
    - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http vercel https://mcp.vercel.com
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+- Questions first (grill-me): Before building, Claude asks up to 10 short questions, each with the answer it suggests.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "grill-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /grill-me. If Claude Code does not know /grill-me yet, I type /reload-skills.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills/grill-me/SKILL.md
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
@@ -613,6 +617,7 @@ Write CLAUDE.md with exactly this content:
 - GitHub is set up (gh). Explain what a commit and a push are the first time we use them.
 - Vercel is connected: to put a website online, use GitHub + Vercel.
 - When I ask a question about the world, search the web and always give me your sources as links.
+- I have the /grill-me skill in this folder: before you build something new for me (a site, an app, a long document, a plan), use it, unless I tell you to go straight ahead.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -675,6 +680,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
    - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http vercel https://mcp.vercel.com
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+- Questions first (grill-me): Before building, Claude asks up to 10 short questions, each with the answer it suggests.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "grill-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /grill-me. If Claude Code does not know /grill-me yet, I type /reload-skills.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills/grill-me/SKILL.md
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
@@ -1419,6 +1427,7 @@ Write CLAUDE.md with exactly this content:
 - Claude Academy is connected: when I ask how to do something with Claude, look there first and give me the lesson's link.
 - Wolfram is connected: use it for calculations, conversions and facts with numbers, and say when a result comes from it.
 - I have the doc-coauthoring skill: use it when I want to write a long document with you.
+- I have the /show-me skill in this folder: use it when I say I don't understand, and when an explanation of yours gets long.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -1488,6 +1497,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
+- Show me (diagrams): Claude explains with a small diagram, or one simple page in your browser, instead of a long text.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "show-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /show-me. If Claude Code does not know /show-me yet, I type /reload-skills.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/show-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills/show-me/SKILL.md
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
@@ -1540,6 +1552,7 @@ Write CLAUDE.md with exactly this content:
 - Claude Academy is connected: when I ask how to do something with Claude, look there first and give me the lesson's link.
 - Wolfram is connected: use it for calculations, conversions and facts with numbers, and say when a result comes from it.
 - I have the doc-coauthoring skill: use it when I want to write a long document with you.
+- I have the /show-me skill in this folder: use it when I say I don't understand, and when an explanation of yours gets long.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -1609,6 +1622,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
+- Show me (diagrams): Claude explains with a small diagram, or one simple page in your browser, instead of a long text.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "show-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /show-me. If Claude Code does not know /show-me yet, I type /reload-skills.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/show-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills/show-me/SKILL.md
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."

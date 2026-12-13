@@ -1,4 +1,4 @@
-import type { CatalogItem, Pack } from "./types";
+import type { CatalogItem, Pack, SetupStep } from "./types";
 
 /**
  * Skills and community tools: the second half of the catalog.
@@ -7,6 +7,10 @@ import type { CatalogItem, Pack } from "./types";
  * - anthropics/skills, .claude-plugin/marketplace.json: the plugin "example-skills" holds 12 skills, the four below among them
  * - coreyhaines31/marketingskills: one plugin "marketing-skills", skills only (no hook, no server), MIT
  * - Scrapling: scrapling.readthedocs.io/en/latest/ai/mcp-server.html, and uv: docs.astral.sh/uv/getting-started/installation
+ * Added on 13/12/2026: grill-me and show-me, two skills kept in the kit (5-skills/), adapted from Melvyn Malherbe's
+ * skills of the same names (MIT). His repository is no longer public, so the kit holds the files and Claude downloads
+ * one text file per skill into the folder's own .claude/skills: code.claude.com/docs/en/skills ("Project" skills,
+ * picked up within the current session, /reload-skills if one does not appear).
  */
 
 const ALL = ["mac", "windows", "linux"] as const;
@@ -30,6 +34,24 @@ export const PACKS: readonly Pack[] = [
     note: `Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. ${RELOAD} ${GIT_HELP}`,
   },
 ];
+
+const KIT_SKILLS = "https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills";
+const KIT_SKILLS_PAGE = "https://github.com/kerneldottoday/claude-starter-kit/tree/main/5-skills";
+const KIT_CHECKED = "2026-12-13";
+
+/** One download per system: in Windows PowerShell, "curl" alone is another program. */
+function kitSkillSteps(id: string): readonly SetupStep[] {
+  const rest = `-fsSL --create-dirs -o .claude/skills/${id}/SKILL.md ${KIT_SKILLS}/${id}/SKILL.md`;
+  return [
+    { by: "claude", run: `curl ${rest}`, os: "mac" },
+    { by: "claude", run: `curl ${rest}`, os: "linux" },
+    { by: "claude", run: `curl.exe ${rest}`, os: "windows" },
+  ];
+}
+
+function kitSkillNote(id: string): string {
+  return `It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "${id}" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /${id}. If Claude Code does not know /${id} yet, I type /reload-skills.`;
+}
 
 const PACK = { kind: "skill", os: ALL, needsAccount: null, origin: "anthropic", verifiedAt: CHECKED, setup: [], pack: "anthropic-skills", needsGit: true } as const;
 
@@ -69,6 +91,40 @@ export const SKILL_ITEMS: readonly CatalogItem[] = [
     category: "automate",
     source: "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
     forClaude: "I have the skill-creator skill: when I do the same task for the third time, offer to turn it into a skill.",
+  },
+  {
+    id: "grill-me",
+    name: "Questions first (grill-me)",
+    blurb: "Before building, Claude asks up to 10 short questions, each with the answer it suggests",
+    category: "website",
+    kind: "skill",
+    os: ALL,
+    needsAccount: null,
+    origin: "startite",
+    source: KIT_SKILLS_PAGE,
+    verifiedAt: KIT_CHECKED,
+    setup: kitSkillSteps("grill-me"),
+    summary: "Adds /grill-me: Claude asks its questions before it builds",
+    forClaude:
+      "I have the /grill-me skill in this folder: before you build something new for me (a site, an app, a long document, a plan), use it, unless I tell you to go straight ahead.",
+    note: kitSkillNote("grill-me"),
+  },
+  {
+    id: "show-me",
+    name: "Show me (diagrams)",
+    blurb: "Claude explains with a small diagram, or one simple page in your browser, instead of a long text",
+    category: "learn",
+    kind: "skill",
+    os: ALL,
+    needsAccount: null,
+    origin: "startite",
+    source: KIT_SKILLS_PAGE,
+    verifiedAt: KIT_CHECKED,
+    setup: kitSkillSteps("show-me"),
+    summary: "Adds /show-me: a small diagram instead of a long text",
+    forClaude:
+      "I have the /show-me skill in this folder: use it when I say I don't understand, and when an explanation of yours gets long.",
+    note: kitSkillNote("show-me"),
   },
   {
     id: "marketing",
@@ -115,7 +171,7 @@ export const SKILL_ITEMS: readonly CatalogItem[] = [
       },
     ],
     forClaude:
-      "Scrapling is set up to collect data from public web pages. Before each job, read the site's robots.txt and terms and tell me what they allow. Go slowly. Never log in for me, and never get around a login, a paywall or a block: if a site says no, stop and tell me.",
+      "Scrapling is set up to collect data from public web pages. Before each job, read the site's robots.txt and terms and tell me what they allow. Go slowly. Never log in for me, and never get around a login, a paywall or a block: if a site says no, stop and tell me. If Firecrawl is connected too: Firecrawl for a search or a single page, Scrapling for many pages or when Firecrawl's daily limit is reached.",
     outside: "two programs (uv and Scrapling) and their own web browsers, in my user folder",
     note: "This is the heaviest tool on the list: it downloads a Python and several browsers, which can take a few minutes. Say so before starting. If a command is not found right after its install, call it by its full path in the .local/bin folder of my home folder. If a step fails, stop and tell me instead of trying another way to install it.",
   },

@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { CATALOG, CATEGORIES, DIRECTORY_URL, PACKS, STATUSLINE_REQUEST } from "../catalog";
 import { needsGit } from "../selection";
 import { ARCHETYPES } from "../archetypes";
@@ -9,8 +11,8 @@ describe("catalog data", () => {
     expect(() => validateCatalog(CATALOG, CATEGORIES)).not.toThrow();
   });
 
-  it("stays small: 32 entries max", () => {
-    expect(CATALOG.length).toBeLessThanOrEqual(32);
+  it("stays small: 36 entries max", () => {
+    expect(CATALOG.length).toBeLessThanOrEqual(36);
   });
 
   it("never needs an API key", () => {
@@ -38,8 +40,11 @@ describe("catalog data", () => {
   });
 
   it("says what a tool changes outside the Claude folder whenever Claude runs a command for it", () => {
+    const staysInside = (run: string) => /^curl(\.exe)? -fsSL --create-dirs -o \.claude\/skills\//.test(run);
     for (const item of CATALOG) {
-      if (item.setup.some((s) => s.by === "claude")) expect(item.outside, item.id).toBeTruthy();
+      const runs = item.setup.flatMap((s) => (s.by === "claude" ? [s.run] : []));
+      if (runs.length > 0 && !runs.every(staysInside)) expect(item.outside, item.id).toBeTruthy();
+      if (runs.length > 0 && runs.every(staysInside)) expect(item.outside, item.id).toBeUndefined();
     }
   });
 
@@ -107,8 +112,8 @@ describe("catalog data", () => {
     expect(DIRECTORY_URL).toBe("https://claude.com/connectors");
   });
 
-  it("adds the two tools with no sign-in through one command Claude runs, no key and no login", () => {
-    for (const id of ["claude-academy", "wolfram"]) {
+  it("adds the tools with no sign-in through one command Claude runs, no key and no login", () => {
+    for (const id of ["claude-academy", "wolfram", "firecrawl"]) {
       const item = CATALOG.find((i) => i.id === id);
       expect(item?.needsAccount, id).toBeNull();
       expect(item?.setup, id).toHaveLength(1);
@@ -139,7 +144,76 @@ describe("catalog data", () => {
 
   it("does not offer on Linux a tool whose steps need one that is missing there", () => {
     const linux = CATALOG.filter((i) => i.os.includes("linux")).map((i) => i.id);
-    for (const id of ["github", "vercel", "scrapling"]) expect(linux).not.toContain(id);
+    for (const id of ["github", "vercel", "scrapling", "node", "playwright"]) expect(linux).not.toContain(id);
+  });
+
+  it("keeps the two Startite skills inside the Claude folder: one text file each, taken from the kit", () => {
+    const raw = "https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills";
+    for (const id of ["grill-me", "show-me"]) {
+      const item = CATALOG.find((i) => i.id === id);
+      expect(item?.origin, id).toBe("startite");
+      expect(item?.kind, id).toBe("skill");
+      expect(item?.os, id).toEqual(["mac", "windows", "linux"]);
+      expect(item?.needsAccount, id).toBeNull();
+      expect(item?.needsGit, id).toBeUndefined();
+      const runs = (item?.setup ?? []).flatMap((s) => (s.by === "claude" ? [`${s.os}: ${s.run}`] : []));
+      expect(runs, id).toEqual([
+        `mac: curl -fsSL --create-dirs -o .claude/skills/${id}/SKILL.md ${raw}/${id}/SKILL.md`,
+        `linux: curl -fsSL --create-dirs -o .claude/skills/${id}/SKILL.md ${raw}/${id}/SKILL.md`,
+        `windows: curl.exe -fsSL --create-dirs -o .claude/skills/${id}/SKILL.md ${raw}/${id}/SKILL.md`,
+      ]);
+      expect(item?.note, id).toMatch(/Melvyn Malherbe/);
+      expect(item?.note, id).toMatch(/one small text file/);
+      expect(item?.forClaude, id).toContain(`/${id}`);
+    }
+  });
+
+  it("ships in the kit the very files those two commands download, with their licence", () => {
+    const kit = resolve(process.cwd(), "..", "5-skills");
+    for (const id of ["grill-me", "show-me"]) {
+      const file = readFileSync(resolve(kit, id, "SKILL.md"), "utf8");
+      expect(file.startsWith(`---\nname: ${id}\ndescription: `), id).toBe(true);
+      expect(file, id).toMatch(/Melvyn Malherbe \(MIT licence/);
+      expect(file, id).not.toMatch(/Lumail|Cloudflare|Stripe|Mermaid/);
+    }
+    expect(existsSync(resolve(kit, "LICENSE"))).toBe(true);
+    expect(readFileSync(resolve(kit, "LICENSE"), "utf8")).toMatch(/Copyright \(c\) 2026 Melvyn Malherbe/);
+  });
+
+  it("gives Firecrawl and Scrapling one job each, and names the other as the way out", () => {
+    const firecrawl = CATALOG.find((i) => i.id === "firecrawl");
+    const scrapling = CATALOG.find((i) => i.id === "scrapling");
+    expect(firecrawl?.origin).toBe("maker");
+    expect(firecrawl?.by).toBe("Firecrawl");
+    expect(firecrawl?.category).toBe("research");
+    expect(firecrawl?.setup).toEqual([{ by: "claude", run: "claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp" }]);
+    expect(firecrawl?.forClaude).toMatch(/daily limit/);
+    expect(firecrawl?.forClaude).toMatch(/Scrapling/);
+    expect(scrapling?.forClaude).toMatch(/Firecrawl/);
+    expect(scrapling?.origin).toBe("community");
+  });
+
+  it("sets Node.js up from its official source, and Playwright on top of it", () => {
+    const node = CATALOG.find((i) => i.id === "node");
+    const playwright = CATALOG.find((i) => i.id === "playwright");
+    const runsOf = (item: CatalogItem | undefined, os: string) =>
+      (item?.setup ?? []).flatMap((s) => (s.by === "claude" && (s.os === undefined || s.os === os) ? [s.run] : []));
+    expect(node?.by).toBe("OpenJS Foundation");
+    expect(playwright?.by).toBe("Microsoft");
+    expect(runsOf(node, "windows")).toEqual(["winget install --id OpenJS.NodeJS.LTS -e --source winget"]);
+    expect(runsOf(node, "mac").join(" ")).toMatch(/https:\/\/nodejs\.org\/dist\/index\.tab/);
+    expect(runsOf(node, "mac").join(" ")).toMatch(/open \/tmp\/node\.pkg$/);
+    expect(node?.note).toMatch(/node --version/);
+    for (const os of ["mac", "windows"]) {
+      const runs = runsOf(playwright, os);
+      expect(runs.slice(0, -1), os).toEqual(runsOf(node, os));
+      expect(runs.at(-1), os).toMatch(/^claude mcp add playwright -- npx -y @playwright\/mcp@latest/);
+      expect(runs.join(" "), os).not.toMatch(/cmd \/c/);
+    }
+    expect(runsOf(playwright, "windows").at(-1)).toBe("claude mcp add playwright -- npx -y @playwright/mcp@latest --browser msedge");
+    expect(playwright?.note).toMatch(/Node\.js 20 or newer/);
+    expect(playwright?.forClaude).toMatch(/none of my logins/);
+    for (const a of ARCHETYPES) expect(a.picks, a.id).not.toContain("playwright");
   });
 });
 

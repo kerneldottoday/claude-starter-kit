@@ -214,6 +214,36 @@ describe("buildPrompt", () => {
     expect(marketer).not.toContain("marketing-skills");
   });
 
+  it("gives the Builder the questions skill and the Student the diagram skill, with the download of their system", () => {
+    const raw = "https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills";
+    const mac = buildPrompt(profileFor("builder", "mac"), CATALOG, ARCHETYPES);
+    const win = buildPrompt(profileFor("student", "windows"), CATALOG, ARCHETYPES);
+    expect(mac).toContain(`: curl -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md ${raw}/grill-me/SKILL.md`);
+    expect(mac).not.toContain("curl.exe");
+    expect(win).toContain(`: curl.exe -fsSL --create-dirs -o .claude/skills/show-me/SKILL.md ${raw}/show-me/SKILL.md`);
+    expect(win.match(/SKILL\.md https/g)).toHaveLength(1);
+    for (const prompt of [mac, win]) {
+      expect(prompt).toMatch(/nothing changes outside this folder/);
+      expect(prompt).not.toMatch(/Tell me first that this one changes something outside my Claude folder: undefined/);
+    }
+  });
+
+  it("writes Node.js once per tool that needs it, the browser of each system, and Firecrawl with no login", () => {
+    const picks = [...applyArchetype(CATALOG, ARCHETYPES, "builder"), "node", "playwright", "firecrawl"];
+    const win = buildPrompt(profileFor("builder", "windows", { picks }), CATALOG, ARCHETYPES);
+    const mac = buildPrompt(profileFor("builder", "mac", { picks }), CATALOG, ARCHETYPES);
+    expect(win.match(/winget install --id OpenJS\.NodeJS\.LTS -e --source winget/g)).toHaveLength(2);
+    expect(win).toContain("claude mcp add playwright -- npx -y @playwright/mcp@latest --browser msedge");
+    expect(win).not.toMatch(/node\.pkg|Mac password when it asks/);
+    expect(mac).toMatch(/claude mcp add playwright -- npx -y @playwright\/mcp@latest\n/);
+    expect(mac).not.toMatch(/winget|msedge/);
+    expect(mac).toMatch(/open \/tmp\/node\.pkg/);
+    for (const prompt of [win, mac]) {
+      expect(prompt).toContain("claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp");
+      expect(prompt.indexOf("- Node.js:")).toBeLessThan(prompt.indexOf("- Playwright:"));
+    }
+  });
+
   it("adds every connector in one trip to the browser", () => {
     const prompt = buildPrompt(profileFor("organizer"), CATALOG, ARCHETYPES);
     expect(prompt.match(/claude\.ai\/customize\/connectors/g)).toHaveLength(1);

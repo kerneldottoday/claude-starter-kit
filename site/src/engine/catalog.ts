@@ -1,3 +1,4 @@
+import { BUILDER_ITEMS } from "./catalogBuilder";
 import { DIRECTORY_ITEMS } from "./catalogDirectory";
 import { GIT_HELP, SKILL_ITEMS } from "./catalogSkills";
 import type { CatalogItem, Category } from "./types";
@@ -6,7 +7,7 @@ export { DIRECTORY_URL } from "./catalogDirectory";
 export { PACKS } from "./catalogSkills";
 
 /**
- * The Startite catalog: 32 entries max, never an API key. Every entry says who makes it (origin).
+ * The Startite catalog: 36 entries max, never an API key. Every entry says who makes it (origin).
  * Community tools sit in their own category, are never ticked for the person and never part of a profile.
  * verifiedAt = date of the last manual check against the official docs (null = not verified yet).
  */
@@ -364,5 +365,5 @@ const BASE_ITEMS: readonly CatalogItem[] = [
   },
 ];
 
-/** Catalog order is the order of the prompt: the skills come last. */
-export const CATALOG: readonly CatalogItem[] = [...BASE_ITEMS, ...DIRECTORY_ITEMS, ...SKILL_ITEMS];
+/** Catalog order is the order of the prompt: Node.js before what needs it, the skills last. */
+export const CATALOG: readonly CatalogItem[] = [...BASE_ITEMS, ...DIRECTORY_ITEMS, ...BUILDER_ITEMS, ...SKILL_ITEMS];

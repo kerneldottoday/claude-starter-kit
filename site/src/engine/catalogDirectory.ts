@@ -7,6 +7,8 @@ import type { CatalogItem } from "./types";
  * and whether it asks for a sign-in. The two with no sign-in were added and listed with
  * `claude mcp add` + `claude mcp list` (both "Connected", Claude Code 2.1.346).
  * Left out on purpose: Figma (its free plan allows 20 tool calls a month).
+ * Firecrawl: docs.firecrawl.dev/mcp-server/keyless gives a server with "no account or key", limited per day
+ * to Search, Scrape and Parse. Added and listed the same way ("Connected", Claude Code 2.1.346).
  */
 
 const ALL = ["mac", "windows", "linux"] as const;
@@ -113,6 +115,24 @@ export const DIRECTORY_ITEMS: readonly CatalogItem[] = [
     forClaude: "Wolfram is connected: use it for calculations, conversions and facts with numbers, and say when a result comes from it.",
     outside: SETTINGS_LINE,
     note: "No account and no login. It is free for limited personal use: if it answers that the limit is reached, tell me and carry on without it.",
+  },
+  {
+    id: "firecrawl",
+    name: "Firecrawl",
+    blurb: "Search the web and read any page as clean text, free within a daily limit, with no account",
+    category: "research",
+    kind: "mcp",
+    os: ALL,
+    needsAccount: null,
+    origin: "maker",
+    by: "Firecrawl",
+    source: "https://docs.firecrawl.dev/mcp-server/keyless",
+    verifiedAt: CHECKED,
+    setup: [{ by: "claude", run: "claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp" }],
+    forClaude:
+      "Firecrawl is connected without an account: use it to search the web and to read a page your own tools cannot read. It has a free daily limit: when it says the limit is reached, tell me and carry on with your own web search, or with Scrapling if I have it. Never ask me to sign up or to give a secret code.",
+    outside: SETTINGS_LINE,
+    note: "No account and no login: it works at once, within a free daily limit set by Firecrawl. Tell me that it is a company's service: my searches and the addresses of the pages you read go through its servers.",
   },
   {
     id: "unsplash",

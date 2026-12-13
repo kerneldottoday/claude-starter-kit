@@ -21,9 +21,9 @@ const LINUX: Profile = {
 };
 
 describe("Linux", () => {
-  it("offers every tool except the three that need an administrator there, or a tool that does", () => {
+  it("offers every tool except the five that need an administrator there, or a tool that does", () => {
     const missing = CATALOG.filter((i) => !i.os.includes("linux")).map((i) => i.id);
-    expect(missing).toEqual(["github", "vercel", "scrapling"]);
+    expect(missing).toEqual(["github", "vercel", "node", "playwright", "scrapling"]);
     for (const item of CATALOG) expect(item.os, item.id).toEqual(expect.arrayContaining(["mac", "windows"]));
   });
 
