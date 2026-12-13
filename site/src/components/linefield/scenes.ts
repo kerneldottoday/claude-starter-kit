@@ -1,8 +1,16 @@
 // Grayscale pictures drawn in code (white = thick line), redrawn in vertical lines by engine.ts.
-// Each scene draws into a small canvas (one pixel per line cell) at time t (seconds).
-// Startite's own scene: a branch that grows faceted crystals instead of leaves, like the mascot.
+// Each scene draws into a small canvas (one pixel per line cell) at time t (seconds), with the pointer.
+// Startite's own scenes: a cut gem (the mascot) and branches that grow crystals instead of leaves.
 
-export type SceneFn = (c: CanvasRenderingContext2D, w: number, h: number, t: number) => void;
+/** Pointer over the canvas, smoothed: x and y in canvas units (0..1, may go past), near = 0..1 how close to the gem. */
+export interface Pointer {
+  readonly x: number;
+  readonly y: number;
+  readonly near: number;
+}
+export type SceneFn = (c: CanvasRenderingContext2D, w: number, h: number, t: number, ptr: Pointer) => void;
+
+export const REST: Pointer = { x: 0.62, y: 0.35, near: 0 };
 
 const rnd = (i: number): number => {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
@@ -20,30 +28,22 @@ function crystal(c: CanvasRenderingContext2D, x: number, y: number, a: number, l
   c.save();
   c.translate(x, y);
   c.rotate(a);
-  const lit = (): void => {
+  const half = (side: 1 | -1): void => {
     c.beginPath();
     c.moveTo(0, 0);
-    c.lineTo(len * 0.18, -wid);
-    c.lineTo(len * 0.74, -wid);
+    c.lineTo(len * 0.18, wid * side);
+    c.lineTo(len * 0.74, wid * side);
     c.lineTo(len, 0);
     c.closePath();
   };
-  const shade = (): void => {
-    c.beginPath();
-    c.moveTo(0, 0);
-    c.lineTo(len * 0.18, wid);
-    c.lineTo(len * 0.74, wid);
-    c.lineTo(len, 0);
-    c.closePath();
-  };
-  lit();
-  c.fillStyle = gray(0.78 + glint * 0.22);
+  half(-1);
+  c.fillStyle = gray(0.7 + glint * 0.25);
   c.fill();
-  shade();
-  c.fillStyle = gray(0.42 + glint * 0.3);
+  half(1);
+  c.fillStyle = gray(0.34 + glint * 0.3);
   c.fill();
   c.strokeStyle = gray(1);
-  c.lineWidth = Math.max(1, wid * 0.22);
+  c.lineWidth = Math.max(1, wid * 0.2);
   c.beginPath();
   c.moveTo(len * 0.05, 0);
   c.lineTo(len * 0.97, 0);
@@ -52,17 +52,15 @@ function crystal(c: CanvasRenderingContext2D, x: number, y: number, a: number, l
 }
 
 /** A branch growing in from one edge; the tips carry crystals. side: the edge it grows from. */
-export const crystalBranch = (side: "left" | "right"): SceneFn => (c, w, h, t) => {
-  c.fillStyle = gray(0);
-  c.fillRect(0, 0, w, h);
+function branch(c: CanvasRenderingContext2D, w: number, h: number, t: number, side: "left" | "right", push: number): void {
   const dir = side === "left" ? 1 : -1;
   c.lineCap = "round";
   const grow = (x: number, y: number, a: number, len: number, depth: number, id: number): void => {
-    const sway = Math.sin(t * 0.7 + id) * 0.025 * (5 - depth);
+    const sway = Math.sin(t * 0.7 + id) * 0.025 * (5 - depth) + push * 0.05 * (5 - depth);
     const x2 = x + Math.cos(a + sway) * len;
     const y2 = y + Math.sin(a + sway) * len;
-    c.strokeStyle = gray(0.5);
-    c.lineWidth = Math.max(1, depth * 0.8);
+    c.strokeStyle = gray(0.6);
+    c.lineWidth = Math.max(1.2, depth * 1.1);
     c.beginPath();
     c.moveTo(x, y);
     c.lineTo(x2, y2);
@@ -71,84 +69,147 @@ export const crystalBranch = (side: "left" | "right"): SceneFn => (c, w, h, t) =
       crystal(c, x2, y2, a + sway * 2 + (rnd(id) - 0.5) * 0.5, len * (0.9 + rnd(id + 3) * 0.5), id, t);
       return;
     }
-    // a small crystal on the side of the larger stems
     if (depth <= 3 && rnd(id + 11) > 0.45) {
-      const mx = (x + x2) / 2;
-      const my = (y + y2) / 2;
-      crystal(c, mx, my, a + (rnd(id + 5) > 0.5 ? 0.8 : -0.8) * dir, len * 0.45, id + 500, t);
+      crystal(c, (x + x2) / 2, (y + y2) / 2, a + (rnd(id + 5) > 0.5 ? 0.8 : -0.8) * dir, len * 0.45, id + 500, t);
     }
     grow(x2, y2, a - 0.42 + rnd(id) * 0.2, len * 0.74, depth - 1, id * 2 + 1);
     grow(x2, y2, a + 0.38 - rnd(id + 1) * 0.2, len * 0.7, depth - 1, id * 2 + 2);
   };
   const x0 = side === "left" ? 0 : w;
-  const up = dir > 0 ? -0.95 : -Math.PI + 0.95;
-  grow(x0, h * 0.98, up, h * 0.24, 5, 1);
-  grow(x0, h * 0.42, dir > 0 ? -0.25 : -Math.PI + 0.25, h * 0.16, 4, 40);
+  grow(x0, h * 0.98, dir > 0 ? -0.95 : -Math.PI + 0.95, h * 0.24, 5, 1);
+  grow(x0, h * 0.16, dir > 0 ? 0.35 : Math.PI - 0.35, h * 0.12, 4, 40);
+}
+
+export const crystalBranch = (side: "left" | "right"): SceneFn => (c, w, h, t) => {
+  c.fillStyle = gray(0);
+  c.fillRect(0, 0, w, h);
+  branch(c, w, h, t, side, 0);
 };
 
 type Vec = readonly [number, number, number];
 const sub = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a: Vec, b: Vec): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit = (a: Vec): Vec => {
   const l = Math.hypot(a[0], a[1], a[2]) || 1;
   return [a[0] / l, a[1] / l, a[2] / l];
 };
-const LIGHT = unit([-0.5, -0.7, 0.6]);
-const SIDES = 7;
+const center = (f: readonly Vec[]): Vec => {
+  const s = f.reduce<Vec>((acc, p) => [acc[0] + p[0], acc[1] + p[1], acc[2] + p[2]], [0, 0, 0]);
+  return [s[0] / f.length, s[1] / f.length, s[2] / f.length];
+};
 
-/** The mascot: a faceted gem (two pyramids on a ring) turning slowly; each facet lit by its angle, edges bright. */
-function gem(c: CanvasRenderingContext2D, cx: number, cy: number, size: number, t: number): void {
-  const spin = t * 0.22;
-  const tilt = 0.32;
+const SIDES = 10;
+const VIEW: Vec = [0, 0, -1];
+
+/** A brilliant cut: table on top, crown facets, a girdle, and a pavilion down to a point. Faces wind outward. */
+function cutGem(size: number): readonly (readonly Vec[])[] {
+  const ring = (y: number, r: number, shift: number): Vec[] =>
+    Array.from({ length: SIDES }, (_, i): Vec => {
+      const a = ((i + shift) / SIDES) * Math.PI * 2;
+      return [Math.cos(a) * r, y, Math.sin(a) * r];
+    });
+  const table = ring(-size * 0.62, size * 0.52, 0);
+  const star = ring(-size * 0.4, size * 0.8, 0.5);
+  const girdle = ring(-size * 0.12, size, 0);
+  const pavilion = ring(size * 0.35, size * 0.62, 0.5);
+  const culet: Vec = [0, size * 1.3, 0];
+  const prev = (i: number): Vec => pavilion[(i + SIDES - 1) % SIDES] as Vec;
+  const faces: (readonly Vec[])[] = [[...table].reverse()];
+  for (let i = 0; i < SIDES; i++) {
+    const j = (i + 1) % SIDES;
+    const [t0, t1, s0, g0, g1, p0] = [table[i], table[j], star[i], girdle[i], girdle[j], pavilion[i]] as Vec[];
+    faces.push([t0 as Vec, s0 as Vec, t1 as Vec]);
+    faces.push([t0 as Vec, g0 as Vec, s0 as Vec]);
+    faces.push([s0 as Vec, g1 as Vec, t1 as Vec]);
+    faces.push([s0 as Vec, g0 as Vec, g1 as Vec]);
+    faces.push([g0 as Vec, p0 as Vec, g1 as Vec]);
+    faces.push([g0 as Vec, prev(i), p0 as Vec]);
+    faces.push([p0 as Vec, culet, g1 as Vec]);
+  }
+  return faces;
+}
+
+/** The mascot: the cut gem turning; it leans toward the pointer and its light comes from the pointer. */
+function gem(c: CanvasRenderingContext2D, cx: number, cy: number, size: number, t: number, ptr: Pointer): void {
+  const spin = t * (0.2 + ptr.near * 0.35) + (ptr.x - REST.x) * 1.4;
+  const tilt = 0.34 + (ptr.y - REST.y) * 0.7;
   const turn = (p: Vec): Vec => {
     const x = p[0] * Math.cos(spin) - p[2] * Math.sin(spin);
     const z = p[0] * Math.sin(spin) + p[2] * Math.cos(spin);
-    const y = p[1] * Math.cos(tilt) - z * Math.sin(tilt);
-    return [x, y, p[1] * Math.sin(tilt) + z * Math.cos(tilt)];
+    return [x, p[1] * Math.cos(tilt) - z * Math.sin(tilt), p[1] * Math.sin(tilt) + z * Math.cos(tilt)];
   };
-  const top = turn([0, -size * 1.05, 0]);
-  const bottom = turn([0, size * 1.25, 0]);
-  const ring = Array.from({ length: SIDES }, (_, i): Vec => {
-    const a = (i / SIDES) * Math.PI * 2;
-    const r = size * (0.78 + (i % 2) * 0.08);
-    return turn([Math.cos(a) * r, -size * 0.12, Math.sin(a) * r]);
+  const light = unit([(ptr.x - 0.68) * 2.2, (ptr.y - 0.45) * 2.2 - 0.6, -1]);
+  const faces = cutGem(size).map((f) => {
+    const pts = f.map(turn);
+    const n = unit(cross(sub(pts[1] as Vec, pts[0] as Vec), sub(pts[2] as Vec, pts[0] as Vec)));
+    return { pts, n, depth: center(pts)[2] };
   });
-  const faces = ring.flatMap((p, i) => {
-    const q = ring[(i + 1) % SIDES] as Vec;
-    return [
-      [top, p, q],
-      [p, bottom, q],
-    ] as const;
-  });
-  const shown = faces
-    .map((f) => {
-      const n = unit(cross(sub(f[1], f[0]), sub(f[2], f[0])));
-      const depth = (f[0][2] + f[1][2] + f[2][2]) / 3;
-      return { f, n, depth };
-    })
-    .filter((x) => x.n[2] < 0)
-    .sort((a, b) => b.depth - a.depth);
-  for (const { f, n } of shown) {
-    const lit = Math.max(0, -(n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]));
-    const glint = Math.pow(lit, 24);
-    c.fillStyle = gray(Math.min(0.8, 0.16 + lit * 0.52 + glint * 0.2));
+  const path = (pts: readonly Vec[]): void => {
     c.beginPath();
-    c.moveTo(cx + f[0][0], cy + f[0][1]);
-    c.lineTo(cx + f[1][0], cy + f[1][1]);
-    c.lineTo(cx + f[2][0], cy + f[2][1]);
+    pts.forEach((p, i) => (i ? c.lineTo(cx + p[0], cy + p[1]) : c.moveTo(cx + p[0], cy + p[1])));
     c.closePath();
-    c.fill();
-    c.strokeStyle = gray(0.95);
-    c.lineWidth = Math.max(1, size * 0.018);
+  };
+  // the back of the stone, seen through the front: faint edges only
+  c.strokeStyle = gray(0.3);
+  c.lineWidth = 1;
+  faces.filter((f) => dot(f.n, VIEW) <= 0).forEach((f) => {
+    path(f.pts);
     c.stroke();
+  });
+  const front = faces.filter((f) => dot(f.n, VIEW) > 0).sort((a, b) => b.depth - a.depth);
+  const glints: Vec[] = [];
+  for (const f of front) {
+    const lit = Math.max(0, -dot(f.n, light));
+    const glint = Math.pow(lit, 18);
+    const shimmer = 0.05 * Math.sin(t * 2 + f.depth * 0.3);
+    path(f.pts);
+    c.fillStyle = gray(Math.min(0.8, 0.08 + lit * 0.42 + glint * 0.35 + shimmer));
+    c.fill();
+    c.strokeStyle = gray(1);
+    c.lineWidth = Math.max(1, size * 0.02);
+    c.stroke();
+    if (glint > 0.55) glints.push(center(f.pts));
+  }
+  // a four-point sparkle where the light hits square on
+  for (const g of glints.slice(0, 3)) sparkle(c, cx + g[0], cy + g[1], size * 0.16, 1);
+}
+
+function sparkle(c: CanvasRenderingContext2D, x: number, y: number, r: number, v: number): void {
+  c.fillStyle = gray(v);
+  c.beginPath();
+  c.moveTo(x, y - r);
+  c.lineTo(x + r * 0.16, y - r * 0.16);
+  c.lineTo(x + r, y);
+  c.lineTo(x + r * 0.16, y + r * 0.16);
+  c.lineTo(x, y + r);
+  c.lineTo(x - r * 0.16, y + r * 0.16);
+  c.lineTo(x - r, y);
+  c.lineTo(x - r * 0.16, y - r * 0.16);
+  c.closePath();
+  c.fill();
+}
+
+/** Small motes around the stone that twinkle, a little brighter near the pointer. */
+function motes(c: CanvasRenderingContext2D, w: number, h: number, t: number, ptr: Pointer): void {
+  for (let i = 0; i < 26; i++) {
+    const x = (0.3 + rnd(i) * 0.68) * w;
+    const y = (0.08 + rnd(i + 40) * 0.84) * h + Math.sin(t * 0.4 + i) * h * 0.01;
+    const tw = Math.max(0, Math.sin(t * (0.8 + rnd(i + 9)) + i * 1.7));
+    const close = Math.max(0, 1 - Math.hypot(x / w - ptr.x, y / h - ptr.y) * 3);
+    if (tw + close < 0.6) continue;
+    sparkle(c, x, y, Math.min(w, h) * (0.008 + tw * 0.012 + close * 0.02), 0.5 + tw * 0.4 + close * 0.3);
   }
 }
 
-/** The hero: the gem on the right, branches of small crystals growing in from the right edge, top and bottom. */
-export const heroCrystal: SceneFn = (c, w, h, t) => {
-  crystalBranch("right")(c, w, h, t);
-  const size = Math.min(w * 0.25, h * 0.29);
-  gem(c, w * 0.64, h * 0.47, size, t);
+/** The hero: the gem on the right, branches of crystals from the right edge, motes around; all of it follows the pointer. */
+export const heroCrystal: SceneFn = (c, w, h, t, ptr) => {
+  c.fillStyle = gray(0);
+  c.fillRect(0, 0, w, h);
+  branch(c, w, h, t, "right", ptr.x - REST.x);
+  motes(c, w, h, t, ptr);
+  const size = Math.min(w * 0.21, h * 0.27) * (1 + ptr.near * 0.05);
+  gem(c, w * 0.68, h * 0.45, size, t, ptr);
 };
 
 export const SCENES = {
