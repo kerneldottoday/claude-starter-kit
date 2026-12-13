@@ -3,7 +3,7 @@ import { HERO, HONEST, STEPS } from "@/engine/content";
 import { checkSpan } from "@/engine/freshness";
 import { WATCH } from "@/engine/watch";
 import { REPO_URL } from "@/site";
-import { HeroVideo } from "./HeroVideo";
+import { LineCanvas } from "./linefield/LineCanvas";
 import { MotionToggle } from "./MotionToggle";
 import { SectionHead } from "./SectionHead";
 import { TerminalDemo } from "./TerminalDemo";
@@ -98,12 +98,12 @@ export function Verified() {
 export function Hero() {
   return (
     <>
-      {/* The still picture behind the title is the biggest thing on the first screen: fetch it first. */}
-      <link rel="preload" as="image" href="/media/hero-crystal.webp" fetchPriority="high" />
+
       <section className={styles.stage} aria-labelledby="hero-title">
-        <div className={styles.media} aria-hidden="true">
-          <HeroVideo className={styles.video} />
-          <div className={styles.shade} />
+        {/* The crystal drawn in lines (13/12). REVIVE the video: put back <HeroVideo className={styles.video} /> and the
+            shade in a .media block, and the preload of /media/hero-crystal.webp (see git history). */}
+        <div className={styles.branch} aria-hidden="true">
+          <LineCanvas scene="heroCrystal" fg="#ff8db3" cell={[3, 3]} edgeTop={0.25} edgeBottom={0.2} className={styles.branchCanvas ?? ""} />
         </div>
         <Intro />
         <MotionToggle className={styles.motion} />

@@ -227,3 +227,28 @@
     bottom: 14px;
   }
 }
+
+/* A branch of crystals drawn in lines (linefield), on the right edge around the crystal; hidden on small screens. */
+.branch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  pointer-events: none;
+}
+
+.branchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .branch {
+    width: 100%;
+    opacity: 0.22;
+  }
+}
