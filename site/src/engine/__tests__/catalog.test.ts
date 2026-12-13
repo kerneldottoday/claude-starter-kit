@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { CATALOG, CATEGORIES, DIRECTORY_URL, PACKS, STATUSLINE_REQUEST } from "../catalog";
+import { CATALOG, CATEGORIES, DIRECTORY_URL, PACKS, SOUND_COMMAND, STATUSLINE_REQUEST } from "../catalog";
 import { needsGit } from "../selection";
 import { ARCHETYPES } from "../archetypes";
 import { validateCatalog, validateArchetypes } from "../validate";
@@ -40,7 +40,9 @@ describe("catalog data", () => {
   });
 
   it("says what a tool changes outside the Claude folder whenever Claude runs a command for it", () => {
-    const staysInside = (run: string) => /^curl(\.exe)? -fsSL --create-dirs -o \.claude\/skills\//.test(run);
+    // A skill downloaded into this folder, or the system's own notification sound played once: nothing changes outside.
+    const staysInside = (run: string) =>
+      /^curl(\.exe)? -fsSL --create-dirs -o \.claude\/skills\//.test(run) || Object.values(SOUND_COMMAND).includes(run);
     for (const item of CATALOG) {
       const runs = item.setup.flatMap((s) => (s.by === "claude" ? [s.run] : []));
       if (runs.length > 0 && !runs.every(staysInside)) expect(item.outside, item.id).toBeTruthy();

@@ -42,6 +42,21 @@ export const STATUSLINE_COMMAND = `/statusline ${STATUSLINE_REQUEST}`;
  */
 const STATUSLINE_NOTE = `Set it up yourself: I type nothing. Use your statusline-setup agent if you have one (it is what /statusline uses); otherwise follow https://code.claude.com/docs/en/statusline: a small script in Claude Code's own folder, and the statusLine setting in its settings.json, leaving every other setting as it is. If a status bar is already set there, don't replace it: show me what it does and ask. Tell me beforehand that Claude Code will show me a box, maybe two, asking to change a file in its own folder, and that I choose Yes. The request, word for word: ${STATUSLINE_REQUEST} Then test the script yourself with a made-up input before telling me it works. If it still fails after two tries, ask me to paste the /statusline line written at the bottom of START-HERE.txt.`;
 
+/**
+ * The "done" sound: a notification sound that ships with the system, so nothing is downloaded and no licence is involved.
+ * Windows: "Windows Notify System Generic" (C:\Windows\Media); Mac: Glass (/System/Library/Sounds);
+ * Linux: freedesktop "complete" (sound-theme-freedesktop), silent if the theme or paplay is missing.
+ */
+export const SOUND_COMMAND: Readonly<Record<"mac" | "windows" | "linux", string>> = {
+  windows: "(New-Object Media.SoundPlayer ($env:windir + '\\Media\\Windows Notify System Generic.wav')).PlaySync()",
+  mac: "afplay /System/Library/Sounds/Glass.aiff",
+  linux: "paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null || true",
+};
+
+/** Hooks doc (code.claude.com/docs/en/hooks, read 13/12/2026): Stop = Claude has finished; Notification permission_prompt = a box waits for me. */
+const SOUND_NOTE =
+  'Run the command below once, so I hear the sound now and say if I like it. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <that same command, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.';
+
 const ALL = ["mac", "windows", "linux"] as const;
 /**
  * GitHub's official install on Linux needs an administrator password and changes with the distribution: not offered there yet.
@@ -125,6 +140,24 @@ const BASE_ITEMS: readonly CatalogItem[] = [
     locked: true,
     outside: "a small script and one setting in Claude Code's own folder, used by all my sessions",
     note: STATUSLINE_NOTE,
+  },
+  {
+    id: "done-sound",
+    name: "A sound when Claude is done",
+    blurb: "A soft sound when Claude has finished, or when a box waits for you",
+    category: "essentials",
+    kind: "builtin",
+    os: ALL,
+    needsAccount: null,
+    origin: "startite",
+    source: "https://code.claude.com/docs/en/hooks",
+    verifiedAt: DIRECTORY,
+    setup: (["windows", "mac", "linux"] as const).map((os) => ({ by: "claude" as const, run: SOUND_COMMAND[os], os })),
+    summary: "Plays your computer's own soft sound when it's done or needs your yes",
+    forClaude:
+      'A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.',
+    locked: true,
+    note: SOUND_NOTE,
   },
   {
     id: "documents",
