@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfWriter
 
 HERE = pathlib.Path(__file__).resolve().parent
-KIT_URL = "github.com/kerneldottoday/claude-starter-kit"
+KIT_URL = "github.com/kerneldottoday/startite"
 EDITIONS = {"mac": "Mac", "win": "Windows", "linux": "Linux"}
 REQUIRED_KEYS = ("name", "hello", "dedication", "contact", "replace")
 PAPER_RGB = (0xF5 / 255, 0xEF / 255, 0xE2 / 255)

@@ -4,6 +4,8 @@
 > Vous choisissez ce que Claude doit faire, et vous recevez un seul prompt qui installe Claude Code pour vous, sur Mac, Windows ou Linux.
 > Gratuit, sans compte, sans pistage. Le code du site est dans [`site/`](site/).
 
+[![Startite : choisissez ce que Claude doit faire, puis recevez un seul prompt qui installe Claude Code pour vous](docs/demo.gif)](https://startite.pages.dev)
+
 La suite de cette page est le kit qui accompagne le livre.
 
 Tout ce qu'il faut copier-coller en lisant le **Handbook for New Claude Users**.

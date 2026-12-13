@@ -28,7 +28,7 @@ describe("the done sound", () => {
 
   it("is always included, and the file it downloads is in the kit with its CC0 credit", () => {
     expect(item?.locked).toBe(true);
-    expect(SOUND_URL).toBe("https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/sounds/startite-pop.wav");
+    expect(SOUND_URL).toBe("https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav");
     const wav = resolve(KIT, "sounds/startite-pop.wav");
     expect(existsSync(wav)).toBe(true);
     expect(readFileSync(wav).subarray(0, 4).toString("ascii")).toBe("RIFF");

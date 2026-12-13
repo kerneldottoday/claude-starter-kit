@@ -150,7 +150,7 @@ describe("catalog data", () => {
   });
 
   it("keeps the two Startite skills inside the Claude folder: one text file each, taken from the kit", () => {
-    const raw = "https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills";
+    const raw = "https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills";
     for (const id of ["grill-me", "show-me"]) {
       const item = CATALOG.find((i) => i.id === id);
       expect(item?.origin, id).toBe("startite");

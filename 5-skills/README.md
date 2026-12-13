@@ -14,8 +14,8 @@ The easy way: tick them on [startite.pages.dev](https://startite.pages.dev). Cla
 By hand, from your `Claude` folder (on Windows, write `curl.exe` instead of `curl`):
 
 ```
-curl -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills/grill-me/SKILL.md
-curl -fsSL --create-dirs -o .claude/skills/show-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills/show-me/SKILL.md
+curl -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/grill-me/SKILL.md
+curl -fsSL --create-dirs -o .claude/skills/show-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/show-me/SKILL.md
 ```
 
 Each one is a single text file in `.claude/skills/` inside your `Claude` folder. Nothing is installed anywhere else. To remove a skill, delete its folder.

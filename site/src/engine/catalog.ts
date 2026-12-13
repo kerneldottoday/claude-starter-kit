@@ -48,7 +48,7 @@ const STATUSLINE_NOTE = `Set it up yourself: I type nothing. Use your statusline
  * Windows "Windows Notify System Generic" (C:\Windows\Media), Mac Glass, Linux freedesktop "complete" (silent if missing).
  * The hook finds the folder with CLAUDE_PROJECT_DIR (hooks doc, 13/12/2026); when Claude runs it by hand, the current folder.
  */
-export const SOUND_URL = "https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/sounds/startite-pop.wav";
+export const SOUND_URL = "https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav";
 const SOUND_FILE = ".claude/sounds/startite-pop.wav";
 
 export const SOUND_COMMAND: Readonly<Record<"mac" | "windows" | "linux", string>> = {
@@ -112,7 +112,7 @@ const BASE_ITEMS: readonly CatalogItem[] = [
     os: ALL,
     needsAccount: null,
     origin: "startite",
-    source: "https://github.com/kerneldottoday/claude-starter-kit/blob/main/1-setup/1-IMPORT-FROM-CHATGPT.md",
+    source: "https://github.com/kerneldottoday/startite/blob/main/1-setup/1-IMPORT-FROM-CHATGPT.md",
     verifiedAt: DEC,
     setup: [
       {

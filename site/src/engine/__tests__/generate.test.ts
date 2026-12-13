@@ -215,7 +215,7 @@ describe("buildPrompt", () => {
   });
 
   it("gives the Builder the questions skill and the Student the diagram skill, with the download of their system", () => {
-    const raw = "https://raw.githubusercontent.com/kerneldottoday/claude-starter-kit/main/5-skills";
+    const raw = "https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills";
     const mac = buildPrompt(profileFor("builder", "mac"), CATALOG, ARCHETYPES);
     const win = buildPrompt(profileFor("student", "windows"), CATALOG, ARCHETYPES);
     expect(mac).toContain(`: curl -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md ${raw}/grill-me/SKILL.md`);

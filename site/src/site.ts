@@ -1,5 +1,5 @@
 /** Site-wide constants. One place to change when the repo is renamed to kerneldottoday/startite. */
-export const REPO_URL = "https://github.com/kerneldottoday/claude-starter-kit";
+export const REPO_URL = "https://github.com/kerneldottoday/startite";
 export const HANDBOOK_URL = `${REPO_URL}/tree/main/guide`;
 export const SUGGEST_URL = `${REPO_URL}/issues/new?template=idea.yml`;
 export const KERNEL_URL = "https://kernel.today";

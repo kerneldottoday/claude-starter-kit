@@ -4,6 +4,8 @@
 > Pick what you want Claude to do and get one prompt that sets up Claude Code for you, on Mac, Windows or Linux.
 > Free, no account, no tracking. The site's code is in [`site/`](site/): read it before you paste anything.
 
+[![Startite: pick what you want, then get one prompt that sets up Claude Code for you](docs/demo.gif)](https://startite.pages.dev)
+
 The rest of this page is the kit that goes with the handbook.
 
 Everything you need to copy-paste while reading the **Handbook for New Claude Users**.
