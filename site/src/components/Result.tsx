@@ -74,25 +74,29 @@ export function Result({ profile, prompt, summary, device, shareUrl }: ResultPro
 
       <Install steps={steps} shell={shell} title={INSTALL_TITLE[profile.situation]} />
 
+      <article className={styles.part}>
+        <h3 className={styles.partTitle}>
+          <span className="step-num">B</span>Paste this into Claude
+        </h3>
+        <p>
+          Claude is open in your Claude folder (step A): the top of Claude shows a folder ending with Claude. Paste this first, before
+          anything else, press Enter, and follow along.
+        </p>
+        <CopyBlock label="Claude Code" text={prompt} tall />
+      </article>
+
       {updating ? null : (
         <article className={styles.part}>
           <h3 className={styles.partTitle}>
-            <span className="step-num">B</span>Optional: bring your ChatGPT memory
+            <span className="step-num">C</span>Optional: when Claude asks for your profile
           </h3>
           <p>
-            Paste this into ChatGPT (or Gemini). Read the answer, delete anything private, and keep it: Claude will ask for it.
+            While Claude builds your folder, paste this into ChatGPT (or Gemini). Read the answer, delete anything private, and keep it in
+            a note. Don&apos;t paste it into Claude yet: after a few minutes, Claude asks for your profile. Paste it then.
           </p>
           <CopyBlock label="ChatGPT or Gemini" text={MEMORY_IMPORT_PROMPT} />
         </article>
       )}
-
-      <article className={styles.part}>
-        <h3 className={styles.partTitle}>
-          <span className="step-num">{updating ? "B" : "C"}</span>Paste this into Claude
-        </h3>
-        <p>Claude is open in your Claude folder (step A). Paste everything, press Enter, and follow along.</p>
-        <CopyBlock label="Claude Code" text={prompt} tall />
-      </article>
 
       <article className={styles.part}>
         <h3 className={styles.partTitle}>What Claude will do</h3>

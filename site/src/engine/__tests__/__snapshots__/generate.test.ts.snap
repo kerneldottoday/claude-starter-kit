@@ -5,6 +5,9 @@ exports[`buildPrompt > analyst on mac is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
+
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
@@ -84,7 +87,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -121,6 +124,9 @@ exports[`buildPrompt > analyst on windows is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
+
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
@@ -200,7 +206,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -236,6 +242,9 @@ exports[`buildPrompt > automator on mac is deterministic and complete 1`] = `
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -314,7 +323,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -347,6 +356,9 @@ exports[`buildPrompt > automator on windows is deterministic and complete 1`] = 
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -425,7 +437,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -458,6 +470,9 @@ exports[`buildPrompt > builder on mac is deterministic and complete 1`] = `
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -537,7 +552,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -577,6 +592,9 @@ exports[`buildPrompt > builder on windows is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
+
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
@@ -655,7 +673,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -692,6 +710,9 @@ exports[`buildPrompt > creator on mac is deterministic and complete 1`] = `
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -770,7 +791,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -804,6 +825,9 @@ exports[`buildPrompt > creator on windows is deterministic and complete 1`] = `
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -882,7 +906,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -916,6 +940,9 @@ exports[`buildPrompt > marketer on mac is deterministic and complete 1`] = `
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -996,7 +1023,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -1038,6 +1065,9 @@ exports[`buildPrompt > marketer on windows is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
+
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
@@ -1117,7 +1147,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -1158,6 +1188,9 @@ exports[`buildPrompt > organizer on mac is deterministic and complete 1`] = `
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -1237,7 +1270,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -1271,6 +1304,9 @@ exports[`buildPrompt > organizer on windows is deterministic and complete 1`] = 
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -1350,7 +1386,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -1384,6 +1420,9 @@ exports[`buildPrompt > student on mac is deterministic and complete 1`] = `
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -1465,7 +1504,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -1510,6 +1549,9 @@ exports[`buildPrompt > student on windows is deterministic and complete 1`] = `
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
 
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
+
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
@@ -1590,7 +1632,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -1634,6 +1676,9 @@ exports[`buildPrompt > writer on mac is deterministic and complete 1`] = `
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -1712,7 +1757,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:
@@ -1744,6 +1789,9 @@ exports[`buildPrompt > writer on windows is deterministic and complete 1`] = `
 "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.
 Talk to me in English. Before each step, tell me in one line what you're about to do.
 Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.
+
+FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
+If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
 STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
 
@@ -1822,7 +1870,7 @@ Status bar gone (the line under the box where you type)? Paste this whole line i
 
 STEP 2 — Get to know me:
 - Bring your ChatGPT memory: Move what ChatGPT or Gemini knows about you, so you don't start from zero.
-   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.
+   - Ask me to do this in Claude, then wait until I say "done": Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.
 - Then 2 rounds of 3 short questions, numbered, each with a suggested answer in brackets so I can just say "ok". Don't ask what CLAUDE.md or memory/me.md already says. Then update memory/me.md.
 
 STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:

@@ -1,6 +1,6 @@
 import { missionsFor } from "./archetypes";
 import { buildClaudeMd, LANGUAGE_NAMES } from "./claudeMd";
-import { returnCommand } from "./install";
+import { returnCommand, startCommand } from "./install";
 import { normalizePicks } from "./selection";
 import { buildStartHere } from "./startHere";
 import { modeLines, toolBlocks } from "./promptParts";
@@ -21,6 +21,17 @@ function startHereIntro(profile: Profile): string {
     : `Write START-HERE.txt with this content, translated into ${LANGUAGE_NAMES[profile.language]}. Keep the commands, the whole /statusline line and the words save, RESUME, /clear and CHECKUP as they are:`;
 }
 
+/**
+ * Field test 13/12: Claude was started in the whole user folder (claude typed alone), and a ChatGPT
+ * profile pasted before the prompt went into Claude Code's automatic memory. Both are caught here.
+ */
+function placeLines(profile: Profile): readonly string[] {
+  return [
+    `FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste ${startCommand(profile.os)} and paste this prompt again. Create nothing before that.`,
+    "If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.",
+    "",
+  ];
+}
 
 /**
  * The single prompt pasted into Claude Code. Same profile = same text.
@@ -40,6 +51,7 @@ export function buildPrompt(profile: Profile, catalog: readonly CatalogItem[], a
     `Talk to me in ${LANGUAGE_NAMES[profile.language]}. Before each step, tell me in one line what you're about to do.`,
     "Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.",
     "",
+    ...placeLines(profile),
     ...modeLines(profile),
     "STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:",
     ...structureLines(profile),

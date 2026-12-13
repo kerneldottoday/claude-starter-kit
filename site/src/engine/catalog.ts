@@ -92,7 +92,7 @@ const BASE_ITEMS: readonly CatalogItem[] = [
         by: "you",
         where: "claude",
         action:
-          'Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". Claude cleans it up and saves it as memory/me.md.',
+          'Paste the profile you got from ChatGPT or Gemini with the Startite "memory" prompt, or say "skip". If you already pasted it earlier in this chat, Claude uses that one. Claude cleans it up and saves it as memory/me.md.',
       },
     ],
     summary: "Asks for your ChatGPT memory (or you skip it)",

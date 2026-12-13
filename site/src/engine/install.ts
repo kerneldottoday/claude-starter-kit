@@ -5,7 +5,10 @@ import type { InstallStep, Os, Situation } from "./types";
  * /troubleshoot-install and /terminal-guide on 12/12/2026.
  */
 const INSTALLED = 'The words "Claude Code successfully installed!"';
-const WELCOME = "The Claude Code welcome screen: its version and your folder at the top, and a line where you type.";
+const WELCOME =
+  "The Claude Code welcome screen: its version at the top, then your folder, which must end with Claude (~/Claude), and a line where you type. A notice about MCP servers or a new model can show too: ignore it for now.";
+/** Field test 13/12: a person typed claude alone and Claude started in the whole user folder. */
+const EXACT_LINE = "Paste this exact line, not just claude: it makes your Claude folder and opens Claude inside it.";
 const SILENT = "No message at all: that's normal.";
 const WAIT = "Nothing moves while it downloads: leave the window open and wait.";
 const LOGIN =
@@ -90,7 +93,7 @@ function unix(os: "mac" | "linux"): readonly InstallStep[] {
     {
       title: "Start Claude in its own folder",
       command: UNIX_START,
-      note: `${PASTE[os]} ${LOGIN}`,
+      note: `${EXACT_LINE} ${PASTE[os]} ${LOGIN}`,
       expect: WELCOME,
       optional: false,
     },
@@ -128,7 +131,7 @@ function windows(needsGit: boolean): readonly InstallStep[] {
     {
       title: "Start Claude in its own folder",
       command: WIN_START,
-      note: `Close PowerShell and open it again first, then paste the line. ${LOGIN}`,
+      note: `Close PowerShell and open it again first. ${EXACT_LINE} ${LOGIN}`,
       expect: WELCOME,
       optional: false,
     },
@@ -149,8 +152,8 @@ function updateStep(os: Os): InstallStep {
 function startStep(os: Os): InstallStep {
   return {
     title: "Start Claude in its own folder",
-    command: os === "windows" ? WIN_START : UNIX_START,
-    note: `${PASTE[os]} ${LOGIN_AGAIN}`,
+    command: startCommand(os),
+    note: `${EXACT_LINE} ${PASTE[os]} ${LOGIN_AGAIN}`,
     expect: WELCOME,
     optional: false,
   };
@@ -175,6 +178,11 @@ export function installSteps(os: Os, needsGit = false, situation: Situation = "f
   const git = os === "windows" && needsGit ? [gitStep(true)] : [];
   const last = situation === "installed" ? startStep(os) : backStep(os);
   return [OPEN[os], ...git, updateStep(os), last];
+}
+
+/** The first-day line: makes the Claude folder and opens Claude inside it. */
+export function startCommand(os: Os): string {
+  return os === "windows" ? WIN_START : UNIX_START;
 }
 
 /** The one line that brings the person back to Claude, in their Claude folder, another day. */
