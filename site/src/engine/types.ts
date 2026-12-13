@@ -47,6 +47,8 @@ export interface CatalogItem {
   readonly origin: Origin;
   /** Who makes it, when it is not Anthropic or Startite: "Notion", "Corey Haines". */
   readonly by?: string;
+  /** A community tool's GitHub repository: the card links to it with the GitHub mark. */
+  readonly repo?: string;
   readonly source: string;
   /** ISO date of the last manual check against the official docs. null = not verified yet. */
   readonly verifiedAt: string | null;

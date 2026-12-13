@@ -136,6 +136,7 @@ export const SKILL_ITEMS: readonly CatalogItem[] = [
     needsAccount: null,
     origin: "community",
     by: "Corey Haines",
+    repo: "https://github.com/coreyhaines31/marketingskills",
     source: "https://github.com/coreyhaines31/marketingskills",
     verifiedAt: CHECKED,
     setup: [{ by: "claude", run: "claude plugin install marketing-skills --marketplace coreyhaines31/marketingskills" }],
@@ -155,6 +156,7 @@ export const SKILL_ITEMS: readonly CatalogItem[] = [
     needsAccount: null,
     origin: "community",
     by: "Karim Shoair",
+    repo: "https://github.com/D4Vinci/Scrapling",
     source: "https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html",
     verifiedAt: CHECKED,
     setup: [
@@ -187,6 +189,7 @@ export const SKILL_ITEMS: readonly CatalogItem[] = [
     needsAccount: null,
     origin: "community",
     by: "Aiden Bai",
+    repo: "https://github.com/aidenybai/react-grab",
     source: "https://github.com/aidenybai/react-grab",
     verifiedAt: "2026-12-13",
     setup: [

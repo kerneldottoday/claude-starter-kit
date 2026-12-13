@@ -28,6 +28,7 @@ function itemSchema(categoryIds: readonly string[]) {
     needsAccount: z.string().min(1).nullable(),
     origin: z.enum(["anthropic", "startite", "maker", "community"]),
     by: z.string().min(1).max(40).optional(),
+    repo: z.string().regex(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/).optional(),
     source: z.string().url(),
     verifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
     setup: z.array(stepSchema),
@@ -49,6 +50,7 @@ function checkOrigin(item: CatalogItem): void {
   if (named !== (item.by !== undefined)) throw new Error(`${item.id}: "by" goes with a maker or community tool, and only with one`);
   if ((item.origin === "community") !== (item.category === "community")) throw new Error(`${item.id}: community tools live in the community category, and only there`);
   if (item.origin === "community" && item.locked) throw new Error(`${item.id}: a community tool is never locked`);
+  if ((item.origin === "community") !== (item.repo !== undefined)) throw new Error(`${item.id}: a community tool links to its GitHub repository, and only one does`);
 }
 
 function checkPack(item: CatalogItem, packs: readonly Pack[]): void {

@@ -2,6 +2,7 @@ import { ARCHETYPES, chosenArchetypes, MAX_ARCHETYPES } from "@/engine/archetype
 import { CATALOG, CATEGORIES, DIRECTORY_URL } from "@/engine/catalog";
 import { OS_NAME } from "@/engine/install";
 import { makerColor } from "@/engine/makerColors";
+import { GithubMark } from "./GithubMark";
 import type { ArchetypeId, CatalogItem, Os } from "@/engine/types";
 import styles from "./Configurator.module.css";
 
@@ -109,7 +110,13 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
                     <span className={styles.toolBlurb}>{item.blurb}</span>
                     <span className={styles.toolMeta}>
                       <span className={item.origin === "community" ? styles.originCommunity : styles.origin}>
-                        <MakerDot color={makerColor(item)} />
+                        {item.repo ? (
+                          <a className={styles.repoMark} href={item.repo} aria-label={`${item.by} on GitHub`}>
+                            <GithubMark size={12} />
+                          </a>
+                        ) : (
+                          <MakerDot color={makerColor(item)} />
+                        )}
                         {originLabel(item)}
                       </span>
                       {item.needsAccount ? `${item.needsAccount} · ` : ""}
