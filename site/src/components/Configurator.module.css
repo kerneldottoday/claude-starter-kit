@@ -307,9 +307,31 @@
   white-space: nowrap;
 }
 
+/* Community = no company behind it: dashed frame and a hollow ring, never a brand colour (pink is Startite's). */
 .originCommunity {
-  color: var(--accent-ink);
-  border-color: var(--accent-ink);
+  color: var(--muted);
+  border-style: dashed;
+}
+
+/* The maker's colour (makerColors.ts): a dot before "By …". Colour only, never a logo. */
+.makerDot,
+.makerRing {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+
+.makerRing {
+  border: 1.5px solid var(--muted);
+}
+
+@media (forced-colors: active) {
+  .makerDot {
+    forced-color-adjust: none;
+  }
 }
 
 /* The community shelf says what it is before its first tool. */

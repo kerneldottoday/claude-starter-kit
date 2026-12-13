@@ -1,6 +1,7 @@
 import { ARCHETYPES, chosenArchetypes, MAX_ARCHETYPES } from "@/engine/archetypes";
 import { CATALOG, CATEGORIES, DIRECTORY_URL } from "@/engine/catalog";
 import { OS_NAME } from "@/engine/install";
+import { makerColor } from "@/engine/makerColors";
 import type { ArchetypeId, CatalogItem, Os } from "@/engine/types";
 import styles from "./Configurator.module.css";
 
@@ -23,6 +24,15 @@ function originLabel(item: CatalogItem): string {
   if (item.origin === "anthropic") return "By Anthropic";
   if (item.origin === "startite") return "By Startite";
   return item.origin === "maker" ? `By ${item.by}` : `Community · ${item.by}`;
+}
+
+/** The maker's colour as a small dot; a hollow ring for a community tool. Decoration only: the words say who makes it. */
+function MakerDot({ color }: { readonly color: string | null }) {
+  return color === null ? (
+    <span className={styles.makerRing} aria-hidden="true" />
+  ) : (
+    <span className={styles.makerDot} style={{ backgroundColor: color }} aria-hidden="true" />
+  );
 }
 
 export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: ToolPickerProps) {
@@ -98,7 +108,10 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
                     </span>
                     <span className={styles.toolBlurb}>{item.blurb}</span>
                     <span className={styles.toolMeta}>
-                      <span className={item.origin === "community" ? styles.originCommunity : styles.origin}>{originLabel(item)}</span>
+                      <span className={item.origin === "community" ? styles.originCommunity : styles.origin}>
+                        <MakerDot color={makerColor(item)} />
+                        {originLabel(item)}
+                      </span>
                       {item.needsAccount ? `${item.needsAccount} · ` : ""}
                       <a href={item.source}>{shortDate(item.verifiedAt)}</a>
                     </span>
