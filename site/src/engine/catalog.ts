@@ -24,9 +24,13 @@ export const CATEGORIES: readonly Category[] = [
   { id: "community", title: "Community picks" },
 ];
 
-/** The sentence typed after /statusline (tested in the handbook, 05/11/2026). */
+/**
+ * The sentence typed after /statusline. One line for the site and the kit (2-status-bar/STATUS-BAR.md): a test keeps them equal.
+ * Rewritten on 13/12/2026: since Claude Code 2.1.336, used_percentage counts against the auto-compact window (near 400k by default),
+ * so the tokens are read as they are and the percentage is shown next to them. Script generated and run on Windows that day.
+ */
 export const STATUSLINE_REQUEST =
-  'Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then tokens used / context window size, like 120k/1M; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h; finally "save" then tokens used divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.';
+  'Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.';
 
 /** The fallback line, kept at the bottom of START-HERE.txt: Claude sets the bar up itself, this is for the day it is gone. */
 export const STATUSLINE_COMMAND = `/statusline ${STATUSLINE_REQUEST}`;

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { CONTACT_EMAIL } from "../../site";
 import { STATUSLINE_COMMAND } from "../catalog";
 import { returnCommand } from "../install";
@@ -30,5 +32,17 @@ describe("buildStartHere", () => {
     }
     expect(STATUSLINE_COMMAND).toMatch(/^\/statusline Show one line/);
     expect(STATUSLINE_COMMAND).toContain("do not install anything");
+  });
+
+  it("is the same line as the one in the kit, so the two never drift apart", () => {
+    const kit = readFileSync(resolve(process.cwd(), "..", "2-status-bar", "STATUS-BAR.md"), "utf8");
+    expect(kit.split(/\r?\n/)).toContain(STATUSLINE_COMMAND);
+  });
+
+  it("reads the tokens as they are and shows the percentage next to them, never a size worked out from it", () => {
+    expect(STATUSLINE_COMMAND).toContain("context_window.total_input_tokens, read as it is, never worked out from a percentage");
+    expect(STATUSLINE_COMMAND).toContain("context_window.used_percentage with a % sign");
+    expect(STATUSLINE_COMMAND).not.toMatch(/120k\/1M|context window size/);
+    expect(STATUSLINE_COMMAND).toContain('"Δ"');
   });
 });
