@@ -175,4 +175,30 @@ export const SKILL_ITEMS: readonly CatalogItem[] = [
     outside: "two programs (uv and Scrapling) and their own web browsers, in my user folder",
     note: "This is the heaviest tool on the list: it downloads a Python and several browsers, which can take a few minutes. Say so before starting. If a command is not found right after its install, call it by its full path in the .local/bin folder of my home folder. If a step fails, stop and tell me instead of trying another way to install it.",
   },
+  {
+    // Checked 13/12/2026: README (manual install, dev only), npm 0.2.0 MIT, dist/index.global.js
+    // (version ping to react-grab.com/api/version, react-grab.com/open-file fallback, Geist from Google Fonts).
+    id: "react-grab",
+    name: "Point at it (React Grab)",
+    blurb: "On your own website, point at any part and paste it to Claude to change it",
+    category: "community",
+    kind: "extension",
+    os: ALL,
+    needsAccount: null,
+    origin: "community",
+    by: "Aiden Bai",
+    source: "https://github.com/aidenybai/react-grab",
+    verifiedAt: "2026-12-13",
+    setup: [
+      {
+        by: "you",
+        where: "screen",
+        action:
+          "Nothing to install today: Claude adds it to your first React or Next.js website, the day you build one. Then, in the preview of your site, hover a part of the page, press Ctrl+C (Cmd+C on a Mac) and paste it into Claude.",
+      },
+    ],
+    summary: "Notes React Grab for your first website: you point at what to change",
+    forClaude:
+      "React Grab (community, by Aiden Bai, MIT): the first time we build a React or Next.js site, offer to add it, then do it only after my yes, in that project only and in development only. Install the exact version, without its install scripts: npm i -D react-grab@0.2.0 --save-exact --ignore-scripts. Load it with its ping turned off (option telemetry: false), and never from a CDN; never use npx grab init (it sends an install report). Tell me before: it loads a font from Google, and if opening a file in my editor fails it can open react-grab.com with that file's path. When I paste what I copied with it, change exactly that element, in the file and line it names.",
+  },
 ];

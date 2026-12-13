@@ -29,6 +29,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     name: "The Builder",
     tagline: "You want to make websites and small apps.",
     picks: ["github", "vercel", "web-research", "grill-me"],
+    suggests: ["react-grab"],
     missions: [
       "My first website, online with a real link",
       "A small app that solves one of my daily problems",

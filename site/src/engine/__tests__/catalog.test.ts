@@ -11,8 +11,8 @@ describe("catalog data", () => {
     expect(() => validateCatalog(CATALOG, CATEGORIES)).not.toThrow();
   });
 
-  it("stays small: 36 entries max", () => {
-    expect(CATALOG.length).toBeLessThanOrEqual(36);
+  it("stays small: 37 entries max", () => {
+    expect(CATALOG.length).toBeLessThanOrEqual(37);
   });
 
   it("never needs an API key", () => {
@@ -64,7 +64,7 @@ describe("catalog data", () => {
 
   it("keeps community tools on their own shelf, out of every profile", () => {
     const community = CATALOG.filter((i) => i.origin === "community");
-    expect(community.map((i) => i.id)).toEqual(["marketing", "scrapling"]);
+    expect(community.map((i) => i.id)).toEqual(["marketing", "scrapling", "react-grab"]);
     for (const item of community) {
       expect(item.category, item.id).toBe("community");
       expect(item.locked, item.id).toBeUndefined();
