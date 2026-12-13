@@ -48,7 +48,7 @@ export function buildPrompt(profile: Profile, catalog: readonly CatalogItem[], a
   const missions = missionsFor(profile.archetypes, archetypes).map((m, n) => `  ${n + 1}. ${m}`);
   return [
     "Hi Claude. I'm a beginner and I set this up with Startite. Please build my personal workspace in the current folder, step by step.",
-    `Talk to me in ${LANGUAGE_NAMES[profile.language]}. Before each step, tell me in one line what you're about to do.`,
+    `Talk to me in ${LANGUAGE_NAMES[profile.language]}. Before each step, tell me in one line what you're about to do. When you run a command, tell me in one plain line what it does, and don't show me the command itself unless I ask.`,
     "Follow these steps exactly, don't improvise. If a step fails, explain it simply and suggest a fix.",
     "",
     ...placeLines(profile),

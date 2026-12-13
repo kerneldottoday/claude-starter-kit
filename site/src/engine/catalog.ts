@@ -188,7 +188,7 @@ const BASE_ITEMS: readonly CatalogItem[] = [
     setup: [{ by: "claude", run: "claude plugin install document-skills --marketplace anthropics/skills" }],
     forClaude: "I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.",
     outside: "a plugin kept in Claude Code's own folder",
-    note: "Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins. " + GIT_HELP,
+    note: "Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. " + GIT_HELP,
     needsGit: true,
   },
   {

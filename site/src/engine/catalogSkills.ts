@@ -23,7 +23,7 @@ export const GIT_HELP =
   "If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.";
 
 export const PLUGIN_FOLDER = "a plugin kept in Claude Code's own folder";
-export const RELOAD = "After an install the skills load on their own; if they don't show up, ask me to type /reload-plugins.";
+export const RELOAD = "After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it.";
 
 export const PACKS: readonly Pack[] = [
   {

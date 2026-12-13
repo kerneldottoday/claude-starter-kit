@@ -27,7 +27,7 @@ export function buildUpdatePrompt(profile: Profile, catalog: readonly CatalogIte
   const back = returnCommand(profile.os);
   return [
     "Hi Claude. I set up this folder with Startite a while ago and I'm coming back after a break. Please bring it up to date, step by step, without losing anything.",
-    `Talk to me in ${LANGUAGE_NAMES[profile.language]}. Before each step, tell me in one line what you're about to do.`,
+    `Talk to me in ${LANGUAGE_NAMES[profile.language]}. Before each step, tell me in one line what you're about to do. When you run a command, tell me in one plain line what it does, and don't show me the command itself unless I ask.`,
     "Follow these steps exactly, don't improvise. Never delete or overwrite one of my files: when something should change, show me the change and ask me first. If a step fails, explain it simply and suggest a fix.",
     "",
     ...modeLines(profile),
