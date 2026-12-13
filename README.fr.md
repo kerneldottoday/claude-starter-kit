@@ -6,6 +6,10 @@
 
 [![Startite : choisissez ce que Claude doit faire, puis recevez un seul prompt qui installe Claude Code pour vous](docs/demo.gif)](https://startite.pages.dev)
 
+**Ce qui se passe après le collage :** une vraie session de Claude Code sous Windows, accélérée. Claude vérifie le dossier, construit l'espace de travail, lit le profil apporté de ChatGPT, pose quelques questions avec une réponse prête pour chacune, écrit la feuille de route, fait le premier save et allume la barre d'état.
+
+![Une vraie session de Claude Code, accélérée : Claude construit l'espace d'un débutant à partir du prompt Startite](docs/setup.gif)
+
 La suite de cette page est le kit qui accompagne le livre.
 
 Tout ce qu'il faut copier-coller en lisant le **Handbook for New Claude Users**.

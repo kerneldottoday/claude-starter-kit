@@ -6,6 +6,10 @@
 
 [![Startite: pick what you want, then get one prompt that sets up Claude Code for you](docs/demo.gif)](https://startite.pages.dev)
 
+**What happens after you paste:** a real Claude Code session on Windows, sped up. Claude checks the folder, builds the workspace, reads the profile you bring from ChatGPT, asks a few questions with an answer ready for each, writes your roadmap, does the first save and turns on the status bar.
+
+![A real Claude Code session, sped up: Claude builds a beginner's workspace from the Startite prompt](docs/setup.gif)
+
 The rest of this page is the kit that goes with the handbook.
 
 Everything you need to copy-paste while reading the **Handbook for New Claude Users**.
