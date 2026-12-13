@@ -143,3 +143,14 @@
     padding-block: 13px;
   }
 }
+
+/* "Stuck? Ask Claude" under each install step (HelpLink.tsx) */
+.askClaude {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.askClaude a {
+  font-weight: 600;
+}

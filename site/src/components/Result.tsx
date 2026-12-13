@@ -3,10 +3,11 @@ import type { Device } from "@/engine/device";
 import { installSteps, returnCommand, SHELL_NAME } from "@/engine/install";
 import { MEMORY_IMPORT_PROMPT } from "@/engine/memoryPrompt";
 import { needsGit } from "@/engine/selection";
-import type { InstallStep, Profile, Situation } from "@/engine/types";
+import type { InstallStep, Os, Profile, Situation } from "@/engine/types";
 import { CONTACT_EMAIL, OFFICIAL } from "@/site";
 import { SendLink } from "./BeforeStart";
 import { CopyBlock } from "./CopyBlock";
+import { HelpLink } from "./HelpLink";
 import styles from "./Configurator.module.css";
 import extras from "./Extras.module.css";
 
@@ -22,6 +23,7 @@ interface InstallProps {
   readonly steps: readonly InstallStep[];
   readonly shell: string;
   readonly title: string;
+  readonly os: Os;
 }
 
 const INSTALL_TITLE: Readonly<Record<Situation, string>> = {
@@ -30,7 +32,7 @@ const INSTALL_TITLE: Readonly<Record<Situation, string>> = {
   update: "Update Claude Code, then open your Claude folder",
 };
 
-function Install({ steps, shell, title }: InstallProps) {
+function Install({ steps, shell, title, os }: InstallProps) {
   return (
     <article className={styles.part}>
       <h3 className={styles.partTitle}>
@@ -48,6 +50,7 @@ function Install({ steps, shell, title }: InstallProps) {
               <span>You should see</span>
               {s.expect}
             </p>
+            <HelpLink os={os} step={s} />
           </li>
         ))}
       </ol>
@@ -72,7 +75,7 @@ export function Result({ profile, prompt, summary, device, shareUrl }: ResultPro
         </article>
       ) : null}
 
-      <Install steps={steps} shell={shell} title={INSTALL_TITLE[profile.situation]} />
+      <Install steps={steps} shell={shell} title={INSTALL_TITLE[profile.situation]} os={profile.os} />
 
       <article className={styles.part}>
         <h3 className={styles.partTitle}>
