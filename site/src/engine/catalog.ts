@@ -7,7 +7,7 @@ export { DIRECTORY_URL } from "./catalogDirectory";
 export { PACKS } from "./catalogSkills";
 
 /**
- * The Startite catalog: 37 entries max, never an API key. Every entry says who makes it (origin).
+ * The Startite catalog: 38 entries max, never an API key. Every entry says who makes it (origin).
  * Community tools sit in their own category, are never ticked for the person and never part of a profile.
  * verifiedAt = date of the last manual check against the official docs (null = not verified yet).
  */
@@ -190,6 +190,34 @@ const BASE_ITEMS: readonly CatalogItem[] = [
     outside: "a plugin kept in Claude Code's own folder",
     note: "Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. " + GIT_HELP,
     needsGit: true,
+  },
+  {
+    // Checked 13/12/2026: README (Python 3.10+, CLI "markitdown file -o file.md", plugins off unless -p,
+    // -d and --use-cu send the file to paid Azure services), PyPI markitdown 0.1.10, MIT. Ran 0.1.10 on Windows:
+    // a 33-page PDF came out as clean text (font warnings on the way are harmless).
+    id: "markitdown",
+    name: "Any file to text (MarkItDown)",
+    blurb: "Turns PDF, Word, Excel and PowerPoint files into clean text that Claude reads well",
+    category: "write",
+    kind: "cli",
+    os: ALL,
+    needsAccount: null,
+    origin: "maker",
+    by: "Microsoft",
+    source: "https://github.com/microsoft/markitdown",
+    verifiedAt: "2026-12-13",
+    setup: [
+      { by: "claude", run: "curl -LsSf https://astral.sh/uv/install.sh | sh", os: "mac" },
+      { by: "claude", run: "curl -LsSf https://astral.sh/uv/install.sh | sh", os: "linux" },
+      { by: "claude", run: 'powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"', os: "windows" },
+      { by: "claude", run: 'uv tool install "markitdown[all]==0.1.10"' },
+      { by: "claude", run: "markitdown --version" },
+    ],
+    summary: "Claude reads your PDFs and office files as clean text",
+    forClaude:
+      "MarkItDown (by Microsoft) is set up. When I give you a PDF, Word, Excel or PowerPoint file to read, summarize or compare, first turn it into text with markitdown \"<file>\" -o \"inbox/<name>.md\", then read that text. Only for files on my computer. Never use its -d, --use-cu or -p options (they send my file to paid online services or run add-ons). Warnings about fonts during a PDF conversion are normal.",
+    outside: "two programs (uv and MarkItDown), in my user folder",
+    note: "If uv is already there (Scrapling uses it too), skip its install. If a command is not found right after its install, call it by its full path in the .local/bin folder of my home folder. If a step fails, stop and tell me instead of trying another way to install it.",
   },
   {
     id: "gmail",
