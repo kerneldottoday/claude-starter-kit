@@ -359,17 +359,17 @@
 <section class="page">
   <h1>The Status Bar</h1>
   <p>Pilots don't guess their fuel level. Neither should you. A <strong>status bar</strong> is one line at the bottom of Claude Code that shows how full the tape is and how much allowance you have left. It costs nothing. Here's Yankel's, the one you'll copy:</p>
-  <pre class="ascii"><span class="w">Opus 5.5 medium</span><span class="g"> │ </span><span class="b">ctx 120k/1M</span><span class="g"> │ </span><span class="y">5h 99% 4h33</span><span class="g"> │ </span><span class="o">7d 100% 6d19h Δ-2%</span><span class="g"> │ </span><span class="p">save 30%</span>
-<span class="g">└──────┬──────┘   └────┬────┘   └────┬────┘   └────────┬───────┘   └───┬──┘</span>
-<span class="g">   the brain       the tape      5h refill         your week     time to save?</span></pre>
+  <pre class="ascii"><span class="w">Opus 5.5 medium</span><span class="g"> │ </span><span class="b">ctx 120k 30%</span><span class="g"> │ </span><span class="y">5h 99% 4h33</span><span class="g"> │ </span><span class="o">7d 100% 6d19h Δ-2%</span><span class="g"> │ </span><span class="p">save 60%</span>
+<span class="g">└──────┬──────┘   └────┬─────┘   └────┬────┘   └────────┬───────┘   └───┬──┘</span>
+<span class="g">   the brain       the tape       5h refill         your week     time to save?</span></pre>
   <table>
     <tr><td><code>Opus 5.5 medium</code></td><td>The model, and how hard it's thinking (effort)</td></tr>
     <tr><td><code>📁 Claude main</code></td><td>Your folder (and the git branch, if any)</td></tr>
-    <tr><td><code>ctx 120k/1M</code></td><td>The tape: 120,000 tokens used out of 1,000,000</td></tr>
+    <tr><td><code>ctx 120k 30%</code></td><td>The tape: 120,000 tokens, 30% of the way to the point where Claude Code shortens it by itself</td></tr>
     <tr><td><code>5h 99% 4h33</code></td><td>5-hour allowance: 99% left, refills in 4h33</td></tr>
     <tr><td><code>7d 100% 6d19h</code></td><td>Weekly allowance: 100% left, resets in 6 days 19 h</td></tr>
     <tr><td><code>Δ-2%</code></td><td>Your pace. Negative = spending slower than the week passes. Good.</td></tr>
-    <tr><td><code>save 30%</code></td><td>How close you are to "time to save". 100% = now.</td></tr>
+    <tr><td><code>save 60%</code></td><td>How close you are to "time to save". 100% = now.</td></tr>
   </table>
   <p><strong>Install it:</strong> copy the one-liner from <code>2-status-bar/STATUS-BAR.md</code> in the Kit and paste it in Claude Code. It starts with <code>/statusline</code> and describes the bar in plain English; Claude builds it with what's already on your computer, nothing to install. It asks before touching its settings file: say yes.</p>
 

@@ -22,6 +22,7 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 - Licenses: CC BY 4.0 for the handbook and prompts, MIT for the build scripts. Photos keep the Unsplash License.
 
 ### Fixed
+- **Handbook, Part 5**: the status bar example and its table now show `ctx 120k 30%` and `save 60%`, like the bar the kit's line builds today. The three PDFs are rebuilt.
 - **Status bar line, kit and site**: the kit's line worked the tokens out from a percentage that, since Claude Code 2.1.336, counts against the auto-compact window (near 400k), not the whole window: it showed about 2.5 times too many tokens and turned "save" red far too early. The line now reads the tokens as they are and shows `ctx 120k 30%`: 30% of the way to the point where Claude Code shortens the conversation by itself. The site and the kit share one line (a test keeps them equal), with the weekly pace "Δ" on both.
 - **Site, Gmail, Google Calendar and Google Drive are made by Google**: the page said "By Anthropic". Claude's own directory says "Made by Google"; the labels now say so.
 - **Site, the status bar no longer needs a trip back to the page**: Claude sets it up itself during the prompt (it writes and tests the script; you say yes when Claude Code asks to change a file in its own folder). It never replaces a status bar already there. The fourth block of the result ("Later: your status bar line") is gone; the line that rebuilds the bar is kept at the bottom of START-HERE.txt.
