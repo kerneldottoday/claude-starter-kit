@@ -621,9 +621,16 @@
 }
 
 /* A community tool lives on GitHub: the GitHub mark, white and unchanged, links to its repository (github.com/logos). */
-.repoMark {
+.toolMeta a.repoMark,
+a.repoMark {
   display: inline-flex;
   margin-right: 6px;
   color: #fff;
   vertical-align: -1px;
+}
+
+/* The mark keeps its colour on hover too: only the outline shows the focus. */
+.toolMeta a.repoMark:hover {
+  color: #fff;
+  opacity: 0.8;
 }
