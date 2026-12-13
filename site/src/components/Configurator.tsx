@@ -8,6 +8,7 @@ import { BeforeStart } from "./BeforeStart";
 import { ToolPicker } from "./ToolPicker";
 import { Result } from "./Result";
 import { QuizDialog } from "./QuizDialog";
+import { scrollToElement } from "./scroll";
 import { SectionHead } from "./SectionHead";
 import { useConfigurator } from "./useConfigurator";
 import styles from "./Configurator.module.css";
@@ -84,7 +85,7 @@ export function Configurator() {
         onDone={(answers) => {
           c.applyQuiz(answers);
           setQuizOpen(false);
-          pickerRef.current?.scrollIntoView({ block: "start" });
+          if (pickerRef.current) scrollToElement(pickerRef.current);
         }}
       />
     </>

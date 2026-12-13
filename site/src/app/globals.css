@@ -240,3 +240,8 @@ pre {
     padding-block: 13px;
   }
 }
+
+/* The soft scroll (Lenis) runs: it does the smoothing itself, and a native smooth scroll (End, Home, find in page) would fight it. */
+html.lenis {
+  scroll-behavior: auto;
+}
