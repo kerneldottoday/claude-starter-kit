@@ -148,13 +148,14 @@ describe("buildPrompt", () => {
     expect(macOnly.length).toBeGreaterThan(0);
     const macPrompt = buildPrompt(profileFor("builder", "mac"), CATALOG, ARCHETYPES);
     const winPrompt = buildPrompt(profileFor("builder", "windows"), CATALOG, ARCHETYPES);
+    // ": " = a step of its own: the help about a missing git may name the same command in a sentence.
     for (const text of winOnly) {
-      expect(winPrompt).toContain(text);
-      expect(macPrompt).not.toContain(text);
+      expect(winPrompt).toContain(`: ${text}`);
+      expect(macPrompt).not.toContain(`: ${text}`);
     }
     for (const text of macOnly) {
-      expect(macPrompt).toContain(text);
-      expect(winPrompt).not.toContain(text);
+      expect(macPrompt).toContain(`: ${text}`);
+      expect(winPrompt).not.toContain(`: ${text}`);
     }
   });
 
@@ -221,7 +222,8 @@ describe("buildPrompt", () => {
     expect(mac).toContain(`: curl -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md ${raw}/grill-me/SKILL.md`);
     expect(mac).not.toContain("curl.exe");
     expect(win).toContain(`: curl.exe -fsSL --create-dirs -o .claude/skills/show-me/SKILL.md ${raw}/show-me/SKILL.md`);
-    expect(win.match(/SKILL\.md https/g)).toHaveLength(1);
+    expect(win).toContain(`-o .claude/skills/teach/SKILL.md ${raw}/teach/SKILL.md`);
+    expect(win.match(/SKILL\.md https/g)).toHaveLength(2);
     for (const prompt of [mac, win]) {
       expect(prompt).toMatch(/nothing changes outside this folder/);
       expect(prompt).not.toMatch(/Tell me first that this one changes something outside my Claude folder: undefined/);
@@ -254,7 +256,7 @@ describe("buildPrompt", () => {
 
   it("warns before every tool that changes something outside the Claude folder", () => {
     const prompt = buildPrompt(profileFor("builder", "windows"), CATALOG, ARCHETYPES);
-    expect(prompt.match(/changes something outside my Claude folder/g)?.length).toBe(3);
+    expect(prompt.match(/changes something outside my Claude folder/g)?.length).toBe(4);
     expect(prompt).not.toMatch(/don't touch anything outside this folder/);
   });
 

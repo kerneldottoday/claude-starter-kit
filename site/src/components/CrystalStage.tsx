@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MASCOT_DIZZY, MASCOT_LINES } from "@/engine/content";
+import { MASCOT_DIZZY, MASCOT_HELLO } from "@/engine/content";
 import { COLS, ROWS, STILL, render, type Mood } from "@/engine/crystal3d";
+import { nextTip, TIPS } from "@/engine/tips";
 import { burst, seeded, step, trail, type Spark } from "@/engine/sparks";
 import { onMotion, wantsStill, watchInView } from "./motion";
 import styles from "./CrystalStage.module.css";
@@ -15,7 +16,6 @@ const DIZZY_UNTIL = 3;
 const CLICK_SLOP = 6;
 const FRAME_MS = 30;
 const TYPE_SPEED = 32;
-const FIRST_LINE = MASCOT_LINES[0] ?? "";
 const STILL_FRAME = render(STILL);
 
 /** Everything that moves, kept outside React: the loop reads and writes it 30 times a second. */
@@ -32,7 +32,6 @@ interface Live {
   mood: Mood;
   happyUntil: number;
   sparks: readonly Spark[];
-  line: number;
   text: string;
   typed: number;
   drag: { x: number; moved: number } | null;
@@ -71,7 +70,7 @@ function advance(live: Live, dt: number): void {
 
 /**
  * The Startite mascot: a 3D crystal drawn in characters, in real time.
- * Its face follows the pointer; drag it to spin it, click it for sparks and a new line; spin it too fast and it gets dizzy.
+ * Its face follows the pointer; drag it to spin it, click it (or the button) for sparks and a tip; spin it too fast and it gets dizzy.
  * Runs only while on screen. With reduced motion, paused animations or no script it is a still drawing.
  */
 export function CrystalStage({ className }: { readonly className?: string | undefined }) {
@@ -81,7 +80,13 @@ export function CrystalStage({ className }: { readonly className?: string | unde
   const glow = useRef<HTMLPreElement>(null);
   const face = useRef<HTMLPreElement>(null);
   const caption = useRef<HTMLSpanElement>(null);
+  const rest = useRef<HTMLSpanElement>(null);
+  const tip = useRef(-1);
+  /** Set by the loop below: the button and a click on the crystal give the next tip the same way. */
+  const giveTip = useRef<() => void>(() => undefined);
   const [alive, setAlive] = useState(false);
+  /** The last tip, whole, for screen readers: the typed line is drawn letter by letter. */
+  const [spoken, setSpoken] = useState("");
 
   useEffect(() => {
     const el = stage.current;
@@ -89,7 +94,7 @@ export function CrystalStage({ className }: { readonly className?: string | unde
     const rand = seeded(Date.now());
     const live: Live = {
       yaw: STILL.yaw, pitch: STILL.pitch, spin: CRUISE, time: 0, lookX: 0, lookY: 0, aimX: 0, aimY: 0,
-      mood: "idle", happyUntil: 0, sparks: [], line: 0, text: FIRST_LINE, typed: 0, drag: null, lastTrail: { x: 0, y: 0 },
+      mood: "idle", happyUntil: 0, sparks: [], text: MASCOT_HELLO, typed: 0, drag: null, lastTrail: { x: 0, y: 0 },
     };
     let running = false;
     let raf = 0;
@@ -104,7 +109,26 @@ export function CrystalStage({ className }: { readonly className?: string | unde
       if (edges.current) edges.current.textContent = frame.edges;
       if (glow.current) glow.current.textContent = frame.glow;
       if (face.current) face.current.textContent = frame.face;
-      if (caption.current) caption.current.textContent = live.text.slice(0, Math.floor(live.typed));
+      paintLine();
+    };
+    /** The letters still to come keep their place, unseen: a long tip never moves the page while it is typed. */
+    const paintLine = () => {
+      const typed = Math.floor(live.typed);
+      if (caption.current) caption.current.textContent = live.text.slice(0, typed);
+      if (rest.current) rest.current.textContent = live.text.slice(typed);
+    };
+    giveTip.current = () => {
+      tip.current = nextTip(tip.current);
+      const text = TIPS[tip.current] ?? MASCOT_HELLO;
+      say(live, text);
+      setSpoken(text);
+      if (live.mood !== "dizzy") {
+        live.mood = "happy";
+        live.happyUntil = live.time + 1.3;
+      }
+      if (running) return;
+      live.typed = text.length;
+      paintLine();
     };
     const loop = (now: number) => {
       if (!running) return;
@@ -157,12 +181,7 @@ export function CrystalStage({ className }: { readonly className?: string | unde
       const at = locate(e);
       live.sparks = [...live.sparks, ...burst(at.col, at.row, rand)];
       live.spin += (live.spin < 0 ? -1 : 1) * 6;
-      if (live.mood !== "dizzy") {
-        live.mood = "happy";
-        live.happyUntil = live.time + 1.3;
-      }
-      live.line = (live.line + 1) % MASCOT_LINES.length;
-      say(live, MASCOT_LINES[live.line] ?? FIRST_LINE);
+      giveTip.current();
     };
     const onLeave = () => {
       live.aimX = 0;
@@ -214,10 +233,16 @@ export function CrystalStage({ className }: { readonly className?: string | unde
         <pre ref={face} className={styles.face} aria-hidden="true">{STILL_FRAME.face}</pre>
       </div>
       <p className={styles.caption} aria-hidden="true">
-        <span className={styles.prompt}>&gt;</span> <span ref={caption}>{FIRST_LINE}</span>
+        <span className={styles.prompt}>&gt;</span> <span ref={caption}>{MASCOT_HELLO}</span>
         <span className={styles.caret} />
+        <span ref={rest} className={styles.rest} />
       </p>
-      {alive ? <p className={`label ${styles.hint}`}>Drag to spin · click for sparks</p> : null}
+      <p className="visually-hidden" role="status">
+        {spoken}
+      </p>
+      <button type="button" className={styles.tipButton} onClick={() => giveTip.current()}>
+        {spoken ? "Another tip" : "Give me a tip"}
+      </button>
     </div>
   );
 }

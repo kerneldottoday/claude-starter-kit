@@ -144,6 +144,15 @@
   gap: 8px;
 }
 
+/* The mascot's card comes in the bottom right corner (380 px + 24 px): the profiles never go under it. */
+@media (min-width: 1000px) {
+  .archetypes,
+  .archetypes ~ .tagline,
+  .archetypes ~ .suggest {
+    max-width: calc(100vw - 404px - max(0px, (100vw - var(--max)) / 2) - 64px);
+  }
+}
+
 .archetypes > span {
   margin-right: 6px;
 }
@@ -305,6 +314,22 @@
   color: var(--text);
   border: 1px solid var(--line-strong);
   white-space: nowrap;
+}
+
+/* A skill = know-how Claude reads, not an app to connect. */
+.kind {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 6px;
+  font: 500 12px var(--mono);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  white-space: nowrap;
+}
+
+/* The mascot's card is in the corner: the last tools can always be scrolled clear of it. */
+.withBuddy {
+  padding-bottom: 96px;
 }
 
 /* Community = no company behind it: dashed frame and a hollow ring, never a brand colour (pink is Startite's). */

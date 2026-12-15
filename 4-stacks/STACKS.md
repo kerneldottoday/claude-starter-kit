@@ -9,7 +9,7 @@ Your roadmap (`memory/my-roadmap.md`) has a stack chosen for you after the inter
 |---|---|---|
 | **Create** (photos, visuals, content) | Claude Code + HTML/CSS pages, PDFs | Canva for quick social posts · GitHub + Vercel to publish |
 | **Get organized** | A mini-app in one HTML file (Mission 2) · notes as `.md` files in your `Claude` folder | Obsidian (free, reads the same `.md` files) · Google Calendar / Drive connectors |
-| **Write, study, learn** | Markdown notes + PDFs made by Claude | Obsidian · a reader app on your tablet |
+| **Write, study, learn** | Markdown notes + PDFs made by Claude | The `/teach` skill, for short lessons and practice (`5-skills/`) · Obsidian · a reader app on your tablet |
 | **Have a website** | Plain HTML/CSS on your computer (Mission 3) | GitHub (files + history) · Vercel (online, free plan for personal sites) · a domain name (~10 €/year) |
 | **Sell something / freelance** | A clean one-page site + a contact link | Stripe for payments (ask Claude to explain it first) |
 | **Automate boring tasks** | Small Python scripts that Claude writes and runs | A scheduled task that runs them every day |
@@ -23,6 +23,7 @@ Your roadmap (`memory/my-roadmap.md`) has a stack chosen for you after the inter
 - **Python** — a programming language Claude uses for scripts. It installs it if needed.
 - **HTML / CSS** — what every web page is made of: HTML = content, CSS = style.
 - **Markdown (`.md`)** — plain text with light formatting (`# title`, `**bold**`). Your memory files are Markdown.
-- **Connectors (MCP)** — plugs that let Claude read or act in other apps (Google Drive, Notion…). Add them one at a time, only if useful.
+- **Connectors (MCP)** — plugs that let Claude read or act in other apps (Google Drive, Notion…). Add them one at a time, only if useful. `/mcp` switches one off.
+- **Skills** — ready-made know-how for one kind of task. Only their name and description load until Claude needs them. `/skills` switches one off.
 
 When in doubt, ask Claude: *"Do I really need this tool for my project, or can we do without?"*

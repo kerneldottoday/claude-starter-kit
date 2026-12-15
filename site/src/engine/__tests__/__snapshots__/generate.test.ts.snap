@@ -297,6 +297,7 @@ Write CLAUDE.md with exactly this content:
 - Gmail is connected. Never send an email without showing me the draft first.
 - Zapier is connected. Describe each automation in one line and ask before turning it on.
 - Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
+- I have the skill-creator skill: when I do the same task for the third time, offer to turn it into a skill.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -362,6 +363,11 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: an extension in my web browser.
    - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
    - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose the option that turns Chrome on by default.
+- Anthropic's creative skills (for Make your own skills): one install brings them all.
+   · Make your own skills: Teach Claude one of your tasks once, in plain words, and reuse it whenever you want.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
@@ -416,6 +422,7 @@ Write CLAUDE.md with exactly this content:
 - Gmail is connected. Never send an email without showing me the draft first.
 - Zapier is connected. Describe each automation in one line and ask before turning it on.
 - Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
+- I have the skill-creator skill: when I do the same task for the third time, offer to turn it into a skill.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -481,6 +488,11 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: an extension in my web browser.
    - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
    - Ask me to do this in Claude, then wait until I say "done": Type /chrome and choose the option that turns Chrome on by default.
+- Anthropic's creative skills (for Make your own skills): one install brings them all.
+   · Make your own skills: Teach Claude one of your tasks once, in plain words, and reuse it whenever you want.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
@@ -535,6 +547,7 @@ Write CLAUDE.md with exactly this content:
 - GitHub is set up (gh). Explain what a commit and a push are the first time we use them.
 - Vercel is connected: to put a website online, use GitHub + Vercel.
 - When I ask a question about the world, search the web and always give me your sources as links.
+- I have the frontend-design skill: use it each time you build or restyle a web page for me.
 - I have the /grill-me skill in this folder: before you build something new for me (a site, an app, a long document, a plan), use it, unless I tell you to go straight ahead.
 
 ## Keep me safe and efficient
@@ -604,6 +617,11 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
    - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http vercel https://mcp.vercel.com
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+- Anthropic's creative skills (for Better-looking websites): one install brings them all.
+   · Better-looking websites: Pages with real design choices (type, colour, layout) instead of the usual template look.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
 - Questions first (grill-me): Before building, Claude asks up to 10 short questions, each with the answer it suggests.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "grill-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /grill-me. If Claude Code does not know /grill-me yet, I type /reload-skills.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/grill-me/SKILL.md
@@ -661,6 +679,7 @@ Write CLAUDE.md with exactly this content:
 - GitHub is set up (gh). Explain what a commit and a push are the first time we use them.
 - Vercel is connected: to put a website online, use GitHub + Vercel.
 - When I ask a question about the world, search the web and always give me your sources as links.
+- I have the frontend-design skill: use it each time you build or restyle a web page for me.
 - I have the /grill-me skill in this folder: before you build something new for me (a site, an app, a long document, a plan), use it, unless I tell you to go straight ahead.
 
 ## Keep me safe and efficient
@@ -728,6 +747,11 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Ask me to do this in my web browser, then wait until I say "done": Create a free Vercel account on vercel.com, using "Continue with GitHub".
    - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http vercel https://mcp.vercel.com
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose vercel and log in when the browser opens.
+- Anthropic's creative skills (for Better-looking websites): one install brings them all.
+   · Better-looking websites: Pages with real design choices (type, colour, layout) instead of the usual template look.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
 - Questions first (grill-me): Before building, Claude asks up to 10 short questions, each with the answer it suggests.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "grill-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /grill-me. If Claude Code does not know /grill-me yet, I type /reload-skills.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/grill-me/SKILL.md
@@ -1283,7 +1307,7 @@ Write CLAUDE.md with exactly this content:
 - Gmail is connected. Never send an email without showing me the draft first.
 - Google Calendar is connected. Ask me before creating or changing an event.
 - Google Drive is connected: search it when I mention one of my documents.
-- Notion is connected. Ask me before deleting or moving a page.
+- Notion is connected, with Notion's own skills (meeting prep, weekly summary, databases…). Ask me before deleting or moving a page.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -1346,9 +1370,10 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
    - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail, Google Calendar and Google Drive, and log in to each one to allow access.
    - Then ask me to type /mcp here: they should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
-- Notion: Read and update your Notion pages and lists. Needs an account: Notion.
-   - Tell me first that this one changes something outside my Claude folder: one line in Claude Code's own settings.
-   - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http notion https://mcp.notion.com/mcp
+- Notion: Read and update your Notion pages and lists, with ready-made help: meeting prep, weekly summary, semester plan. Needs an account: Notion.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - If a server named notion is already listed in /mcp, skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install notion --marketplace anthropics/claude-plugins-official
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
@@ -1404,7 +1429,7 @@ Write CLAUDE.md with exactly this content:
 - Gmail is connected. Never send an email without showing me the draft first.
 - Google Calendar is connected. Ask me before creating or changing an event.
 - Google Drive is connected: search it when I mention one of my documents.
-- Notion is connected. Ask me before deleting or moving a page.
+- Notion is connected, with Notion's own skills (meeting prep, weekly summary, databases…). Ask me before deleting or moving a page.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -1467,9 +1492,10 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
    - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail, Google Calendar and Google Drive, and log in to each one to allow access.
    - Then ask me to type /mcp here: they should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
-- Notion: Read and update your Notion pages and lists. Needs an account: Notion.
-   - Tell me first that this one changes something outside my Claude folder: one line in Claude Code's own settings.
-   - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http notion https://mcp.notion.com/mcp
+- Notion: Read and update your Notion pages and lists, with ready-made help: meeting prep, weekly summary, semester plan. Needs an account: Notion.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - If a server named notion is already listed in /mcp, skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install notion --marketplace anthropics/claude-plugins-official
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
@@ -1528,6 +1554,7 @@ Write CLAUDE.md with exactly this content:
 - Wolfram is connected: use it for calculations, conversions and facts with numbers, and say when a result comes from it.
 - I have the doc-coauthoring skill: use it when I want to write a long document with you.
 - I have the /show-me skill in this folder: use it when I say I don't understand, and when an explanation of yours gets long.
+- I have the /teach skill in this folder: only I can start it. When I want to learn a subject for good, not just get an answer, suggest that I type /teach and the subject.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -1604,6 +1631,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Show me (diagrams): Claude explains with a small diagram, or one simple page in your browser, instead of a long text.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "show-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /show-me. If Claude Code does not know /show-me yet, I type /reload-skills.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/show-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/show-me/SKILL.md
+- Learn anything (teach): Claude teaches you a subject in short lessons, makes you practise, and remembers where you stopped.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "teach" by Matt Pocock (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /teach. If Claude Code does not know /teach yet, I type /reload-skills.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/teach/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/teach/SKILL.md
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
@@ -1661,6 +1691,7 @@ Write CLAUDE.md with exactly this content:
 - Wolfram is connected: use it for calculations, conversions and facts with numbers, and say when a result comes from it.
 - I have the doc-coauthoring skill: use it when I want to write a long document with you.
 - I have the /show-me skill in this folder: use it when I say I don't understand, and when an explanation of yours gets long.
+- I have the /teach skill in this folder: only I can start it. When I want to learn a subject for good, not just get an answer, suggest that I type /teach and the subject.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -1737,6 +1768,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Show me (diagrams): Claude explains with a small diagram, or one simple page in your browser, instead of a long text.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "show-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /show-me. If Claude Code does not know /show-me yet, I type /reload-skills.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/show-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/show-me/SKILL.md
+- Learn anything (teach): Claude teaches you a subject in short lessons, makes you practise, and remembers where you stopped.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "teach" by Matt Pocock (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /teach. If Claude Code does not know /teach yet, I type /reload-skills.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/teach/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/teach/SKILL.md
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
@@ -1791,6 +1825,7 @@ Write CLAUDE.md with exactly this content:
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - Google Drive is connected: search it when I mention one of my documents.
 - When I ask a question about the world, search the web and always give me your sources as links.
+- I have the doc-coauthoring skill: use it when I want to write a long document with you.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -1855,6 +1890,11 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
    - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive, and log in to each one to allow access.
    - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+- Anthropic's creative skills (for Long documents, step by step): one install brings them all.
+   · Long documents, step by step: Claude walks you through a long document: the plan, each part, then a test with a fresh reader.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
@@ -1909,6 +1949,7 @@ Write CLAUDE.md with exactly this content:
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - Google Drive is connected: search it when I mention one of my documents.
 - When I ask a question about the world, search the web and always give me your sources as links.
+- I have the doc-coauthoring skill: use it when I want to write a long document with you.
 
 ## Keep me safe and efficient
 - I chose Manual mode (⏸ manual mode on): ask me before every action. .claude/settings.json keeps it that way. Never suggest bypass mode.
@@ -1973,6 +2014,11 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    · Google Drive: Find and read your documents and spreadsheets. Needs an account: Google.
    - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Google Drive, and log in to each one to allow access.
    - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+- Anthropic's creative skills (for Long documents, step by step): one install brings them all.
+   · Long documents, step by step: Claude walks you through a long document: the plan, each part, then a test with a fresh reader.
+   - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
+   - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
+   - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
 When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."

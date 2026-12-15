@@ -238,6 +238,7 @@
     <li>a <strong>weekly limit</strong>: the total for the week.</li>
   </ul>
   <p>Type <code>/usage</code> to see where you are. Your status bar (Part 5) will show it permanently. Long tapes eat the allowance fastest, because every message replays them.</p>
+  <p>Your tools take a little room too, at the start of every tape. We measured it: a typical Startite setup adds 3,000 to 6,000 tokens; a tape you never clear can reach 400,000. So clear your tapes first, then switch off the tools you don't use: <code>/mcp</code> for apps, <code>/skills</code> for skills.</p>
 
   <h1 style="margin-top:1em">Why You Save</h1>
   <p>Put Part 3 together and the routine writes itself:</p>
@@ -371,16 +372,17 @@
     <tr><td><code>Δ-2%</code></td><td>Your pace. Negative = spending slower than the week passes. Good.</td></tr>
     <tr><td><code>save 60%</code></td><td>How close you are to "time to save". 100% = now.</td></tr>
   </table>
-  <p><strong>Install it:</strong> copy the one-liner from <code>2-status-bar/STATUS-BAR.md</code> in the Kit and paste it in Claude Code. It starts with <code>/statusline</code> and describes the bar in plain English; Claude builds it with what's already on your computer, nothing to install. It asks before touching its settings file: say yes.</p>
+  <p><strong>Install it:</strong> copy the one-liner from <code>2-status-bar/STATUS-BAR.md</code> in the Kit and paste it in Claude Code. It starts with <code>/statusline</code> and describes the bar in plain English. Nothing to install. Claude asks before touching its settings file: say yes.</p>
 
   <h1 style="margin-top:1em">Commands</h1>
-  <p>Anything starting with <code>/</code> is a command for Claude Code itself. The ones you'll actually use:</p>
+  <p>Anything starting with <code>/</code> talks to Claude Code itself. The useful ones:</p>
   <table>
     <tr><td><code>/help</code></td><td>Lists everything</td><td><code>/context</code></td><td>How full the tape is</td></tr>
     <tr><td><code>/clear</code></td><td>Fresh tape (save first!)</td><td><code>/usage</code></td><td>Your allowance</td></tr>
     <tr><td><code>/compact</code></td><td>Summarize to free room</td><td><code>/model</code></td><td>Change model</td></tr>
     <tr><td><code>/resume</code></td><td>Reopen a past chat</td><td><code>/rewind</code></td><td>Undo (chat + files)</td></tr>
     <tr><td><code>/effort</code></td><td>How hard it thinks</td><td><code>/doctor</code></td><td>Checks your install</td></tr>
+    <tr><td><code>/mcp</code></td><td>Your apps, on or off</td><td><code>/skills</code></td><td>Your skills, on or off</td></tr>
   </table>
   <p class="small">Also: type <code>@</code> then a file name to point at a file; drag an image into the terminal, or paste a screenshot with <span class="mac linux"><code>Ctrl</code> + <code>V</code></span><span class="win"><code>Alt</code> + <code>V</code></span>, to show it to Claude.</p>
 </section>
@@ -453,6 +455,7 @@
     <tr><th>If you want to…</th><th>Start with</th><th>Add when needed</th></tr>
     <tr><td>Create</td><td>PDFs, HTML pages</td><td>Canva · GitHub + Vercel</td></tr>
     <tr><td>Get organized</td><td>A one-file mini-app, notes in <code>.md</code></td><td>Obsidian · Google connectors</td></tr>
+    <tr><td>Learn a subject</td><td>Questions, notes, PDFs</td><td>The <code>/teach</code> skill: short lessons, practice</td></tr>
     <tr><td>Have a website</td><td>HTML/CSS on your computer</td><td>GitHub · Vercel · a domain name</td></tr>
     <tr><td>Sell / freelance</td><td>A one-page site + contact link</td><td>Marketing skills · Stripe (payments)</td></tr>
     <tr><td>Automate chores</td><td>Small Python scripts</td><td>A scheduled task</td></tr>
@@ -463,7 +466,7 @@
     <li><strong>Vercel</strong> — puts a website online straight from GitHub. Free for personal sites.</li>
     <li><strong>Python</strong> — the language Claude uses for scripts. It installs it when needed.</li>
     <li><strong>HTML / CSS</strong> — what every web page is made of: content, then style.</li>
-    <li><strong>Skills</strong> — ready-made know-how you add to Claude: documents, posters, better-looking pages, marketing. Anthropic publishes some; independent authors publish others.</li>
+    <li><strong>Skills</strong> — ready-made know-how you add to Claude: documents, posters, better-looking pages, lessons. They sleep until needed. Anthropic publishes some; independent authors publish others.</li>
   </ul>
   <div class="box"><p><b class="lead">The question that saves money:</b> "Do I really need this tool for my project, or can we do without?" Ask it every time someone (including Claude) suggests a new service.</p></div>
   <div class="box"><p><b class="lead">The question that keeps you safe:</b> "Who makes this tool?" Anthropic, the company behind the app, or an independent author. A community tool can be excellent; it is simply yours to choose, never something added behind your back. The Startite site writes the answer on every tool.</p></div>
@@ -550,7 +553,7 @@
   <table>
     <tr><td><code>/clear</code></td><td>fresh tape</td><td><code>/usage</code></td><td>allowance</td><td><code>/effort</code></td><td>thinking level</td></tr>
     <tr><td><code>/compact</code></td><td>summarize</td><td><code>/context</code></td><td>tape level</td><td><code>/rewind</code></td><td>undo</td></tr>
-    <tr><td><code>/resume</code></td><td>old chats</td><td><code>/model</code></td><td>model</td><td><code>/doctor</code></td><td>check-up</td></tr>
+    <tr><td><code>/resume</code></td><td>old chats</td><td><code>/model</code></td><td>model</td><td><code>/mcp</code></td><td>apps on/off</td></tr>
   </table>
   <h2>Keys</h2>
   <table>

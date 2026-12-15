@@ -11,8 +11,8 @@ describe("catalog data", () => {
     expect(() => validateCatalog(CATALOG, CATEGORIES)).not.toThrow();
   });
 
-  it("stays small: 38 entries max", () => {
-    expect(CATALOG.length).toBeLessThanOrEqual(38);
+  it("stays small: 40 entries max", () => {
+    expect(CATALOG.length).toBeLessThanOrEqual(40);
   });
 
   it("never needs an API key", () => {
@@ -64,7 +64,7 @@ describe("catalog data", () => {
 
   it("keeps community tools on their own shelf, out of every profile", () => {
     const community = CATALOG.filter((i) => i.origin === "community");
-    expect(community.map((i) => i.id)).toEqual(["marketing", "scrapling", "react-grab"]);
+    expect(community.map((i) => i.id)).toEqual(["marketing", "humanizer", "scrapling", "react-grab"]);
     for (const item of community) {
       expect(item.category, item.id).toBe("community");
       expect(item.locked, item.id).toBeUndefined();
@@ -74,7 +74,8 @@ describe("catalog data", () => {
 
   it("offers a community tool to a profile without ticking it", () => {
     const marketer = ARCHETYPES.find((a) => a.id === "marketer");
-    expect(marketer?.suggests).toEqual(["marketing"]);
+    expect(marketer?.suggests).toEqual(["marketing", "humanizer"]);
+    expect(ARCHETYPES.find((a) => a.id === "writer")?.suggests).toEqual(["humanizer"]);
     expect(marketer?.picks).not.toContain("marketing");
   });
 
@@ -139,7 +140,9 @@ describe("catalog data", () => {
 
   it("asks for Git on Windows for every tool installed as a plugin, and for GitHub", () => {
     const withGit = CATALOG.filter((i) => i.needsGit).map((i) => i.id);
-    expect(withGit).toEqual(["documents", "github", "marketing-anthropic", "long-docs", "web-design", "posters", "skill-maker", "marketing"]);
+    expect(withGit).toEqual([
+      "documents", "notion", "github", "marketing-anthropic", "long-docs", "web-design", "posters", "skill-maker", "marketing", "humanizer",
+    ]);
     expect(needsGit(CATALOG, ["home-base", "gmail"])).toBe(false);
     expect(needsGit(CATALOG, ["home-base", "posters"])).toBe(true);
   });
@@ -149,9 +152,9 @@ describe("catalog data", () => {
     for (const id of ["github", "vercel", "scrapling", "node", "playwright"]) expect(linux).not.toContain(id);
   });
 
-  it("keeps the two Startite skills inside the Claude folder: one text file each, taken from the kit", () => {
+  it("keeps the three Startite skills inside the Claude folder: one text file each, taken from the kit", () => {
     const raw = "https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills";
-    for (const id of ["grill-me", "show-me"]) {
+    for (const [id, author] of [["grill-me", "Melvyn Malherbe"], ["show-me", "Melvyn Malherbe"], ["teach", "Matt Pocock"]] as const) {
       const item = CATALOG.find((i) => i.id === id);
       expect(item?.origin, id).toBe("startite");
       expect(item?.kind, id).toBe("skill");
@@ -164,22 +167,22 @@ describe("catalog data", () => {
         `linux: curl -fsSL --create-dirs -o .claude/skills/${id}/SKILL.md ${raw}/${id}/SKILL.md`,
         `windows: curl.exe -fsSL --create-dirs -o .claude/skills/${id}/SKILL.md ${raw}/${id}/SKILL.md`,
       ]);
-      expect(item?.note, id).toMatch(/Melvyn Malherbe/);
+      expect(item?.note, id).toContain(`by ${author} (MIT licence)`);
       expect(item?.note, id).toMatch(/one small text file/);
       expect(item?.forClaude, id).toContain(`/${id}`);
     }
   });
 
-  it("ships in the kit the very files those two commands download, with their licence", () => {
+  it("ships in the kit the very files those three commands download, with their licence", () => {
     const kit = resolve(process.cwd(), "..", "5-skills");
-    for (const id of ["grill-me", "show-me"]) {
+    for (const [id, author] of [["grill-me", "Melvyn Malherbe"], ["show-me", "Melvyn Malherbe"], ["teach", "Matt Pocock"]] as const) {
       const file = readFileSync(resolve(kit, id, "SKILL.md"), "utf8");
       expect(file.startsWith(`---\nname: ${id}\ndescription: `), id).toBe(true);
-      expect(file, id).toMatch(/Melvyn Malherbe \(MIT licence/);
+      expect(file, id).toContain(`${author} (MIT licence`);
       expect(file, id).not.toMatch(/Lumail|Cloudflare|Stripe|Mermaid/);
     }
     expect(existsSync(resolve(kit, "LICENSE"))).toBe(true);
-    expect(readFileSync(resolve(kit, "LICENSE"), "utf8")).toMatch(/Copyright \(c\) 2026 Melvyn Malherbe/);
+    expect(readFileSync(resolve(kit, "LICENSE"), "utf8")).toMatch(/Copyright \(c\) 2026 Melvyn Malherbe[^]*Copyright \(c\) 2026 Matt Pocock/);
   });
 
   it("gives Firecrawl and Scrapling one job each, and names the other as the way out", () => {

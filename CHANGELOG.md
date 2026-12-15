@@ -5,6 +5,12 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
+- **Site, what your setup weighs**: click a profile and the crystal comes to the corner of the page. It shows how many tokens your tools add at the start of each session, the three heaviest, and the same figure next to a long chat. Every tool was measured on 15 December 2026 (Claude Code 2.1.347). Close it and it stays closed.
+- **Site, 15 tips**: the crystal at the bottom of the page now gives a tip per click to make your plan last longer, also with the keyboard and with animations paused.
+- **Site and kit, a third Startite skill**: `teach`, for learning a subject in short lessons, with practice and a record of what you know. Adapted from Matt Pocock's skill (MIT). The Student gets it.
+- **Site, Humanizer** (community, by blader, MIT): makes a text sound like you. Offered to the Writer and the Marketer, never ticked. The catalog now holds 40 tools (40 at most).
+- **Site, a "Skill" label** on every tool that is know-how for Claude, not an app to connect.
+- **Handbook**: what tools weigh next to a long tape (Part 3), `/mcp` and `/skills` (Part 5), learning a subject (Part 6). The three PDFs are rebuilt.
 - **Site, who makes each tool**: every tool now carries a label, "By Anthropic", "By Startite", "By" the app's own company, or "Community". The page no longer says "official tools only": it says who makes each one.
 - **Site, more skills**: four skills by Anthropic (long documents step by step, better-looking websites, posters and visuals, make your own skills). They come in one install, and the prompt says so.
 - **Site, community picks**: a separate shelf, never ticked for you and never part of a profile. Two tools to start: Marketing skills (Corey Haines, MIT) and a web scraper (Scrapling, Mac and Windows). Claude says who made a community tool before installing it.

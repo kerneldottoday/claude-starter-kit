@@ -61,7 +61,9 @@
 
 .caption {
   margin: 6px 0 0;
-  min-height: 1.4em;
+  padding: 0 12px;
+  /* Room for a tip on two lines (three on a phone), so that nothing below moves. */
+  min-height: 2.8em;
   font: 400 15px/1.4 var(--mono);
   color: var(--text);
   text-align: center;
@@ -92,6 +94,35 @@
   }
 }
 
-.hint {
-  margin: 10px 0 0;
+.rest {
+  visibility: hidden;
+}
+
+.tipButton {
+  margin: 14px 0 0;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font: 500 14px var(--mono);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tipButton:hover {
+  border-color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+@container (max-width: 480px) {
+  .caption {
+    min-height: 4.2em;
+  }
+}
+
+@media (pointer: coarse) {
+  .tipButton {
+    min-height: 44px;
+  }
 }

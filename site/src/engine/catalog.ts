@@ -1,13 +1,13 @@
 import { BUILDER_ITEMS } from "./catalogBuilder";
 import { DIRECTORY_ITEMS } from "./catalogDirectory";
-import { GIT_HELP, SKILL_ITEMS } from "./catalogSkills";
+import { GIT_HELP, RELOAD, SKILL_ITEMS } from "./catalogSkills";
 import type { CatalogItem, Category } from "./types";
 
 export { DIRECTORY_URL } from "./catalogDirectory";
 export { PACKS } from "./catalogSkills";
 
 /**
- * The Startite catalog: 38 entries max, never an API key. Every entry says who makes it (origin).
+ * The Startite catalog: 40 entries max, never an API key. Every entry says who makes it (origin).
  * Community tools sit in their own category, are never ticked for the person and never part of a profile.
  * verifiedAt = date of the last manual check against the official docs (null = not verified yet).
  */
@@ -285,21 +285,24 @@ const BASE_ITEMS: readonly CatalogItem[] = [
   {
     id: "notion",
     name: "Notion",
-    blurb: "Read and update your Notion pages and lists",
+    blurb: "Read and update your Notion pages and lists, with ready-made help: meeting prep, weekly summary, semester plan",
     category: "organize",
     kind: "mcp",
     os: ALL,
     needsAccount: "Notion",
     origin: "maker",
     by: "Notion",
-    source: "https://developers.notion.com/guides/mcp/get-started-with-mcp",
-    verifiedAt: DEC,
+    // Notion's own plugin (its server + its skills), as listed and pinned in Anthropic's directory.
+    source: "https://github.com/makenotion/claude-code-notion-plugin",
+    verifiedAt: "2026-12-15",
     setup: [
-      { by: "claude", run: "claude mcp add --transport http notion https://mcp.notion.com/mcp" },
+      { by: "claude", run: "claude plugin install notion --marketplace anthropics/claude-plugins-official" },
       { by: "you", where: "claude", action: "Type /mcp, choose notion and log in to Notion when the browser opens." },
     ],
-    forClaude: "Notion is connected. Ask me before deleting or moving a page.",
-    outside: "one line in Claude Code's own settings",
+    forClaude: "Notion is connected, with Notion's own skills (meeting prep, weekly summary, databases…). Ask me before deleting or moving a page.",
+    outside: "a plugin kept in Claude Code's own folder",
+    note: `If a server named notion is already listed in /mcp, skip the install and tell me. ${RELOAD} ${GIT_HELP}`,
+    needsGit: true,
   },
   {
     id: "github",

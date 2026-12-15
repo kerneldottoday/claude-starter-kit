@@ -1,8 +1,12 @@
+import { useRef } from "react";
 import { ARCHETYPES, chosenArchetypes, MAX_ARCHETYPES } from "@/engine/archetypes";
 import { CATALOG, CATEGORIES, DIRECTORY_URL } from "@/engine/catalog";
 import { OS_NAME } from "@/engine/install";
 import { makerColor } from "@/engine/makerColors";
+import { shortTokens, weigh } from "@/engine/weight";
 import { GithubMark } from "./GithubMark";
+import { TokenBuddy } from "./TokenBuddy";
+import { useBuddy } from "./useBuddy";
 import type { ArchetypeId, CatalogItem, Os } from "@/engine/types";
 import styles from "./Configurator.module.css";
 
@@ -42,9 +46,16 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
   const full = chosen.length >= MAX_ARCHETYPES;
   const wanted = chosen.flatMap((a) => a.suggests ?? []);
   const suggested = CATALOG.filter((i) => wanted.includes(i.id) && i.os.includes(os) && !picks.includes(i.id));
+  const root = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const buddy = useBuddy(root, row);
+  const toggle = (id: string) => {
+    buddy.fold();
+    onToggle(id);
+  };
   return (
-    <>
-      <div className={styles.archetypes} role="group" aria-label="Start from one or more profiles">
+    <div ref={root} className={buddy.shown ? styles.withBuddy : undefined}>
+      <div ref={row} className={styles.archetypes} role="group" aria-label="Start from one or more profiles">
         <span className="muted">Start from one or more profiles:</span>
         {ARCHETYPES.map((a) => {
           const on = archetypes.includes(a.id);
@@ -56,7 +67,10 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
               aria-pressed={on}
               aria-disabled={full && !on}
               title={a.tagline}
-              onClick={() => onArchetype(a.id)}
+              onClick={() => {
+                onArchetype(a.id);
+                buddy.greet();
+              }}
             >
               {a.name}
             </button>
@@ -72,10 +86,28 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
         ))}
         {full ? <span className={styles.taglineLine}>That is {MAX_ARCHETYPES} profiles, the most you can light. Turn one off to choose another.</span> : null}
       </p>
+      {chosen.length > 0 && !buddy.open ? (
+        <p className={styles.suggest}>
+          Your setup adds about {shortTokens(weigh(CATALOG, picks).total)} tokens to each session.{" "}
+          <button type="button" className={styles.linkButton} onClick={buddy.call}>
+            What does that mean?
+          </button>
+        </p>
+      ) : null}
+      {buddy.shown ? <TokenBuddy
+          picks={picks}
+          size={buddy.size}
+          onSize={buddy.setSize}
+          onClose={() => {
+            buddy.close();
+            // The card takes the keyboard focus away with it: give it back to the profile that is lit.
+            row.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
+          }}
+        /> : null}
       {suggested.map((item) => (
         <p key={item.id} className={styles.suggest}>
           Goes well with what you chose: {item.name}, a community tool by {item.by}. It is yours to choose.{" "}
-          <button type="button" className={styles.linkButton} onClick={() => onToggle(item.id)}>
+          <button type="button" className={styles.linkButton} onClick={() => toggle(item.id)}>
             Add {item.name}
           </button>
         </p>
@@ -100,7 +132,7 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
                       ✓
                     </span>
                   ) : (
-                    <input type="checkbox" checked={picks.includes(item.id)} onChange={() => onToggle(item.id)} />
+                    <input type="checkbox" checked={picks.includes(item.id)} onChange={() => toggle(item.id)} />
                   )}
                   <span>
                     <span className={styles.toolName}>
@@ -119,6 +151,7 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
                         )}
                         {originLabel(item)}
                       </span>
+                      {item.kind === "skill" ? <span className={styles.kind}>Skill</span> : null}
                       {item.needsAccount ? `${item.needsAccount} · ` : ""}
                       <a href={item.source}>{shortDate(item.verifiedAt)}</a>
                     </span>
@@ -147,6 +180,6 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
           does, and Claude can&apos;t type it for you.
         </p>
       ) : null}
-    </>
+    </div>
   );
 }

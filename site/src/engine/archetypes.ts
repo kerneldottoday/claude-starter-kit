@@ -6,7 +6,8 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "writer",
     name: "The Writer",
     tagline: "You turn ideas into documents, posts and stories.",
-    picks: ["documents", "google-drive", "web-research"],
+    picks: ["documents", "google-drive", "web-research", "long-docs"],
+    suggests: ["humanizer"],
     missions: [
       "My first PDF: a nicely designed document made from my notes",
       "A writing helper that keeps my style and my drafts organized",
@@ -28,7 +29,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "builder",
     name: "The Builder",
     tagline: "You want to make websites and small apps.",
-    picks: ["github", "vercel", "web-research", "grill-me"],
+    picks: ["github", "vercel", "web-research", "web-design", "grill-me"],
     suggests: ["react-grab"],
     missions: [
       "My first website, online with a real link",
@@ -51,7 +52,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "automator",
     name: "The Automator",
     tagline: "You want the boring, repetitive stuff done for you.",
-    picks: ["gmail", "zapier", "claude-in-chrome"],
+    picks: ["gmail", "zapier", "claude-in-chrome", "skill-maker"],
     missions: [
       "My first automation: a summary of my inbox, whenever I ask",
       "A browser task Claude does for me, with my permission",
@@ -63,7 +64,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     name: "The Marketer",
     tagline: "You have something to promote or sell, and you want people to notice.",
     picks: ["documents", "web-research", "canva", "web-design", "marketing-anthropic"],
-    suggests: ["marketing"],
+    suggests: ["marketing", "humanizer"],
     missions: [
       "My one-page marketing plan: who I talk to, and what I tell them",
       "A page that presents my offer, with words that make people act",
@@ -85,7 +86,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "student",
     name: "The Student",
     tagline: "You are learning something, and you want to understand it faster.",
-    picks: ["documents", "web-research", "long-docs", "claude-academy", "wolfram", "show-me"],
+    picks: ["documents", "web-research", "long-docs", "claude-academy", "wolfram", "show-me", "teach"],
     missions: [
       "A study sheet made from my course notes",
       "A quiz that tests me on one chapter (a small app made just for me)",

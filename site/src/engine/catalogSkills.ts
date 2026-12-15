@@ -11,6 +11,8 @@ import type { CatalogItem, Pack, SetupStep } from "./types";
  * skills of the same names (MIT). His repository is no longer public, so the kit holds the files and Claude downloads
  * one text file per skill into the folder's own .claude/skills: code.claude.com/docs/en/skills ("Project" skills,
  * picked up within the current session, /reload-skills if one does not appear).
+ * Added on 15/12/2026: teach, kept in the kit the same way, adapted from Matt Pocock's skill (github.com/mattpocock/skills, MIT);
+ * humanizer (github.com/blader/humanizer, MIT): one skill, no hook, no server. Its install was run on an empty Claude Code 2.1.347.
  */
 
 const ALL = ["mac", "windows", "linux"] as const;
@@ -38,6 +40,7 @@ export const PACKS: readonly Pack[] = [
 const KIT_SKILLS = "https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills";
 const KIT_SKILLS_PAGE = "https://github.com/kerneldottoday/startite/tree/main/5-skills";
 const KIT_CHECKED = "2026-12-13";
+const DEC_15 = "2026-12-15";
 
 /** One download per system: in Windows PowerShell, "curl" alone is another program. */
 function kitSkillSteps(id: string): readonly SetupStep[] {
@@ -49,8 +52,8 @@ function kitSkillSteps(id: string): readonly SetupStep[] {
   ];
 }
 
-function kitSkillNote(id: string): string {
-  return `It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "${id}" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /${id}. If Claude Code does not know /${id} yet, I type /reload-skills.`;
+function kitSkillNote(id: string, author = "Melvyn Malherbe"): string {
+  return `It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "${id}" by ${author} (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /${id}. If Claude Code does not know /${id} yet, I type /reload-skills.`;
 }
 
 const PACK = { kind: "skill", os: ALL, needsAccount: null, origin: "anthropic", verifiedAt: CHECKED, setup: [], pack: "anthropic-skills", needsGit: true } as const;
@@ -127,6 +130,23 @@ export const SKILL_ITEMS: readonly CatalogItem[] = [
     note: kitSkillNote("show-me"),
   },
   {
+    id: "teach",
+    name: "Learn anything (teach)",
+    blurb: "Claude teaches you a subject in short lessons, makes you practise, and remembers where you stopped",
+    category: "learn",
+    kind: "skill",
+    os: ALL,
+    needsAccount: null,
+    origin: "startite",
+    source: KIT_SKILLS_PAGE,
+    verifiedAt: DEC_15,
+    setup: kitSkillSteps("teach"),
+    summary: "Adds /teach: a subject in short lessons, one at a time",
+    forClaude:
+      "I have the /teach skill in this folder: only I can start it. When I want to learn a subject for good, not just get an answer, suggest that I type /teach and the subject.",
+    note: kitSkillNote("teach", "Matt Pocock"),
+  },
+  {
     id: "marketing",
     name: "Marketing skills",
     blurb: "53 skills for sales pages, emails, SEO, pricing and launches, written by a marketer",
@@ -144,6 +164,26 @@ export const SKILL_ITEMS: readonly CatalogItem[] = [
       "I have the marketing skills (a community pack by Corey Haines): use them for sales pages, emails, SEO, pricing and launches. They are advice, not rules: tell me when you disagree. Never run the programs in its tools folder, and never ask me for a secret key from another service.",
     outside: PLUGIN_FOLDER,
     note: `It only adds instructions for you (skills): it starts no program on my computer. ${RELOAD} ${GIT_HELP}`,
+    needsGit: true,
+  },
+  {
+    id: "humanizer",
+    name: "Sound like yourself (Humanizer)",
+    blurb: "Rewrites a text that sounds like AI so it sounds like you, and keeps what it says. Made for English",
+    category: "community",
+    kind: "skill",
+    os: ALL,
+    needsAccount: null,
+    origin: "community",
+    by: "blader",
+    repo: "https://github.com/blader/humanizer",
+    source: "https://github.com/blader/humanizer",
+    verifiedAt: DEC_15,
+    setup: [{ by: "claude", run: "claude plugin install humanizer --marketplace blader/humanizer" }],
+    forClaude:
+      "I have the humanizer skill (community, by blader): use it when I ask you to make a text sound more like me or less like AI. Ask me once for a page I wrote myself, and follow its style. Never change a fact, a number or a quote. It was written for English: in another language, keep its spirit, not its word lists.",
+    outside: PLUGIN_FOLDER,
+    note: `It only adds one set of instructions for you (a skill): it starts no program on my computer. ${RELOAD} ${GIT_HELP}`,
     needsGit: true,
   },
   {
