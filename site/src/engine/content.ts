@@ -142,6 +142,11 @@ export const FAQ: readonly Card[] = [
     link: { label: "Claude plans and prices", href: OFFICIAL.pricing },
   },
   {
+    id: "more",
+    title: "How do I find more skills later?",
+    body: "Start light. Once you have a few projects, type UPGRADE in Claude: it reads your own notes, sees what keeps coming back, and suggests one addition, with who makes it and what it weighs. If you need nothing, it says so. Nothing is installed before your yes.",
+  },
+  {
     id: "comeback",
     title: "I haven't used Claude for months.",
     body: "Claude Code updates itself when it starts. To bring your Startite folder up to date too, choose \"Set up with Startite before\" in step 1: you get a prompt that checks your tools and adds new ones, without erasing anything. Inside Claude, the word CHECKUP does a quick check.",

@@ -24,6 +24,6 @@ Your roadmap (`memory/my-roadmap.md`) has a stack chosen for you after the inter
 - **HTML / CSS** — what every web page is made of: HTML = content, CSS = style.
 - **Markdown (`.md`)** — plain text with light formatting (`# title`, `**bold**`). Your memory files are Markdown.
 - **Connectors (MCP)** — plugs that let Claude read or act in other apps (Google Drive, Notion…). Add them one at a time, only if useful. `/mcp` switches one off.
-- **Skills** — ready-made know-how for one kind of task. Only their name and description load until Claude needs them. `/skills` switches one off.
+- **Skills** — ready-made know-how for one kind of task. Only their name and description load until Claude needs them. `/skills` switches one off. Later, type `UPGRADE` (no `/`) and Claude suggests one that fits your notes.
 
 When in doubt, ask Claude: *"Do I really need this tool for my project, or can we do without?"*

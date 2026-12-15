@@ -18,7 +18,7 @@ function structureLines(profile: Profile): readonly string[] {
 function startHereIntro(profile: Profile): string {
   return profile.language === "en"
     ? "Write START-HERE.txt with exactly this content:"
-    : `Write START-HERE.txt with this content, translated into ${LANGUAGE_NAMES[profile.language]}. Keep the commands, the whole /statusline line and the words save, RESUME, /clear and CHECKUP as they are:`;
+    : `Write START-HERE.txt with this content, translated into ${LANGUAGE_NAMES[profile.language]}. Keep the commands, the whole /statusline line and the words save, RESUME, /clear, CHECKUP and UPGRADE as they are:`;
 }
 
 /**

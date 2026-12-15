@@ -14,14 +14,14 @@ const profile = (id: ArchetypeId) => weigh(CATALOG, applyArchetype(CATALOG, ARCH
  * with its CLAUDE.md. When a profile or a tool changes, measure again and change both tables.
  */
 const MEASURED: Readonly<Record<ArchetypeId, number>> = {
-  writer: 4200,
-  organizer: 5500,
-  builder: 2600,
-  analyst: 3100,
-  automator: 6000,
-  marketer: 4700,
-  creator: 2700,
-  student: 4100,
+  writer: 4400,
+  organizer: 5700,
+  builder: 2800,
+  analyst: 3300,
+  automator: 6200,
+  marketer: 4900,
+  creator: 2900,
+  student: 4300,
 };
 
 describe("weigh", () => {

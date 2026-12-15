@@ -22,6 +22,10 @@ curl -fsSL --create-dirs -o .claude/skills/teach/SKILL.md https://raw.githubuser
 
 Each one is a single text file in `.claude/skills/` inside your `Claude` folder. Nothing is installed anywhere else. To remove a skill, delete its folder.
 
+## Later: UPGRADE
+
+Once you have a few projects, type `UPGRADE` in your `Claude` folder. Claude reads your notes, sees what keeps coming back, and suggests one skill or tool at most. It picks from `UPGRADE.md`, the list in this folder, which is generated from the Startite catalog. (`/upgrade`, with a slash, is something else: the page to pay for a bigger plan.)
+
 ## Where they come from
 
 `grill-me` and `show-me` are adapted from skills written by Melvyn Malherbe, `teach` from the one by [Matt Pocock](https://github.com/mattpocock/skills). All are published under the MIT licence (see `LICENSE`). The Startite versions are shorter, use plain words, and need no other tool.

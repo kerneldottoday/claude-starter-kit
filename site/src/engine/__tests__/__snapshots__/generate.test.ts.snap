@@ -36,10 +36,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -71,12 +72,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -160,10 +161,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -195,12 +197,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -284,10 +286,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -318,12 +321,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -409,10 +412,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -443,12 +447,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -534,10 +538,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -569,12 +574,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -666,10 +671,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -701,12 +707,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -796,10 +802,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -829,12 +836,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -916,10 +923,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -949,12 +957,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -1036,10 +1044,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -1071,12 +1080,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -1165,10 +1174,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -1200,12 +1210,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -1294,10 +1304,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -1328,12 +1339,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -1416,10 +1427,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -1450,12 +1462,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -1538,10 +1550,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -1575,12 +1588,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -1675,10 +1688,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -1712,12 +1726,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -1812,10 +1826,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -1846,12 +1861,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
@@ -1936,10 +1951,11 @@ Write CLAUDE.md with exactly this content:
 - The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of "save".
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword.
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
+- "UPGRADE" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
 
 ## My tools
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
@@ -1970,12 +1986,12 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
+- UPGRADE: once you have a few projects, Claude reads your notes and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
 - memory/: the notes Claude keeps about you and your projects.
-- projects/: your actual files.
-- inbox/: drop files here for Claude.
+- projects/: your actual files. inbox/: drop files here for Claude.
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.

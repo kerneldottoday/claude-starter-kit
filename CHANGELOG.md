@@ -5,6 +5,7 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
+- **Site and kit, a sixth magic word**: `UPGRADE`. Once you have a few projects, Claude reads your own notes, sees what keeps coming back and suggests one addition at most, with who makes it and what it weighs; or it says you need nothing. Nothing is installed before your yes. The list it reads is `5-skills/UPGRADE.md`, generated from the site's catalog. At the third similar task, `save` reminds you of the word.
 - **Site, what your setup weighs**: click a profile and the crystal comes to the corner of the page. It shows how many tokens your tools add at the start of each session, the three heaviest, and the same figure next to a long chat. Every tool was measured on 15 December 2026 (Claude Code 2.1.347). Close it and it stays closed.
 - **Site, 15 tips**: the crystal at the bottom of the page now gives a tip per click to make your plan last longer, also with the keyboard and with animations paused.
 - **Site and kit, a third Startite skill**: `teach`, for learning a subject in short lessons, with practice and a record of what you know. Adapted from Matt Pocock's skill (MIT). The Student gets it.

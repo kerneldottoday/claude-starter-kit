@@ -14,7 +14,7 @@ export const MEASURED_ON = "2026-12-15";
 /** Claude Code alone, with nothing added. */
 export const CLAUDE_ALONE = 22_500;
 /** The house rules (CLAUDE.md) and the essentials, the same for everyone. */
-export const HOUSE_RULES = 900;
+export const HOUSE_RULES = 1100;
 /** Where a conversation is shortened by itself on current models (code.claude.com/docs/en/model-config, "auto"). */
 export const LONG_CHAT = 400_000;
 
