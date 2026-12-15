@@ -13,7 +13,7 @@ Open the terminal, then:
 | `new project <name>` | Creates a project, its folder and its notes |
 | `interview me again` | Claude re-learns who you are |
 | `CHECKUP` | After a long break: checks that Claude Code and your tools still work |
-| `UPGRADE` | Once you have a few projects: Claude reads your notes and suggests one thing to add (no `/` in front: `/upgrade` is the page to pay for a bigger plan) |
+| `LEVEL UP` | Once you have a few projects: Claude reads your notes and suggests one thing to add |
 
 ## Commands (start with `/`)
 | Command | It does |

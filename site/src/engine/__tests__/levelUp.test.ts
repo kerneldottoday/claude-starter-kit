@@ -1,28 +1,36 @@
+import { readFileSync } from "node:fs";
 import { ARCHETYPES } from "../archetypes";
 import { CATALOG } from "../catalog";
 import { buildClaudeMd } from "../claudeMd";
 import { applyArchetype } from "../selection";
 import { buildStartHere } from "../startHere";
 import type { Profile } from "../types";
-import { buildUpgradeList, UPGRADE_HEAD, UPGRADE_LIST_URL } from "../upgrade";
+import { buildLevelUpList, LEVEL_UP_HEAD, LEVEL_UP_LIST_URL } from "../levelUp";
 
 const profile: Profile = {
   os: "windows", plan: "pro", language: "en", level: "new", caution: "careful", situation: "fresh",
   archetypes: ["writer"], picks: applyArchetype(CATALOG, ARCHETYPES, "writer"), name: null,
 };
-const list = buildUpgradeList(CATALOG);
+const list = buildLevelUpList(CATALOG);
 
-describe("UPGRADE, the word for later", () => {
-  it("is in the house rules, with the consent, and told apart from Claude Code's /upgrade", () => {
+describe("LEVEL UP, the word for later", () => {
+  it("is in the house rules, with the consent, and never as UPGRADE (Claude Code's /upgrade is about paying)", () => {
     const rules = buildClaudeMd(profile, CATALOG, ARCHETYPES);
-    expect(rules).toContain(UPGRADE_LIST_URL);
-    expect(rules).toMatch(/"UPGRADE" →.*nothing is installed before my yes.*\/upgrade command/);
-    expect(rules).toMatch(/"save" →.*Type UPGRADE, I have an idea for you/);
-    expect(buildStartHere("mac")).toMatch(/- UPGRADE:/);
+    expect(rules).toContain(LEVEL_UP_LIST_URL);
+    expect(rules).toMatch(/"LEVEL UP" →.*nothing is installed before my yes/);
+    expect(rules).not.toMatch(/upgrade/i);
+    expect(rules).toMatch(/"save" →.*Type LEVEL UP, I have an idea for you/);
+    expect(buildStartHere("mac")).toMatch(/- LEVEL UP:/);
   });
 
   it("ships the list the rule downloads, the same as the catalog", async () => {
-    await expect(list).toMatchFileSnapshot("../../../../5-skills/UPGRADE.md");
+    await expect(list).toMatchFileSnapshot("../../../../5-skills/LEVEL-UP.md");
+  });
+
+  it("keeps the list's first address alive for the rules already copied", () => {
+    const old = readFileSync(new URL("../../../../5-skills/UPGRADE.md", import.meta.url), "utf8");
+    expect(old).toContain(LEVEL_UP_LIST_URL);
+    expect(old).toContain(`first ${LEVEL_UP_HEAD} lines`);
   });
 
   it("offers every tool that can be added, once, with its maker, its weight and a way to set it up", () => {
@@ -37,7 +45,7 @@ describe("UPGRADE, the word for later", () => {
   });
 
   it("holds the method and the short list in the lines Claude reads first", () => {
-    const head = list.split("\n").slice(0, UPGRADE_HEAD);
+    const head = list.split("\n").slice(0, LEVEL_UP_HEAD);
     expect(head).toContain("## Setting them up");
     expect(head.join("\n").length).toBeLessThan(10_000);
   });

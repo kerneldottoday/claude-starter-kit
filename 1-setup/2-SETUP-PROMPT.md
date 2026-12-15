@@ -52,12 +52,12 @@ Read memory/me.md at the start of every session.
 - inbox/ = where I drop photos and documents for you to process.
 
 ## Magic words
-- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md. Then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type UPGRADE, I have an idea for you."
+- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md. Then tell me the RESUME keyword. If my notes show the same kind of task for the third time, end with: "Type LEVEL UP, I have an idea for you."
 - "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start by telling me in 3 lines where we are.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "interview me again" → redo the onboarding interview and update memory/me.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
-- "UPGRADE" → suggest one addition that fits what I really do: run curl (curl.exe on Windows) -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/UPGRADE.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. It has nothing to do with the /upgrade command, which is about paying for a bigger plan.
+- "LEVEL UP" → suggest one addition that fits what I really do: run curl (curl.exe on Windows) -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## Keep me safe and efficient
 - If our conversation gets long (context above ~150k tokens), suggest: "save", then /clear, then RESUME.

@@ -2,7 +2,7 @@ import { chosenArchetypes } from "./archetypes";
 import { normalizePicks } from "./selection";
 import { listOf } from "./text";
 import type { Archetype, CatalogItem, Language, Plan, Profile } from "./types";
-import { UPGRADE_HINT, upgradeRule } from "./upgrade";
+import { LEVEL_UP_HINT, levelUpRule } from "./levelUp";
 
 const PLAN_NAMES: Readonly<Record<Plan, string>> = { pro: "Pro", max: "Max", ultra: "Ultra" };
 
@@ -59,11 +59,11 @@ export function buildClaudeMd(profile: Profile, catalog: readonly CatalogItem[],
     "- The memory/ folder here is my save system. Claude Code's own automatic memory is a separate thing: never use it in place of \"save\".",
     "",
     "## Magic words",
-    `- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. ${UPGRADE_HINT}`,
+    `- "save" → update memory/<current project>.md (what we did, where we are, next step) and its line in memory/INDEX.md, then tell me the RESUME keyword. ${LEVEL_UP_HINT}`,
     '- "RESUME <NAME>" → read memory/<name>.md and continue where we stopped. Start with 3 lines on where we are.',
     '- "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.',
     '- "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.',
-    upgradeRule(profile.os),
+    levelUpRule(profile.os),
     "",
     "## My tools",
     ...tools,

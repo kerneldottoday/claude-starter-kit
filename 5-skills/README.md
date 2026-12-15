@@ -22,9 +22,9 @@ curl -fsSL --create-dirs -o .claude/skills/teach/SKILL.md https://raw.githubuser
 
 Each one is a single text file in `.claude/skills/` inside your `Claude` folder. Nothing is installed anywhere else. To remove a skill, delete its folder.
 
-## Later: UPGRADE
+## Later: LEVEL UP
 
-Once you have a few projects, type `UPGRADE` in your `Claude` folder. Claude reads your notes, sees what keeps coming back, and suggests one skill or tool at most. It picks from `UPGRADE.md`, the list in this folder, which is generated from the Startite catalog. (`/upgrade`, with a slash, is something else: the page to pay for a bigger plan.)
+Once you have a few projects, type `LEVEL UP` in your `Claude` folder. Claude reads your notes, sees what keeps coming back, and suggests one skill or tool at most. It picks from `LEVEL-UP.md`, the list in this folder, which is generated from the Startite catalog. (`UPGRADE.md` only points to it: the word had that name for a few hours.)
 
 ## Where they come from
 

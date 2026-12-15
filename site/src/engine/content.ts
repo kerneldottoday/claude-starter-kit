@@ -144,7 +144,7 @@ export const FAQ: readonly Card[] = [
   {
     id: "more",
     title: "How do I find more skills later?",
-    body: "Start light. Once you have a few projects, type UPGRADE in Claude: it reads your own notes, sees what keeps coming back, and suggests one addition, with who makes it and what it weighs. If you need nothing, it says so. Nothing is installed before your yes.",
+    body: "Start light. Once you have a few projects, type LEVEL UP in Claude: it reads your own notes, sees what keeps coming back, and suggests one addition, with who makes it and what it weighs. If you need nothing, it says so. Nothing is installed before your yes.",
   },
   {
     id: "comeback",
