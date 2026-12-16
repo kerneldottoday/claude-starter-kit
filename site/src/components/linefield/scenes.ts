@@ -12,11 +12,11 @@ export type SceneFn = (c: CanvasRenderingContext2D, w: number, h: number, t: num
 
 export const REST: Pointer = { x: 0.62, y: 0.35, near: 0 };
 
-const rnd = (i: number): number => {
+export const rnd = (i: number): number => {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
-const gray = (v: number): string => {
+export const gray = (v: number): string => {
   const g = Math.round(Math.max(0, Math.min(1, v)) * 255);
   return `rgb(${g},${g},${g})`;
 };
@@ -52,7 +52,7 @@ function crystal(c: CanvasRenderingContext2D, x: number, y: number, a: number, l
 }
 
 /** A branch growing in from one edge; the tips carry crystals. side: the edge it grows from. */
-function branch(c: CanvasRenderingContext2D, w: number, h: number, t: number, side: "left" | "right", push: number): void {
+export function branch(c: CanvasRenderingContext2D, w: number, h: number, t: number, side: "left" | "right", push: number): void {
   const dir = side === "left" ? 1 : -1;
   c.lineCap = "round";
   const grow = (x: number, y: number, a: number, len: number, depth: number, id: number): void => {
@@ -175,7 +175,7 @@ function gem(c: CanvasRenderingContext2D, cx: number, cy: number, size: number, 
   for (const g of glints.slice(0, 3)) sparkle(c, cx + g[0], cy + g[1], size * 0.16, 1);
 }
 
-function sparkle(c: CanvasRenderingContext2D, x: number, y: number, r: number, v: number): void {
+export function sparkle(c: CanvasRenderingContext2D, x: number, y: number, r: number, v: number): void {
   c.fillStyle = gray(v);
   c.beginPath();
   c.moveTo(x, y - r);

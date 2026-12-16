@@ -6,7 +6,7 @@ Thank you. This kit is for people who have never opened a terminal, so the best 
 
 Open an issue with the **I'm stuck** form. Say what you expected, what you saw, and paste a screenshot if you can. You don't need to know how to fix it. Every "I got lost here" makes the next reader's first day better.
 
-No GitHub account? Write to **contact@kernel.today**.
+No GitHub account? Write to **contact@startite.com**.
 
 ## Fixing the handbook
 

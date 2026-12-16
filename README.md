@@ -1,10 +1,10 @@
 # Startite · Claude Starter Kit
 
-> **New here? Start on the site: [startite.pages.dev](https://startite.pages.dev).**
+> **New here? Start on the site: [startite.com](https://startite.com).**
 > Pick what you want Claude to do and get one prompt that sets up Claude Code for you, on Mac, Windows or Linux.
 > Free, no account, no tracking. The site's code is in [`site/`](site/): read it before you paste anything.
 
-[![Startite: pick what you want, then get one prompt that sets up Claude Code for you](docs/demo.gif)](https://startite.pages.dev)
+[![Startite: pick what you want, then get one prompt that sets up Claude Code for you](docs/demo.gif)](https://startite.com)
 
 **What happens after you paste:** a real Claude Code session on Windows, sped up. Claude checks the folder, builds the workspace, reads the profile you bring from ChatGPT, asks a few questions with an answer ready for each, writes your roadmap, does the first save and turns on the status bar.
 
@@ -52,7 +52,7 @@ You don't need an account to read or copy anything here. You'll only need one la
 ## Stuck?
 
 Ask Claude first: describe what you see, paste the error. It's very good at that.
-Still stuck? Write to **contact@kernel.today**.
+Still stuck? Write to **contact@startite.com**.
 
 ## Helping a friend get started?
 

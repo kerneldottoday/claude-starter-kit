@@ -82,7 +82,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -211,7 +211,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -339,7 +339,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -469,7 +469,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -600,7 +600,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -737,7 +737,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -870,7 +870,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -995,7 +995,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -1122,7 +1122,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -1256,7 +1256,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -1389,7 +1389,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -1516,7 +1516,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -1646,7 +1646,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -1788,7 +1788,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -1927,7 +1927,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.
@@ -2056,7 +2056,7 @@ What is in this folder:
 - _trash/: nothing gets deleted, it goes here first.
 
 To leave Claude: type exit and press Enter.
-Stuck? Tell Claude what you see on screen. Still stuck: contact@kernel.today
+Stuck? Tell Claude what you see on screen. Still stuck: contact@startite.com
 
 Status bar gone (the line under the box where you type)? Paste this whole line in Claude and press Enter:
 /statusline Show one line, in this order, separated by " │ ": the model name and effort level; a folder emoji then the current folder name, then the git branch if any; "ctx" then the tokens now in the conversation (context_window.total_input_tokens, read as it is, never worked out from a percentage), like 120k, then context_window.used_percentage with a % sign, like 30%; "5h" then the 5-hour allowance left in % and the time until it resets, like 4h33; "7d" then the same for the 7-day allowance, like 6d19h, then my weekly pace "Δ" = the 7-day allowance used in % minus the share of those 7 days already gone in % (they end at its reset time), signed, like Δ-2%; finally "save" then the tokens now in the conversation divided by 200,000 as a percentage, capped at 100%, green under 50, yellow from 50, red at 100. Skip any piece whose data is missing. No network calls. Use only what is already installed on this computer (on Windows, PowerShell): do not install anything.

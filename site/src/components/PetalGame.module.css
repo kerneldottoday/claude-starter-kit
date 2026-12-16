@@ -1,0 +1,123 @@
+.stage {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 1100px;
+  overflow: hidden;
+  background: #000;
+}
+
+.canvas {
+  position: absolute;
+  inset: var(--header) 0 0;
+  width: 100%;
+  height: calc(100% - var(--header));
+  touch-action: pan-y;
+}
+
+.intro {
+  position: absolute;
+  isolation: isolate;
+  inset: calc(var(--header) + 9svh) 24px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+}
+
+/* The words stay readable on top of the lines. */
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: -60px max(-40px, calc(50% - 440px)) -46px;
+  z-index: -1;
+  background: radial-gradient(closest-side, #000 72%, transparent);
+}
+
+.stage[data-phase="playing"] .intro {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-14px);
+}
+
+.code {
+  margin: 0 0 8px;
+  font: 600 15px var(--mono);
+  color: var(--accent-ink);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.text {
+  max-width: 460px;
+  margin: 16px 0 26px;
+  color: #c4c4c4;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hint {
+  margin: 18px 0 0;
+  font: 400 13px/1.5 var(--mono);
+  color: #9a9a9a;
+}
+
+.hud {
+  position: absolute;
+  inset: calc(var(--header) + 24px) 24px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--max);
+  margin: 0 auto;
+  font: 600 34px/1 var(--mono);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.stage[data-phase="playing"] .hud {
+  opacity: 1;
+}
+
+.lives {
+  display: flex;
+  gap: 10px;
+}
+
+/* One petal per life left. */
+.lives i {
+  width: 18px;
+  height: 18px;
+  border-radius: 80% 0 80% 0;
+  background: var(--accent-ink);
+  transition: opacity 0.2s ease;
+}
+
+.lives i[data-left="false"] {
+  opacity: 0.2;
+}
+
+@media (max-width: 640px) {
+  .intro {
+    inset-block-start: calc(var(--header) + 6svh);
+  }
+  .text {
+    font-size: 17px;
+  }
+}

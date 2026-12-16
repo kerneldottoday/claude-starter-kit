@@ -30,6 +30,7 @@ const HELP: readonly FooterLink[] = [
 ];
 
 const LEGAL: readonly FooterLink[] = [
+  { label: "Legal & privacy", href: "/legal" },
   { label: "License", href: `${REPO_URL}/blob/main/LICENSE-CODE` },
   { label: "Security", href: `${REPO_URL}/blob/main/SECURITY.md` },
   { label: "GitHub", href: REPO_URL },

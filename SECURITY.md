@@ -4,7 +4,7 @@ This kit is made of prompts that people paste into an AI agent that can act on t
 
 ## Report privately
 
-Use **Report a vulnerability** in the Security tab of this repository, or write to **contact@kernel.today**. Please don't open a public issue for it.
+Use **Report a vulnerability** in the Security tab of this repository, or write to **contact@startite.com**. Please don't open a public issue for it.
 
 Include: which file, what you pasted, what Claude did, and your Claude Code version (`claude --version`).
 

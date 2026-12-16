@@ -24,7 +24,7 @@ A version number here means something a beginner can feel, not a list of feature
 - The prompts stay in the repo for people who prefer to copy
 
 ## 0.7 "Window": done, December 2026
-- A one-page website that writes your setup prompt: [startite.pages.dev](https://startite.pages.dev), with a Linux edition of the handbook
+- A one-page website that writes your setup prompt: [startite.com](https://startite.com), with a Linux edition of the handbook
 - `/lvlup`: what to add later, from your own notes, and the way out when you have outgrown the list
 
 ## 0.8 "Fresh"

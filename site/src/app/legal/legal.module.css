@@ -1,0 +1,65 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(var(--header) + 72px) 24px 96px;
+  color: #c4c4c4;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.code {
+  margin: 0 0 8px;
+  font: 600 15px var(--mono);
+  color: var(--accent-ink);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+
+.lead {
+  margin: 18px 0 8px;
+  font-size: 20px;
+  color: #ededed;
+}
+
+.date {
+  margin: 0;
+  font: 400 13px var(--mono);
+  color: #9a9a9a;
+}
+
+.page section {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.page h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.page section p {
+  margin: 0 0 14px;
+}
+
+.page ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.page li {
+  margin-bottom: 12px;
+}
+
+.page strong {
+  font-weight: 600;
+  color: #fff;
+}

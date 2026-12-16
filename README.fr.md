@@ -1,10 +1,10 @@
 # Startite · Claude Starter Kit (français)
 
-> **Vous débutez ? Commencez par le site : [startite.pages.dev](https://startite.pages.dev)** (en anglais pour l'instant).
+> **Vous débutez ? Commencez par le site : [startite.com](https://startite.com)** (en anglais pour l'instant).
 > Vous choisissez ce que Claude doit faire, et vous recevez un seul prompt qui installe Claude Code pour vous, sur Mac, Windows ou Linux.
 > Gratuit, sans compte, sans pistage. Le code du site est dans [`site/`](site/).
 
-[![Startite : choisissez ce que Claude doit faire, puis recevez un seul prompt qui installe Claude Code pour vous](docs/demo.gif)](https://startite.pages.dev)
+[![Startite : choisissez ce que Claude doit faire, puis recevez un seul prompt qui installe Claude Code pour vous](docs/demo.gif)](https://startite.com)
 
 **Ce qui se passe après le collage :** une vraie session de Claude Code sous Windows, accélérée. Claude vérifie le dossier, construit l'espace de travail, lit le profil apporté de ChatGPT, pose quelques questions avec une réponse prête pour chacune, écrit la feuille de route, fait le premier save et allume la barre d'état.
 
@@ -54,7 +54,7 @@ Pas besoin de compte pour lire ou copier quoi que ce soit ici. Il n'en faudra un
 ## Bloqué ?
 
 Demandez d'abord à Claude : décrivez ce que vous voyez, collez l'erreur. Il est très bon pour ça.
-Toujours bloqué ? Écrivez à **contact@kernel.today**.
+Toujours bloqué ? Écrivez à **contact@startite.com**.
 
 ## Vous aidez quelqu'un à démarrer ?
 

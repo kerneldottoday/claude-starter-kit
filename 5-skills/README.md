@@ -11,7 +11,7 @@ A skill is a small instruction file that teaches Claude one way of working. Thes
 
 ## How to get them
 
-The easy way: tick them on [startite.pages.dev](https://startite.pages.dev) (`lvlup` is always included). Claude then puts them in your `Claude` folder itself.
+The easy way: tick them on [startite.com](https://startite.com) (`lvlup` is always included). Claude then puts them in your `Claude` folder itself.
 
 By hand, from your `Claude` folder (on Windows, write `curl.exe` instead of `curl`):
 
