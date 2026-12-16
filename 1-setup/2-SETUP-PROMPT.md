@@ -57,7 +57,7 @@ Read memory/me.md at the start of every session.
 - "new project <name>" → create projects/<name>/, memory/<name>.md and a line in memory/INDEX.md.
 - "interview me again" → redo the onboarding interview and update memory/me.md.
 - "CHECKUP" → after a long break: run claude --version and tell me if Claude Code is up to date, ask me to type /mcp and help me reconnect any tool that no longer answers, then give me 3 lines on where each project in memory/INDEX.md stands.
-- "LEVEL UP" → suggest one addition that fits what I really do: run curl (curl.exe on Windows) -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
+- "LEVEL UP" → suggest one addition that fits what I really do: run curl (curl.exe on Windows) -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes. (/lvlup does the same.)
 
 ## Keep me safe and efficient
 - If our conversation gets long (context above ~150k tokens), suggest: "save", then /clear, then RESUME.
@@ -79,7 +79,7 @@ STEP 4 — Write memory/my-roadmap.md:
 - "My stack": the tools I should use, explained in one line each, adapted to my projects. Start with tools that need no account. Only suggest a service (GitHub, Vercel, etc.) when one of my projects needs it, and say why. To put a website online, use GitHub + Vercel: that's what my handbook teaches, so stay consistent with it.
 - One line on my worries: an honest answer to each.
 
-STEP 5 — Create memory/INDEX.md with a first line for a project called "home-base" (keyword: RESUME HOME-BASE). Then explain "save" and "RESUME" to me in 3 short sentences, and do my first "save" together.
+STEP 5 — Create memory/INDEX.md with a first line for a project called "home-base" (keyword: RESUME HOME-BASE). Then explain "save" and "RESUME" to me in 3 short sentences, and do my first "save" together. Last, add the /lvlup skill for later: run curl (curl.exe on Windows) -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md (one small text file in this folder; if a box asks to change a file in .claude, I choose Yes). Tell me in one line that it is for when I have a few projects.
 
 Finish by showing me the folder tree you created and telling me which mission you recommend I start with, and why.
 ```

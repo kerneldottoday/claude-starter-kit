@@ -37,7 +37,7 @@ You don't need an account to read or copy anything here. You'll only need one la
 | `2-status-bar/` | The one-line command for your status bar | Part 5 |
 | `3-missions/` | Your first three missions | Part 6 |
 | `4-stacks/` | Which tools to add, depending on what you want to do | Part 6 |
-| `5-skills/` | Three small skills for beginners: questions before building, diagrams instead of long texts, and short lessons to learn a subject | When you start a project |
+| `5-skills/` | Four small skills for beginners: questions before building, diagrams instead of long texts, short lessons to learn a subject, and `/lvlup`, a short check that suggests what to add | When you start a project |
 | `CHEATSHEET.md` | One page with everything that matters | Keep it open |
 | `handbook/` | The source of the book, to fix, translate or personalise it | Only if you're curious |
 

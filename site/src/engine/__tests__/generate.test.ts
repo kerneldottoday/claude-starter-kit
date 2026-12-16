@@ -201,7 +201,7 @@ describe("buildPrompt", () => {
       expect(prompt.match(/\/statusline Show one line/g), os).toHaveLength(1);
     }
     const fr = buildPrompt(profileFor("writer", "windows", { language: "fr" }), CATALOG, ARCHETYPES);
-    expect(fr).toContain("Keep the commands, the whole /statusline line and the words save, RESUME, /clear, CHECKUP and LEVEL UP as they are");
+    expect(fr).toContain("Keep the commands, the whole /statusline line and the words save, RESUME, /clear, CHECKUP, LEVEL UP and /lvlup as they are");
   });
 
   it("gives the Student and the Analyst tools that need no account, and the Marketer Anthropic's own plugin", () => {
@@ -223,7 +223,7 @@ describe("buildPrompt", () => {
     expect(mac).not.toContain("curl.exe");
     expect(win).toContain(`: curl.exe -fsSL --create-dirs -o .claude/skills/show-me/SKILL.md ${raw}/show-me/SKILL.md`);
     expect(win).toContain(`-o .claude/skills/teach/SKILL.md ${raw}/teach/SKILL.md`);
-    expect(win.match(/SKILL\.md https/g)).toHaveLength(2);
+    expect(win.match(/SKILL\.md https/g)).toHaveLength(3);
     for (const prompt of [mac, win]) {
       expect(prompt).toMatch(/nothing changes outside this folder/);
       expect(prompt).not.toMatch(/Tell me first that this one changes something outside my Claude folder: undefined/);

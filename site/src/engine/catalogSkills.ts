@@ -12,6 +12,7 @@ import type { CatalogItem, Pack, SetupStep } from "./types";
  * one text file per skill into the folder's own .claude/skills: code.claude.com/docs/en/skills ("Project" skills,
  * picked up within the current session, /reload-skills if one does not appear).
  * Added on 15/12/2026: teach, kept in the kit the same way, adapted from Matt Pocock's skill (github.com/mattpocock/skills, MIT);
+ * Added on 16/12/2026: lvlup, the command behind the words LEVEL UP. Always included, and it weighs nothing until it is typed.
  * humanizer (github.com/blader/humanizer, MIT): one skill, no hook, no server. Its install was run on an empty Claude Code 2.1.347.
  */
 
@@ -52,11 +53,33 @@ function kitSkillSteps(id: string): readonly SetupStep[] {
   ];
 }
 
+/** The command behind LEVEL UP. It only downloads the method (5-skills/LEVEL-UP.md): the skill itself never goes out of date. */
+export const LVLUP_SKILL_URL = `${KIT_SKILLS}/lvlup/SKILL.md`;
+
 function kitSkillNote(id: string, author = "Melvyn Malherbe"): string {
   return `It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "${id}" by ${author} (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /${id}. If Claude Code does not know /${id} yet, I type /reload-skills.`;
 }
 
 const PACK = { kind: "skill", os: ALL, needsAccount: null, origin: "anthropic", verifiedAt: CHECKED, setup: [], pack: "anthropic-skills", needsGit: true } as const;
+
+/** Among the essentials (catalog.ts): always included. */
+export const LVLUP_ITEM: CatalogItem = {
+  id: "lvlup",
+  name: "Level up (/lvlup)",
+  blurb: "For later: a short check of how you use Claude, and at most one thing to add",
+  category: "essentials",
+  kind: "skill",
+  os: ALL,
+  needsAccount: null,
+  origin: "startite",
+  source: KIT_SKILLS_PAGE,
+  verifiedAt: "2026-12-16",
+  setup: kitSkillSteps("lvlup"),
+  summary: "Adds /lvlup for later: Claude checks how you work and suggests one thing to add",
+  forClaude: "I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.",
+  locked: true,
+  note: "It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.",
+};
 
 export const SKILL_ITEMS: readonly CatalogItem[] = [
   {

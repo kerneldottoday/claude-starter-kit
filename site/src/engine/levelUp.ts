@@ -1,10 +1,12 @@
 import { DIRECTORY_URL } from "./catalogDirectory";
-import { PACKS } from "./catalogSkills";
+import { LVLUP_SKILL_URL, PACKS } from "./catalogSkills";
+import { NEW_PICKS, NEW_PICKS_DAYS, type NewPick } from "./newPicks";
 import type { CatalogItem, Os, SetupStep } from "./types";
 import { shortTokens, weigh } from "./weight";
 
 /**
- * LEVEL UP, the magic word for later: Claude reads the person's own notes and suggests one addition that fits.
+ * LEVEL UP, the magic word for later, and /lvlup, its command (5-skills/lvlup): Claude reads the person's own notes,
+ * finds their level and suggests one addition that fits. Both follow the same file, so the word copied months ago still works.
  * Their house rules only hold the word and the consent. The method and the tools are in 5-skills/LEVEL-UP.md,
  * downloaded when the word is typed: always up to date, and nothing to load at the start of a session.
  * Not called UPGRADE: Claude Code's own /upgrade command opens the page to pay for a bigger plan.
@@ -12,7 +14,8 @@ import { shortTokens, weigh } from "./weight";
  */
 export const LEVEL_UP_LIST_URL = "https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md";
 
-/** The method and the short list fit in these first lines: Claude reads them alone, then only the part of the tool it chose. */
+/** The method and the short list fit in these first lines: Claude reads them alone, then only the part of the tool it chose.
+ *  This number is written in house rules already copied on people's computers: never raise it, shorten the method instead. */
 export const LEVEL_UP_HEAD = 70;
 
 export function levelUpRule(os: Os): string {
@@ -27,25 +30,55 @@ export const LEVEL_UP_HINT = 'If my notes show the same kind of task for the thi
 const OS_LABEL: Readonly<Record<Os, string>> = { mac: "Mac", windows: "Windows", linux: "Linux" };
 const WHERE = { claude: "in Claude", browser: "in my web browser", terminal: "in a new terminal window", screen: "on my screen" } as const;
 
+/** What Claude shows first. The person reads their own habits in it, so every figure comes from their notes. */
+const CHECK = [
+  "```",
+  "YOUR LEVEL   2 · Regular",
+  "You do       newsletter (5 times), quotes in PDF (3 times)",
+  "You use      PDF & Word, Gmail",
+  "Asleep       Canva: never in your notes",
+  "NEXT         Sound like yourself (Humanizer)",
+  "```",
+];
+
 const HOW_TO_CHOOSE = [
   "# LEVEL UP: one addition at a time",
   "",
-  'This file is for Claude, when the person types LEVEL UP. "I" and "me" are the person.',
-  "It is generated from the Startite catalog (site/src/engine/levelUp.ts): don't edit it by hand.",
+  'This file is for Claude, when the person types /lvlup or LEVEL UP. "I" and "me" are the person. It is generated from the Startite catalog (site/src/engine/levelUp.ts): don\'t edit it by hand.',
   "",
   "## How to choose",
   "",
-  "1. **Find a real need.** In my notes (memory/, and what I left in projects/), look for a task that comes back, or a place where I got stuck. If nothing stands out, tell me that I need nothing for now, and stop there: that is a good answer.",
-  '2. **Look at what I have.** If something in "My tools" (CLAUDE.md) already does it, show me how to use that instead of adding a tool.',
-  '3. **Choose one tool below** that meets this need and works on my computer. Skip the ones I refused: they are in memory/home-base.md, under "Level ups".',
-  `4. **Nothing fits?** If it is a task of my own that I repeat, offer to turn it into a skill with "Make your own skills". If it is about an app I use, look for it in Claude's own directory (${DIRECTORY_URL}) and check three things: who makes it, what it asks for, what it can do.`,
-  "5. **Tell me in four short lines:** what you noticed in my notes, what the tool would change for me, who makes it (say it plainly when it is a community tool) and whether it needs an account, and its weight at the start of each session. Then ask me for a yes or a no.",
-  '6. **After a yes,** read its part under "Setting them up" (search for its name), follow the steps one by one, tell me what each command does in one plain line, add its line to "My tools", and show me how to try it on something of mine. **After a no,** don\'t insist.',
-  '7. Either way, write the date, the tool and my answer in memory/home-base.md, under "Level ups".',
-  "8. If one of my tools never shows up in my notes, tell me in one line that I can switch it off: /mcp for an app, /skills for a skill. Never remove it yourself.",
+  '1. **Read what is here:** "My tools" in CLAUDE.md, my notes in memory/, and the names in projects/ and .claude/skills/. My notes stay on this computer: never search the web with them.',
+  '2. **Find my level** from what you read, without asking me. **1 · Starting**: fewer than 3 projects (home-base doesn\'t count). **2 · Regular**: 3 projects or more. **3 · On your own**: 3 projects or more, and either 3 "yes" under "Level ups" in memory/home-base.md, or a skill I made myself in .claude/skills/ (grill-me, show-me, teach and lvlup come from Startite). It says where I am, it is not a grade.',
+  '3. **Find a real need:** a task that comes back in my notes, or a place where I got stuck. If nothing stands out, NEXT is "nothing for now", at any level: that is a good answer. Show me the check of step 6 and stop there (at level 3, go on to "The way out" if I haven\'t seen it yet).',
+  '4. **Look at what I have.** If something in "My tools" already does it, NEXT is to use that: show me how instead of adding a tool.',
+  `5. **Otherwise choose one tool below** that meets this need and works on my computer. Skip the ones I refused (they are under "Level ups"), and the lines marked NEW that were checked more than ${NEW_PICKS_DAYS} days ago. Nothing fits? At level 1, say so and stop. At level 2: for a task of my own that I repeat, offer to turn it into a skill with "Make your own skills"; for an app I use, look for it in Claude's own directory (${DIRECTORY_URL}) and check who makes it, what it asks for and what it can do. At level 3: NEXT is "the way out", the last part of this file; read it and give it to me instead of step 7.`,
+  "6. **Show me the check,** in my language, in this shape. Count only what is written in my notes, never guess a figure, and leave out a line that would be empty:",
+  ...CHECK,
+  '7. **Under it, in four short lines:** what you noticed, what the tool would change for me, who makes it (say it plainly when it is a community tool) and whether it needs an account, and its weight at the start of each session. Then ask me for a yes or a no. If something is asleep, add that I can switch it off: /mcp for an app, /skills for a skill. Never remove it yourself.',
+  '8. **After a yes,** read its part under "Setting them up" (search for its name), follow the steps one by one, tell me what each command does in one plain line, add its line to "My tools", and show me how to try it on something of mine. **After a no,** don\'t insist.',
+  '9. **Each time, add one line** in memory/home-base.md, under "Level ups": the date, my level, what you suggested (or "nothing"), and my answer, yes or no.',
+  `10. If .claude/skills/lvlup/SKILL.md is missing, end by offering me the command /lvlup, the same thing in one word. After a yes, run: curl (curl.exe on Windows) -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md ${LVLUP_SKILL_URL}`,
   "",
   "## The tools, in short",
   "",
+];
+
+/** Level 3 only: the list has nothing more to give, and that is the goal. Read when it is needed, so it stays out of the head. */
+const THE_WAY_OUT = [
+  "",
+  "## The way out",
+  "",
+  'Show this once, and write "way out shown" under "Level ups". Another day, one line is enough: the list has nothing new for me.',
+  "",
+  "Tell me that I have outgrown Startite's list, that this was the goal, and that my folder, my notes and my words keep working. Then give me these four doors, one short line each, starting with the one that fits what you saw in my notes:",
+  "",
+  "- **Choose:** type /plugin and open Discover, Anthropic's official shop, or look at https://claude.com/marketplace. Give me the word to search for. Startite has not checked what is there, and a plugin can run programs on my computer. So first: who makes it, what it asks for, what it can do.",
+  '- **Make:** turn a task I repeat into a skill of my own, with "Make your own skills".',
+  "- **Learn:** Anthropic's free lessons (https://academy.claude.com), and what to add when, by Claude Code's own team (https://code.claude.com/docs/en/features-overview).",
+  "- **Tidy:** /doctor checks the whole setup, /skill-doctor shows the skills I never use and what they weigh.",
+  "",
+  "If I ask what is popular right now, https://github.com/trending is the place to look. It shows what developers like this week, with no safety check: never install something for me from there without the same three questions and my yes.",
 ];
 
 function stepText(step: SetupStep): string {
@@ -81,20 +114,24 @@ function entry(item: CatalogItem): string {
   ].join("\n");
 }
 
+const isNew = (item: CatalogItem | NewPick): item is NewPick => "tokens" in item;
+
 /** One line per tool: enough to choose, and to say who makes it and what it weighs. */
-function short(item: CatalogItem, catalog: readonly CatalogItem[]): string {
-  const added = weigh(catalog, [item.id]).total - weigh(catalog, []).total;
+function short(item: CatalogItem | NewPick, catalog: readonly CatalogItem[]): string {
+  const added = isNew(item) ? item.tokens : weigh(catalog, [item.id]).total - weigh(catalog, []).total;
   const facts = [
+    ...(isNew(item) ? [`checked on ${item.verifiedAt}`] : []),
     maker(item),
     item.needsAccount ? `account: ${item.needsAccount}` : "no account",
     added > 0 ? `${shortTokens(added)} tokens` : "weighs almost nothing",
     ...(item.os.length < 3 ? [`${item.os.map((o) => OS_LABEL[o]).join(" and ")} only`] : []),
   ];
-  return `- **${item.name}**: ${item.blurb}. (${facts.join(" · ")})`;
+  return `- ${isNew(item) ? "NEW " : ""}**${item.name}**: ${item.blurb}. (${facts.join(" · ")})`;
 }
 
 /** The content of 5-skills/LEVEL-UP.md. `npx vitest run -u` writes it again after a change in the catalog. */
-export function buildLevelUpList(catalog: readonly CatalogItem[]): string {
-  const tools = catalog.filter((i) => i.locked !== true && (i.setup.length > 0 || i.connector !== undefined || i.pack !== undefined));
-  return `${[...HOW_TO_CHOOSE, ...tools.map((i) => short(i, catalog)), "", "## Setting them up", ...tools.flatMap((i) => ["", entry(i)])].join("\n")}\n`;
+export function buildLevelUpList(catalog: readonly CatalogItem[], fresh: readonly NewPick[] = NEW_PICKS): string {
+  const known = catalog.filter((i) => i.locked !== true && (i.setup.length > 0 || i.connector !== undefined || i.pack !== undefined));
+  const tools = [...known, ...fresh];
+  return `${[...HOW_TO_CHOOSE, ...tools.map((i) => short(i, catalog)), "", "## Setting them up", ...tools.flatMap((i) => ["", entry(i)]), ...THE_WAY_OUT].join("\n")}\n`;
 }

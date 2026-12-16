@@ -28,7 +28,7 @@ export function buildStartHere(os: Os): string {
     "- RESUME and a project name: Claude picks up where you stopped.",
     "- /clear: empties a long conversation. Type save first.",
     "- CHECKUP: after a long break, Claude checks that everything still works.",
-    "- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.",
+    "- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.",
     "",
     "What is in this folder:",
     "- CLAUDE.md: your house rules. Change them any time, or ask Claude to.",

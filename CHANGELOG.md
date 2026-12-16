@@ -5,6 +5,9 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
+- **Site and kit, `/lvlup`**: `LEVEL UP` is now also a command, always included. It shows a short check drawn from your own notes (your level, what you do most, what you use, what sleeps) and suggests one addition at most. Three levels: starting, regular, on your own. The day the list has nothing more for you, it says so and shows the way out: Anthropic's marketplace, skills you make yourself, free lessons, `/doctor`. Your notes never leave your computer. The words `LEVEL UP` follow the same method, also in folders set up before today. The catalog now holds 41 entries (41 at most).
+- **Site, "Why start small?"**: one paragraph above the tools, and the answer about finding more skills later says what comes next.
+- **Kit, room for new tools**: the list read by `/lvlup` can carry up to three recent tools marked NEW, tried and weighed first. Claude skips one that nobody has checked for 60 days. None yet.
 - **Site and kit, a sixth magic word**: `LEVEL UP`. Once you have a few projects, Claude reads your own notes, sees what keeps coming back and suggests one addition at most, with who makes it and what it weighs; or it says you need nothing. Nothing is installed before your yes. The list it reads is `5-skills/LEVEL-UP.md`, generated from the site's catalog. At the third similar task, `save` reminds you of the word. (It was called `UPGRADE` for a few hours: Claude Code's own `/upgrade` opens the page to pay for a bigger plan. The old list address still leads to the new one.)
 - **Site, what your setup weighs**: click a profile and the crystal comes to the corner of the page. It shows how many tokens your tools add at the start of each session, the three heaviest, and the same figure next to a long chat. Every tool was measured on 15 December 2026 (Claude Code 2.1.347). Close it and it stays closed.
 - **Site, 15 tips**: the crystal at the bottom of the page now gives a tip per click to make your plan last longer, also with the keyboard and with animations paused.
@@ -32,6 +35,8 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 - Licenses: CC BY 4.0 for the handbook and prompts, MIT for the build scripts. Photos keep the Unsplash License.
 
 ### Fixed
+- **Site**: "We only add tools that are official" was no longer true since the community shelf. The page now says what is: useful to beginners, free to start, made by someone we can name.
+- **Roadmap**: it still ruled out a Linux edition, and planned a website that has been online since December.
 - **Handbook, Part 5**: the status bar example and its table now show `ctx 120k 30%` and `save 60%`, like the bar the kit's line builds today. The three PDFs are rebuilt.
 - **Status bar line, kit and site**: the kit's line worked the tokens out from a percentage that, since Claude Code 2.1.336, counts against the auto-compact window (near 400k), not the whole window: it showed about 2.5 times too many tokens and turned "save" red far too early. The line now reads the tokens as they are and shows `ctx 120k 30%`: 30% of the way to the point where Claude Code shortens the conversation by itself. The site and the kit share one line (a test keeps them equal), with the weekly pace "Δ" on both.
 - **Site, Gmail, Google Calendar and Google Drive are made by Google**: the page said "By Anthropic". Claude's own directory says "Made by Google"; the labels now say so.

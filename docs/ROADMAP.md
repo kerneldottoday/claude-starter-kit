@@ -23,8 +23,12 @@ A version number here means something a beginner can feel, not a list of feature
 - The kit as a Claude Code plugin: one line to install, then `/setup` runs the welcome interview, and `save` / `RESUME` work out of the box
 - The prompts stay in the repo for people who prefer to copy
 
-## 0.7 "Window"
-- A one-page website for the kit, a short demo of the welcome interview, a preview image for sharing
+## 0.7 "Window": done, December 2026
+- A one-page website that writes your setup prompt: [startite.pages.dev](https://startite.pages.dev), with a Linux edition of the handbook
+- `/lvlup`: what to add later, from your own notes, and the way out when you have outgrown the list
+
+## 0.8 "Fresh"
+- A weekly look at what is new: five candidates at most, each one read, tried and weighed before `/lvlup` may suggest it
 
 ## 1.0 "Promise"
 - Every command in the book checked against the official docs at release
@@ -33,4 +37,4 @@ A version number here means something a beginner can feel, not a list of feature
 - A monthly check that a Claude Code update didn't break a page of the book
 
 ## Not planned
-- A Linux edition (Linux users rarely need this book), a video course, anything paid.
+- An expert mode or a giant catalog: Claude's own directory does that better. A video course, anything paid.

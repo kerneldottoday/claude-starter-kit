@@ -11,8 +11,8 @@ describe("catalog data", () => {
     expect(() => validateCatalog(CATALOG, CATEGORIES)).not.toThrow();
   });
 
-  it("stays small: 40 entries max", () => {
-    expect(CATALOG.length).toBeLessThanOrEqual(40);
+  it("stays small: 41 entries max", () => {
+    expect(CATALOG.length).toBeLessThanOrEqual(41);
   });
 
   it("never needs an API key", () => {

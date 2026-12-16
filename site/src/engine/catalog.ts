@@ -1,13 +1,13 @@
 import { BUILDER_ITEMS } from "./catalogBuilder";
 import { DIRECTORY_ITEMS } from "./catalogDirectory";
-import { GIT_HELP, RELOAD, SKILL_ITEMS } from "./catalogSkills";
+import { GIT_HELP, LVLUP_ITEM, RELOAD, SKILL_ITEMS } from "./catalogSkills";
 import type { CatalogItem, Category } from "./types";
 
 export { DIRECTORY_URL } from "./catalogDirectory";
 export { PACKS } from "./catalogSkills";
 
 /**
- * The Startite catalog: 40 entries max, never an API key. Every entry says who makes it (origin).
+ * The Startite catalog: 41 entries max, never an API key. Every entry says who makes it (origin).
  * Community tools sit in their own category, are never ticked for the person and never part of a profile.
  * verifiedAt = date of the last manual check against the official docs (null = not verified yet).
  */
@@ -174,6 +174,7 @@ const BASE_ITEMS: readonly CatalogItem[] = [
     locked: true,
     note: SOUND_NOTE,
   },
+  LVLUP_ITEM,
   {
     id: "documents",
     name: "PDF, Word, Excel & PowerPoint",

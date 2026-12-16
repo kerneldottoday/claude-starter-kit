@@ -104,6 +104,12 @@ export const PROMISES: readonly string[] = [
   "tell you when a tool is not verified yet, and check its docs first",
 ];
 
+/** Right above the tools: why the page ticks a few of them, and what comes later. */
+export const WHY_FEW = {
+  title: "Why start small?",
+  body: "On day one, you can't know what you'll need. So we start you with a few tools we checked, and you learn to use them well. After a few projects, your own work shows what's missing: type /lvlup, and Claude suggests one thing to add, or nothing.",
+} as const;
+
 /** The hero's "Honest by design" list. Kept out of PROMISES so nothing is said twice. */
 export const HONEST: readonly string[] = [
   "No account, no cookies, no tracking.",
@@ -144,7 +150,8 @@ export const FAQ: readonly Card[] = [
   {
     id: "more",
     title: "How do I find more skills later?",
-    body: "Start light. Once you have a few projects, type LEVEL UP in Claude: it reads your own notes, sees what keeps coming back, and suggests one addition, with who makes it and what it weighs. If you need nothing, it says so. Nothing is installed before your yes.",
+    body: "Start light. Once you have a few projects, type /lvlup in Claude: it reads your own notes, shows what you do most and which tools sleep, and suggests one addition, with who makes it and what it weighs. If you need nothing, it says so. Nothing is installed before your yes. And the day our list is too small for you, it tells you, and shows you where to go next: Anthropic's own marketplace, skills you make yourself, and free lessons.",
+    link: { label: "See Anthropic's marketplace", href: OFFICIAL.marketplace },
   },
   {
     id: "comeback",

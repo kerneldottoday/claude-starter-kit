@@ -325,7 +325,7 @@
     <tr><td><code>RESUME TRIP-BOOK</code></td><td>Reads the notes, tells you in 3 lines where you are, carries on</td></tr>
     <tr><td><code>interview me again</code></td><td>Updates what it knows about you</td></tr>
     <tr><td><code>CHECKUP</code></td><td>After a long break: checks that Claude Code and your tools still work, then sums up your projects</td></tr>
-    <tr><td><code>LEVEL UP</code></td><td>Once you have a few projects: reads your notes and suggests one skill or tool to add, or says you need nothing</td></tr>
+    <tr><td><code>LEVEL UP</code> or <code>/lvlup</code></td><td>Once you have a few projects: shows your level, what you use and what sleeps, then suggests one thing to add, or nothing</td></tr>
   </table>
   <h2>A typical day</h2>
   <pre class="mac linux">cd ~/Claude &amp;&amp; claude
@@ -451,7 +451,7 @@
 
 <section class="page">
   <h1>Your Stack</h1>
-  <p>A <strong>stack</strong> is just the set of tools you use together. The golden rule: <strong>start with nothing</strong>. Claude Code plus your computer already does a lot. Add a tool only when a project actually needs it. Your roadmap picked yours; here's the menu (detailed in <code>4-stacks/STACKS.md</code>):</p>
+  <p>A <strong>stack</strong> is just the set of tools you use together. The golden rule: <strong>start with nothing</strong>. Claude Code plus your computer already does a lot. On day one, you can't know what you'll need: your projects will tell. Your roadmap picked yours; here's the menu (detailed in <code>4-stacks/STACKS.md</code>):</p>
   <table>
     <tr><th>If you want to…</th><th>Start with</th><th>Add when needed</th></tr>
     <tr><td>Create</td><td>PDFs, HTML pages</td><td>Canva · GitHub + Vercel</td></tr>
@@ -467,7 +467,7 @@
     <li><strong>Vercel</strong> — puts a website online straight from GitHub. Free for personal sites.</li>
     <li><strong>Python</strong> — the language Claude uses for scripts. It installs it when needed.</li>
     <li><strong>HTML / CSS</strong> — what every web page is made of: content, then style.</li>
-    <li><strong>Skills</strong> — ready-made know-how you add to Claude: documents, posters, better-looking pages, lessons. They sleep until needed. Want more later? Type <code>LEVEL UP</code>.</li>
+    <li><strong>Skills</strong> — ready-made know-how you add to Claude: documents, posters, better-looking pages, lessons. They sleep until needed. Type <code>/lvlup</code> for the next one; when our list gets too small for you, it shows where to go.</li>
   </ul>
   <div class="box"><p><b class="lead">The question that saves money:</b> "Do I really need this tool for my project, or can we do without?" Ask it every time someone (including Claude) suggests a new service.</p></div>
   <div class="box"><p><b class="lead">The question that keeps you safe:</b> "Who makes this tool?" Anthropic, the company behind the app, or an independent author. A community tool can be excellent; it is simply yours to choose, never something added behind your back. The Startite site writes the answer on every tool.</p></div>
@@ -548,7 +548,7 @@
   <table>
     <tr><td><code>RESUME NAME</code></td><td>pick a project back up</td><td><code>save</code></td><td>write down where you are</td></tr>
     <tr><td><code>new project x</code></td><td>start a project</td><td><code>interview me again</code></td><td>update your profile</td></tr>
-    <tr><td><code>CHECKUP</code></td><td>back after a long break</td><td><code>LEVEL UP</code></td><td>one idea of what to add</td></tr>
+    <tr><td><code>CHECKUP</code></td><td>back after a long break</td><td><code>/lvlup</code></td><td>your level, and one idea of what to add</td></tr>
     <tr><td><code>claude update</code></td><td>newest Claude Code (terminal)</td><td></td><td></td></tr>
   </table>
   <h2>Commands</h2>

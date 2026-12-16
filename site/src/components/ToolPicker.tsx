@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { ARCHETYPES, chosenArchetypes, MAX_ARCHETYPES } from "@/engine/archetypes";
 import { CATALOG, CATEGORIES, DIRECTORY_URL } from "@/engine/catalog";
+import { WHY_FEW } from "@/engine/content";
 import { OS_NAME } from "@/engine/install";
 import { makerColor } from "@/engine/makerColors";
 import { shortTokens, weigh } from "@/engine/weight";
@@ -113,6 +114,9 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
         </p>
       ))}
 
+      <p className={styles.whyFew}>
+        <strong>{WHY_FEW.title}</strong> {WHY_FEW.body}
+      </p>
       <div className={styles.grid}>
         {CATEGORIES.map((cat) => {
           const items = CATALOG.filter((i) => i.category === cat.id && i.os.includes(os));

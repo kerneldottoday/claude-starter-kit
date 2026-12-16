@@ -47,6 +47,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - Google Drive is connected: search it when I mention one of my documents.
 - When I ask a question about the world, search the web and always give me your sources as links.
@@ -72,7 +73,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -108,6 +109,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): f="\${CLAUDE_PROJECT_DIR:-$PWD}/.claude/sounds/startite-pop.wav"; [ -f "$f" ] || f=/System/Library/Sounds/Glass.aiff; afplay "$f"
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
@@ -172,6 +176,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - Google Drive is connected: search it when I mention one of my documents.
 - When I ask a question about the world, search the web and always give me your sources as links.
@@ -197,7 +202,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -233,6 +238,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): $d = $env:CLAUDE_PROJECT_DIR; if (-not $d) { $d = (Get-Location).Path }; $f = Join-Path $d '.claude\\sounds\\startite-pop.wav'; if (-not (Test-Path $f)) { $f = $env:windir + '\\Media\\Windows Notify System Generic.wav' }; (New-Object Media.SoundPlayer $f).PlaySync()
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
@@ -297,6 +305,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - Gmail is connected. Never send an email without showing me the draft first.
 - Zapier is connected. Describe each automation in one line and ask before turning it on.
 - Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
@@ -321,7 +330,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -357,6 +366,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): f="\${CLAUDE_PROJECT_DIR:-$PWD}/.claude/sounds/startite-pop.wav"; [ -f "$f" ] || f=/System/Library/Sounds/Glass.aiff; afplay "$f"
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - Connectors (Gmail and Zapier): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
    · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
    · Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
@@ -423,6 +435,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - Gmail is connected. Never send an email without showing me the draft first.
 - Zapier is connected. Describe each automation in one line and ask before turning it on.
 - Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
@@ -447,7 +460,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -483,6 +496,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): $d = $env:CLAUDE_PROJECT_DIR; if (-not $d) { $d = (Get-Location).Path }; $f = Join-Path $d '.claude\\sounds\\startite-pop.wav'; if (-not (Test-Path $f)) { $f = $env:windir + '\\Media\\Windows Notify System Generic.wav' }; (New-Object Media.SoundPlayer $f).PlaySync()
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - Connectors (Gmail and Zapier): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
    · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
    · Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
@@ -549,6 +565,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - GitHub is set up (gh). Explain what a commit and a push are the first time we use them.
 - Vercel is connected: to put a website online, use GitHub + Vercel.
 - When I ask a question about the world, search the web and always give me your sources as links.
@@ -574,7 +591,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -610,6 +627,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): f="\${CLAUDE_PROJECT_DIR:-$PWD}/.claude/sounds/startite-pop.wav"; [ -f "$f" ] || f=/System/Library/Sounds/Glass.aiff; afplay "$f"
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
    - Tell me first that this one changes something outside my Claude folder: the GitHub program (gh), installed on my computer.
    - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
@@ -682,6 +702,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - GitHub is set up (gh). Explain what a commit and a push are the first time we use them.
 - Vercel is connected: to put a website online, use GitHub + Vercel.
 - When I ask a question about the world, search the web and always give me your sources as links.
@@ -707,7 +728,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -743,6 +764,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): $d = $env:CLAUDE_PROJECT_DIR; if (-not $d) { $d = (Get-Location).Path }; $f = Join-Path $d '.claude\\sounds\\startite-pop.wav'; if (-not (Test-Path $f)) { $f = $env:windir + '\\Media\\Windows Notify System Generic.wav' }; (New-Object Media.SoundPlayer $f).PlaySync()
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - GitHub: Keep your projects safe online and publish websites. Needs an account: GitHub (free).
    - Tell me first that this one changes something outside my Claude folder: the GitHub program (gh), installed on my computer.
    - Ask me to do this in my web browser, then wait until I say "done": Create a free account on github.com if you don't have one.
@@ -813,6 +837,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - Canva is connected: use it for visuals, posters and social posts.
 - I have the frontend-design skill: use it each time you build or restyle a web page for me.
 - I have the canvas-design skill: use it when I ask for a poster, a cover or a visual.
@@ -836,7 +861,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -872,6 +897,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): f="\${CLAUDE_PROJECT_DIR:-$PWD}/.claude/sounds/startite-pop.wav"; [ -f "$f" ] || f=/System/Library/Sounds/Glass.aiff; afplay "$f"
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - Connectors (Canva): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
    · Canva: Create and edit Canva designs from Claude. Needs an account: Canva.
    - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Canva, and log in to each one to allow access.
@@ -934,6 +962,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - Canva is connected: use it for visuals, posters and social posts.
 - I have the frontend-design skill: use it each time you build or restyle a web page for me.
 - I have the canvas-design skill: use it when I ask for a poster, a cover or a visual.
@@ -957,7 +986,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -993,6 +1022,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): $d = $env:CLAUDE_PROJECT_DIR; if (-not $d) { $d = (Get-Location).Path }; $f = Join-Path $d '.claude\\sounds\\startite-pop.wav'; if (-not (Test-Path $f)) { $f = $env:windir + '\\Media\\Windows Notify System Generic.wav' }; (New-Object Media.SoundPlayer $f).PlaySync()
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - Connectors (Canva): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
    · Canva: Create and edit Canva designs from Claude. Needs an account: Canva.
    - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Canva, and log in to each one to allow access.
@@ -1055,6 +1087,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - When I ask a question about the world, search the web and always give me your sources as links.
 - Canva is connected: use it for visuals, posters and social posts.
@@ -1080,7 +1113,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -1116,6 +1149,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): f="\${CLAUDE_PROJECT_DIR:-$PWD}/.claude/sounds/startite-pop.wav"; [ -f "$f" ] || f=/System/Library/Sounds/Glass.aiff; afplay "$f"
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
@@ -1185,6 +1221,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - When I ask a question about the world, search the web and always give me your sources as links.
 - Canva is connected: use it for visuals, posters and social posts.
@@ -1210,7 +1247,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -1246,6 +1283,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): $d = $env:CLAUDE_PROJECT_DIR; if (-not $d) { $d = (Get-Location).Path }; $f = Join-Path $d '.claude\\sounds\\startite-pop.wav'; if (-not (Test-Path $f)) { $f = $env:windir + '\\Media\\Windows Notify System Generic.wav' }; (New-Object Media.SoundPlayer $f).PlaySync()
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
@@ -1315,6 +1355,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - Gmail is connected. Never send an email without showing me the draft first.
 - Google Calendar is connected. Ask me before creating or changing an event.
 - Google Drive is connected: search it when I mention one of my documents.
@@ -1339,7 +1380,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -1375,6 +1416,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): f="\${CLAUDE_PROJECT_DIR:-$PWD}/.claude/sounds/startite-pop.wav"; [ -f "$f" ] || f=/System/Library/Sounds/Glass.aiff; afplay "$f"
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - Connectors (Gmail, Google Calendar and Google Drive): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
    · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
    · Google Calendar: See your week, find free time, plan events. Needs an account: Google.
@@ -1438,6 +1482,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - Gmail is connected. Never send an email without showing me the draft first.
 - Google Calendar is connected. Ask me before creating or changing an event.
 - Google Drive is connected: search it when I mention one of my documents.
@@ -1462,7 +1507,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -1498,6 +1543,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): $d = $env:CLAUDE_PROJECT_DIR; if (-not $d) { $d = (Get-Location).Path }; $f = Join-Path $d '.claude\\sounds\\startite-pop.wav'; if (-not (Test-Path $f)) { $f = $env:windir + '\\Media\\Windows Notify System Generic.wav' }; (New-Object Media.SoundPlayer $f).PlaySync()
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - Connectors (Gmail, Google Calendar and Google Drive): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
    · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
    · Google Calendar: See your week, find free time, plan events. Needs an account: Google.
@@ -1561,6 +1609,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - When I ask a question about the world, search the web and always give me your sources as links.
 - Claude Academy is connected: when I ask how to do something with Claude, look there first and give me the lesson's link.
@@ -1588,7 +1637,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -1624,6 +1673,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): f="\${CLAUDE_PROJECT_DIR:-$PWD}/.claude/sounds/startite-pop.wav"; [ -f "$f" ] || f=/System/Library/Sounds/Glass.aiff; afplay "$f"
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
@@ -1699,6 +1751,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - When I ask a question about the world, search the web and always give me your sources as links.
 - Claude Academy is connected: when I ask how to do something with Claude, look there first and give me the lesson's link.
@@ -1726,7 +1779,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -1762,6 +1815,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): $d = $env:CLAUDE_PROJECT_DIR; if (-not $d) { $d = (Get-Location).Path }; $f = Join-Path $d '.claude\\sounds\\startite-pop.wav'; if (-not (Test-Path $f)) { $f = $env:windir + '\\Media\\Windows Notify System Generic.wav' }; (New-Object Media.SoundPlayer $f).PlaySync()
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
@@ -1837,6 +1893,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - Google Drive is connected: search it when I mention one of my documents.
 - When I ask a question about the world, search the web and always give me your sources as links.
@@ -1861,7 +1918,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -1897,6 +1954,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): f="\${CLAUDE_PROJECT_DIR:-$PWD}/.claude/sounds/startite-pop.wav"; [ -f "$f" ] || f=/System/Library/Sounds/Glass.aiff; afplay "$f"
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
@@ -1962,6 +2022,7 @@ Write CLAUDE.md with exactly this content:
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
+- I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - Google Drive is connected: search it when I mention one of my documents.
 - When I ask a question about the world, search the web and always give me your sources as links.
@@ -1986,7 +2047,7 @@ Words to remember:
 - RESUME and a project name: Claude picks up where you stopped.
 - /clear: empties a long conversation. Type save first.
 - CHECKUP: after a long break, Claude checks that everything still works.
-- LEVEL UP: once you have a few projects, Claude reads your notes and suggests one thing to add.
+- /lvlup (or LEVEL UP): once you have a few projects, Claude checks how you work and suggests one thing to add.
 
 What is in this folder:
 - CLAUDE.md: your house rules. Change them any time, or ask Claude to.
@@ -2022,6 +2083,9 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - The sound is "startite-pop", a free sound by Kenney (public domain, CC0). Download it into this folder, then play it once (on Windows, in PowerShell) so I hear it now. If the download fails, skip it: the command then plays my computer's own notification sound. Then add two hooks to .claude/settings.json in this folder (create it if it is missing, keep every other setting as it is): one under "Stop" and one under "Notification" with "matcher": "permission_prompt". Each is {"type": "command", "command": <the play command below, exactly>, "async": true}; on Windows add "shell": "powershell" to each. Read the file back to check it is valid JSON. Tell me that from now on I hear this sound when you have finished and when a box waits for my answer, and that I can say "no sound" any time.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/sounds/startite-pop.wav https://raw.githubusercontent.com/kerneldottoday/startite/main/sounds/startite-pop.wav
    - Run this command yourself (Claude Code will ask me to allow it): $d = $env:CLAUDE_PROJECT_DIR; if (-not $d) { $d = (Get-Location).Path }; $f = Join-Path $d '.claude\\sounds\\startite-pop.wav'; if (-not (Test-Path $f)) { $f = $env:windir + '\\Media\\Windows Notify System Generic.wav' }; (New-Object Media.SoundPlayer $f).PlaySync()
+- Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
+   - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
+   - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 - PDF, Word, Excel & PowerPoint: Official Anthropic skills to create and edit real office files.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
