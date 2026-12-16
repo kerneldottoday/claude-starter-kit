@@ -115,7 +115,7 @@ def build_one(page, os_key: str, edition: dict, out: pathlib.Path) -> None:
     writer = PdfWriter()
     for part in ("cover.pdf", "body.pdf"):
         writer.append(str(tmp / part))
-    writer.add_metadata({"/Title": f"Handbook for New Claude Users ({EDITIONS[os_key]})", "/Author": "Kernel"})
+    writer.add_metadata({"/Title": f"Handbook for New Claude Users ({EDITIONS[os_key]})", "/Author": "Yankel"})
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("wb") as fh:
         writer.write(fh)

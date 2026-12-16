@@ -1,6 +1,6 @@
 import { CATALOG } from "@/engine/catalog";
 import { WATCH } from "@/engine/watch";
-import { CONTACT_EMAIL, HANDBOOK_URL, KERNEL_URL, OFFICIAL, REPO_URL, SUGGEST_URL } from "@/site";
+import { CONTACT_EMAIL, HANDBOOK_URL, OFFICIAL, REPO_URL, SUGGEST_URL } from "@/site";
 import { GiantLogo } from "./GiantLogo";
 import { MotionToggle } from "./MotionToggle";
 import styles from "./Footer.module.css";
@@ -113,7 +113,9 @@ export function Footer() {
               </div>
               <div>
                 <p className={styles.label}>Made by</p>
-                <LinkList links={[{ label: "Kernel", href: KERNEL_URL }]} className={styles.small} />
+                <ul className={styles.small}>
+                  <li>Yankel, with Claude</li>
+                </ul>
               </div>
             </div>
             <OpenSourceBadge />

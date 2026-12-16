@@ -26,7 +26,7 @@ export default function Legal() {
 
         <section>
           <h2>Who makes this site</h2>
-          <p>Startite is published by Kernel, in France. To reach a human, write to {mail}.</p>
+          <p>Startite is a personal, free and open source project by Yankel, in France. It sells nothing and shows no ads. To reach a human, write to {mail}.</p>
           <p>
             The site is hosted by Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA (
             <a href="https://www.cloudflare.com">cloudflare.com</a>).

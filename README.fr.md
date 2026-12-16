@@ -66,6 +66,6 @@ Vous avez bloqué quelque part ? C'est l'information la plus utile : ouvrez une 
 
 ## Licence
 
-Livre, prompts et textes : [CC BY 4.0](LICENSE) (partagez et adaptez en citant « Claude Starter Kit by Kernel »). Scripts de fabrication : [MIT](LICENSE-CODE). Photos : licence Unsplash, créditées à la fin du livre.
+Livre, prompts et textes : [CC BY 4.0](LICENSE) (partagez et adaptez en citant « Startite by Yankel »). Scripts de fabrication : [MIT](LICENSE-CODE). Photos : licence Unsplash, créditées à la fin du livre.
 
 *Projet indépendant, ni conçu ni approuvé par Anthropic. Claude et Claude Code sont des marques d'Anthropic.*
