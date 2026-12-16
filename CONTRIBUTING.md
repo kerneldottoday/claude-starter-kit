@@ -26,6 +26,7 @@ Rules of the house:
 - **Check commands against the official docs** (code.claude.com/docs) before writing them. Claude Code changes fast; put the docs link in your pull request.
 - **Mac and Windows.** Text that differs uses `<span class="mac">` / `<span class="win">`.
 - **The PDFs follow the book.** Readers download `guide/*.pdf`, not the HTML. A change in `handbook/`, or on the site when the book talks about the same thing, ships with the three PDFs rebuilt, in the same commit.
+- **A skill that changes gets a new version.** Raise `version` in its `SKILL.md` and in `site/src/engine/skillVersions.ts`, with a few plain words on what changed: that is how people hear about it. A test fails if you forget.
 - **No personal details** in the repo. Personal editions stay on your computer (`*.local.json` is ignored by git).
 
 ## Translations

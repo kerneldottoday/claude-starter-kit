@@ -45,7 +45,7 @@ describe("LEVEL UP, the word for later", () => {
     expect(shorts).toHaveLength(offered.length);
     offered.forEach((i, n) => expect(shorts[n]).toContain(`- **${i.name}**: ${i.blurb}. (`));
     for (const s of shorts) expect(s).toMatch(/(tokens|almost nothing)/);
-    const entries = (list.split("\n## The way out\n")[0] ?? "").split("\n### ").slice(1);
+    const entries = (list.split("\n## Updating a Startite skill\n")[0] ?? "").split("\n### ").slice(1);
     expect(entries.map((e) => e.split("\n")[0])).toEqual(offered.map((i) => i.name));
     for (const e of entries) expect(e).toMatch(/- Steps:\n  - .+[^]*- Line for "My tools": .+/);
   });
@@ -76,7 +76,7 @@ describe("LEVEL UP, the word for later", () => {
   it("finds the level from the notes, shows the check, and keeps the notes on the computer", () => {
     const head = list.split("\n").slice(0, LEVEL_UP_HEAD).join("\n");
     for (const level of ["1 · Starting", "2 · Regular", "3 · On your own"]) expect(head).toContain(`**${level}**`);
-    for (const row of ["YOUR LEVEL", "You do", "You use", "Asleep", "NEXT"]) expect(head).toMatch(new RegExp(`^${row} `, "m"));
+    for (const row of ["YOUR LEVEL", "You do", "You use", "Asleep", "UPDATE", "NEXT"]) expect(head).toMatch(new RegExp(`^${row} `, "m"));
     expect(head).toContain("never search the web with them");
     expect(skill).toContain("Their notes stay here");
   });

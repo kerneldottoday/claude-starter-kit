@@ -38,7 +38,7 @@ export const PACKS: readonly Pack[] = [
   },
 ];
 
-const KIT_SKILLS = "https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills";
+export const KIT_SKILLS = "https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills";
 const KIT_SKILLS_PAGE = "https://github.com/kerneldottoday/startite/tree/main/5-skills";
 const KIT_CHECKED = "2026-12-13";
 const DEC_15 = "2026-12-15";

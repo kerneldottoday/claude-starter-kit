@@ -1,6 +1,8 @@
 ---
 name: show-me
 description: Explain the current topic with the smallest picture that makes the point - a short text diagram, a tree, a before and after, a table, or one simple page opened in the browser. Use when the person says "show me" or types /show-me, asks for a diagram or a sketch, or says they do not understand an explanation.
+metadata:
+  version: "1.0"
 ---
 
 Show it instead of describing it. No introduction: pick the smallest picture that makes the point, put one or two sentences next to it, and stop.

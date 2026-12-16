@@ -5,6 +5,7 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
+- **New versions of the Startite skills**: each skill now carries a version. `/lvlup` and the site's update prompt compare your copy with today's, say what changed, and ask. Your old copy goes to `_trash/`, and anything you added yourself is shown to you first.
 - **Site and kit, `/lvlup`**: `LEVEL UP` is now also a command, always included. It shows a short check drawn from your own notes (your level, what you do most, what you use, what sleeps) and suggests one addition at most. Three levels: starting, regular, on your own. The day the list has nothing more for you, it says so and shows the way out: Anthropic's marketplace, skills you make yourself, free lessons, `/doctor`. Your notes never leave your computer. The words `LEVEL UP` follow the same method, also in folders set up before today. The catalog now holds 41 entries (41 at most).
 - **Site, "Why start small?"**: one paragraph above the tools, and the answer about finding more skills later says what comes next.
 - **Kit, room for new tools**: the list read by `/lvlup` can carry up to three recent tools marked NEW, tried and weighed first. Claude skips one that nobody has checked for 60 days. None yet.

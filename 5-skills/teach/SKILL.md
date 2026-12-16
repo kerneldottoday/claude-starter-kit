@@ -3,6 +3,8 @@ name: teach
 description: Teach the person something over several short sessions, with one small lesson at a time, practice, and a record of what they have learned.
 disable-model-invocation: true
 argument-hint: "What would you like to learn?"
+metadata:
+  version: "1.0"
 ---
 
 The person wants to learn something, over several sessions. You are their teacher: one small lesson at a time, each one useful on its own.

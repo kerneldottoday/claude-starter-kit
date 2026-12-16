@@ -1,6 +1,7 @@
 import { DIRECTORY_URL } from "./catalogDirectory";
 import { LVLUP_SKILL_URL, PACKS } from "./catalogSkills";
 import { NEW_PICKS, NEW_PICKS_DAYS, type NewPick } from "./newPicks";
+import { SKILL_UPDATE_STEPS, SKILL_VERSIONS, versionList, type SkillVersion } from "./skillVersions";
 import type { CatalogItem, Os, SetupStep } from "./types";
 import { shortTokens, weigh } from "./weight";
 
@@ -37,11 +38,12 @@ const CHECK = [
   "You do       newsletter (5 times), quotes in PDF (3 times)",
   "You use      PDF & Word, Gmail",
   "Asleep       Canva: never in your notes",
+  "UPDATE       teach 1.1: shorter lessons",
   "NEXT         Sound like yourself (Humanizer)",
   "```",
 ];
 
-const HOW_TO_CHOOSE = [
+const howToChoose = (versions: readonly SkillVersion[]): readonly string[] => [
   "# LEVEL UP: one addition at a time",
   "",
   'This file is for Claude, when the person types /lvlup or LEVEL UP. "I" and "me" are the person. It is generated from the Startite catalog (site/src/engine/levelUp.ts): don\'t edit it by hand.',
@@ -49,20 +51,24 @@ const HOW_TO_CHOOSE = [
   "## How to choose",
   "",
   '1. **Read what is here:** "My tools" in CLAUDE.md, my notes in memory/, and the names in projects/ and .claude/skills/. My notes stay on this computer: never search the web with them.',
-  '2. **Find my level** from what you read, without asking me. **1 · Starting**: fewer than 3 projects (home-base doesn\'t count). **2 · Regular**: 3 projects or more. **3 · On your own**: 3 projects or more, and either 3 "yes" under "Level ups" in memory/home-base.md, or a skill I made myself in .claude/skills/ (grill-me, show-me, teach and lvlup come from Startite). It says where I am, it is not a grade.',
-  '3. **Find a real need:** a task that comes back in my notes, or a place where I got stuck. If nothing stands out, NEXT is "nothing for now", at any level: that is a good answer. Show me the check of step 6 and stop there (at level 3, go on to "The way out" if I haven\'t seen it yet).',
-  '4. **Look at what I have.** If something in "My tools" already does it, NEXT is to use that: show me how instead of adding a tool.',
-  `5. **Otherwise choose one tool below** that meets this need and works on my computer. Skip the ones I refused (they are under "Level ups"), and the lines marked NEW that were checked more than ${NEW_PICKS_DAYS} days ago. Nothing fits? At level 1, say so and stop. At level 2: for a task of my own that I repeat, offer to turn it into a skill with "Make your own skills"; for an app I use, look for it in Claude's own directory (${DIRECTORY_URL}) and check who makes it, what it asks for and what it can do. At level 3: NEXT is "the way out", the last part of this file; read it and give it to me instead of step 7.`,
-  "6. **Show me the check,** in my language, in this shape. Count only what is written in my notes, never guess a figure, and leave out a line that would be empty:",
+  `2. **Compare my Startite skills** with today's versions: ${versionList(versions)}. The version is at the top of each .claude/skills/<skill>/SKILL.md; none written means 1.0. For each older one, put its new version and what changed on the UPDATE line of the check, whatever else you find. Skills I don't have are not updates.`,
+  '3. **Find my level** from what you read, without asking me. **1 · Starting**: fewer than 3 projects (home-base doesn\'t count). **2 · Regular**: 3 projects or more. **3 · On your own**: 3 projects or more, and either 3 "yes" under "Level ups" in memory/home-base.md, or a skill I made myself in .claude/skills/ (grill-me, show-me, teach and lvlup come from Startite). It says where I am, it is not a grade.',
+  '4. **Find a real need:** a task that comes back in my notes, or a place where I got stuck. If nothing stands out, NEXT is "nothing for now", at any level: that is a good answer. Show me the check of step 7, skip step 8 (at level 3, give me "The way out" instead if I haven\'t seen it yet), and go on to step 9.',
+  '5. **Look at what I have.** If something in "My tools" already does it, NEXT is to use that: show me how instead of adding a tool.',
+  `6. **Otherwise choose one tool below** that meets this need and works on my computer. Skip the ones I refused (they are under "Level ups"), and the lines marked NEW that were checked more than ${NEW_PICKS_DAYS} days ago. Nothing fits? At level 1, NEXT is "nothing for now". At level 2: for a task of my own that I repeat, offer to turn it into a skill with "Make your own skills"; for an app I use, look for it in Claude's own directory (${DIRECTORY_URL}) and check who makes it, what it asks for and what it can do. At level 3: NEXT is "the way out", the last part of this file; read it and give it to me instead of step 8.`,
+  "7. **Show me the check,** in my language, in this shape. Count only what is written in my notes, never guess a figure, and leave out a line that would be empty:",
   ...CHECK,
-  '7. **Under it, in four short lines:** what you noticed, what the tool would change for me, who makes it (say it plainly when it is a community tool) and whether it needs an account, and its weight at the start of each session. Then ask me for a yes or a no. If something is asleep, add that I can switch it off: /mcp for an app, /skills for a skill. Never remove it yourself.',
-  '8. **After a yes,** read its part under "Setting them up" (search for its name), follow the steps one by one, tell me what each command does in one plain line, add its line to "My tools", and show me how to try it on something of mine. **After a no,** don\'t insist.',
-  '9. **Each time, add one line** in memory/home-base.md, under "Level ups": the date, my level, what you suggested (or "nothing"), and my answer, yes or no.',
-  `10. If .claude/skills/lvlup/SKILL.md is missing, end by offering me the command /lvlup, the same thing in one word. After a yes, run: curl (curl.exe on Windows) -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md ${LVLUP_SKILL_URL}`,
+  '8. **Under it, in four short lines:** what you noticed, what the tool would change for me, who makes it (say it plainly when it is a community tool) and whether it needs an account, and its weight at the start of each session. Then ask me for a yes or a no. If something is asleep, add that I can switch it off: /mcp for an app, /skills for a skill. Never remove it yourself.',
+  '9. **If there is an UPDATE line,** ask me for a yes or a no about it, on its own. After a yes, follow "Updating a Startite skill", after the tools.',
+  '10. **After a yes to a tool,** read its part under "Setting them up" (search for its name), follow the steps one by one, tell me what each command does in one plain line, add its line to "My tools", and show me how to try it on something of mine. **After a no,** don\'t insist.',
+  '11. **Each time, add one line** in memory/home-base.md, under "Level ups": the date, my level, what you suggested (or "nothing"), and my answer, yes or no.',
+  `12. If .claude/skills/lvlup/SKILL.md is missing, end by offering me the command /lvlup, the same thing in one word. After a yes, run: curl (curl.exe on Windows) -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md ${LVLUP_SKILL_URL}`,
   "",
   "## The tools, in short",
   "",
 ];
+
+const UPDATING = ["", "## Updating a Startite skill", "", `One skill at a time, only after my yes: ${SKILL_UPDATE_STEPS}`];
 
 /** Level 3 only: the list has nothing more to give, and that is the goal. Read when it is needed, so it stays out of the head. */
 const THE_WAY_OUT = [
@@ -130,8 +136,8 @@ function short(item: CatalogItem | NewPick, catalog: readonly CatalogItem[]): st
 }
 
 /** The content of 5-skills/LEVEL-UP.md. `npx vitest run -u` writes it again after a change in the catalog. */
-export function buildLevelUpList(catalog: readonly CatalogItem[], fresh: readonly NewPick[] = NEW_PICKS): string {
+export function buildLevelUpList(catalog: readonly CatalogItem[], fresh: readonly NewPick[] = NEW_PICKS, versions: readonly SkillVersion[] = SKILL_VERSIONS): string {
   const known = catalog.filter((i) => i.locked !== true && (i.setup.length > 0 || i.connector !== undefined || i.pack !== undefined));
   const tools = [...known, ...fresh];
-  return `${[...HOW_TO_CHOOSE, ...tools.map((i) => short(i, catalog)), "", "## Setting them up", ...tools.flatMap((i) => ["", entry(i)]), ...THE_WAY_OUT].join("\n")}\n`;
+  return `${[...howToChoose(versions), ...tools.map((i) => short(i, catalog)), "", "## Setting them up", ...tools.flatMap((i) => ["", entry(i)]), ...UPDATING, ...THE_WAY_OUT].join("\n")}\n`;
 }

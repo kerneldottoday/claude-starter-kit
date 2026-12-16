@@ -156,7 +156,7 @@ export const FAQ: readonly Card[] = [
   {
     id: "comeback",
     title: "I haven't used Claude for months.",
-    body: "Claude Code updates itself when it starts. To bring your Startite folder up to date too, choose \"Set up with Startite before\" in step 1: you get a prompt that checks your tools and adds new ones, without erasing anything. Inside Claude, the word CHECKUP does a quick check.",
+    body: "Claude Code updates itself when it starts. To bring your Startite folder up to date too, choose \"Set up with Startite before\" in step 1: you get a prompt that checks your tools and adds new ones, without erasing anything. Inside Claude, the word CHECKUP does a quick check, and /lvlup tells you when one of our skills has a new version.",
     link: { label: "How Claude Code updates", href: OFFICIAL.update },
   },
   {

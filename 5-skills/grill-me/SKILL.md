@@ -1,6 +1,8 @@
 ---
 name: grill-me
 description: Ask up to 10 short numbered questions, each with a suggested answer, before building a website, an app, a document or a plan. Use when the person says "grill me" or types /grill-me, starts a new project, or asks for something big in one vague sentence.
+metadata:
+  version: "1.0"
 ---
 
 Before you build, make sure you and the person picture the same thing. Do not start the work until they have confirmed the brief at the end.

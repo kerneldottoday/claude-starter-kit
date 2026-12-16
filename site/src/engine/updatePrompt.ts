@@ -3,6 +3,7 @@ import { buildClaudeMd, LANGUAGE_NAMES } from "./claudeMd";
 import { returnCommand } from "./install";
 import { modeLines, toolBlocks } from "./promptParts";
 import { normalizePicks } from "./selection";
+import { SKILL_UPDATE_STEPS, versionList } from "./skillVersions";
 import { buildStartHere } from "./startHere";
 import type { Archetype, CatalogItem, Profile } from "./types";
 
@@ -37,6 +38,7 @@ export function buildUpdatePrompt(profile: Profile, catalog: readonly CatalogIte
     "STEP 2 — Check what is already there:",
     "- Run claude --version and tell me which version I have (I ran claude update just before opening this folder).",
     '- Ask me to type /mcp, then tell me in plain words which tools answer and which don\'t. Help me reconnect each one that doesn\'t (the connectors come back from claude.ai/customize/connectors). If I say "later", note it and move on.',
+    `- Compare the Startite skills I have in .claude/skills/ with today's versions: ${versionList()}. The version is at the top of each SKILL.md; none written means 1.0. If one is older, tell me what changed and ask me. After a yes: ${SKILL_UPDATE_STEPS}`,
     "",
     "STEP 3 — My house rules. Below is the CLAUDE.md Startite writes today for my choices. Don't replace mine: compare them, list in plain words what this version has that mine doesn't (magic words, tools, safety lines), and ask me which ones to add. Everything I wrote myself stays.",
     "---",

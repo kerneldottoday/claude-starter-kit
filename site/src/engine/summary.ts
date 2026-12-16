@@ -42,6 +42,7 @@ function updateSummary(profile: Profile, picked: readonly CatalogItem[]): readon
     modeLine(profile),
     "Reads your folder and your notes first: it keeps everything, and asks before changing a file",
     "Checks your Claude Code version and which of your tools still answer, and helps you reconnect the others",
+    "Looks for new versions of your Startite skills, and asks before updating one",
     "Compares your house rules with today's version and asks which new lines to add",
     "Saves where you are before touching any tool",
     ...toolLines(picked, profile.os).map((line) => `If you don't have it yet: ${line.charAt(0).toLowerCase()}${line.slice(1)}`),

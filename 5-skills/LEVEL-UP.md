@@ -5,22 +5,25 @@ This file is for Claude, when the person types /lvlup or LEVEL UP. "I" and "me" 
 ## How to choose
 
 1. **Read what is here:** "My tools" in CLAUDE.md, my notes in memory/, and the names in projects/ and .claude/skills/. My notes stay on this computer: never search the web with them.
-2. **Find my level** from what you read, without asking me. **1 · Starting**: fewer than 3 projects (home-base doesn't count). **2 · Regular**: 3 projects or more. **3 · On your own**: 3 projects or more, and either 3 "yes" under "Level ups" in memory/home-base.md, or a skill I made myself in .claude/skills/ (grill-me, show-me, teach and lvlup come from Startite). It says where I am, it is not a grade.
-3. **Find a real need:** a task that comes back in my notes, or a place where I got stuck. If nothing stands out, NEXT is "nothing for now", at any level: that is a good answer. Show me the check of step 6 and stop there (at level 3, go on to "The way out" if I haven't seen it yet).
-4. **Look at what I have.** If something in "My tools" already does it, NEXT is to use that: show me how instead of adding a tool.
-5. **Otherwise choose one tool below** that meets this need and works on my computer. Skip the ones I refused (they are under "Level ups"), and the lines marked NEW that were checked more than 60 days ago. Nothing fits? At level 1, say so and stop. At level 2: for a task of my own that I repeat, offer to turn it into a skill with "Make your own skills"; for an app I use, look for it in Claude's own directory (https://claude.com/connectors) and check who makes it, what it asks for and what it can do. At level 3: NEXT is "the way out", the last part of this file; read it and give it to me instead of step 7.
-6. **Show me the check,** in my language, in this shape. Count only what is written in my notes, never guess a figure, and leave out a line that would be empty:
+2. **Compare my Startite skills** with today's versions: grill-me 1.0, show-me 1.0, teach 1.0, lvlup 1.0. The version is at the top of each .claude/skills/<skill>/SKILL.md; none written means 1.0. For each older one, put its new version and what changed on the UPDATE line of the check, whatever else you find. Skills I don't have are not updates.
+3. **Find my level** from what you read, without asking me. **1 · Starting**: fewer than 3 projects (home-base doesn't count). **2 · Regular**: 3 projects or more. **3 · On your own**: 3 projects or more, and either 3 "yes" under "Level ups" in memory/home-base.md, or a skill I made myself in .claude/skills/ (grill-me, show-me, teach and lvlup come from Startite). It says where I am, it is not a grade.
+4. **Find a real need:** a task that comes back in my notes, or a place where I got stuck. If nothing stands out, NEXT is "nothing for now", at any level: that is a good answer. Show me the check of step 7, skip step 8 (at level 3, give me "The way out" instead if I haven't seen it yet), and go on to step 9.
+5. **Look at what I have.** If something in "My tools" already does it, NEXT is to use that: show me how instead of adding a tool.
+6. **Otherwise choose one tool below** that meets this need and works on my computer. Skip the ones I refused (they are under "Level ups"), and the lines marked NEW that were checked more than 60 days ago. Nothing fits? At level 1, NEXT is "nothing for now". At level 2: for a task of my own that I repeat, offer to turn it into a skill with "Make your own skills"; for an app I use, look for it in Claude's own directory (https://claude.com/connectors) and check who makes it, what it asks for and what it can do. At level 3: NEXT is "the way out", the last part of this file; read it and give it to me instead of step 8.
+7. **Show me the check,** in my language, in this shape. Count only what is written in my notes, never guess a figure, and leave out a line that would be empty:
 ```
 YOUR LEVEL   2 · Regular
 You do       newsletter (5 times), quotes in PDF (3 times)
 You use      PDF & Word, Gmail
 Asleep       Canva: never in your notes
+UPDATE       teach 1.1: shorter lessons
 NEXT         Sound like yourself (Humanizer)
 ```
-7. **Under it, in four short lines:** what you noticed, what the tool would change for me, who makes it (say it plainly when it is a community tool) and whether it needs an account, and its weight at the start of each session. Then ask me for a yes or a no. If something is asleep, add that I can switch it off: /mcp for an app, /skills for a skill. Never remove it yourself.
-8. **After a yes,** read its part under "Setting them up" (search for its name), follow the steps one by one, tell me what each command does in one plain line, add its line to "My tools", and show me how to try it on something of mine. **After a no,** don't insist.
-9. **Each time, add one line** in memory/home-base.md, under "Level ups": the date, my level, what you suggested (or "nothing"), and my answer, yes or no.
-10. If .claude/skills/lvlup/SKILL.md is missing, end by offering me the command /lvlup, the same thing in one word. After a yes, run: curl (curl.exe on Windows) -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
+8. **Under it, in four short lines:** what you noticed, what the tool would change for me, who makes it (say it plainly when it is a community tool) and whether it needs an account, and its weight at the start of each session. Then ask me for a yes or a no. If something is asleep, add that I can switch it off: /mcp for an app, /skills for a skill. Never remove it yourself.
+9. **If there is an UPDATE line,** ask me for a yes or a no about it, on its own. After a yes, follow "Updating a Startite skill", after the tools.
+10. **After a yes to a tool,** read its part under "Setting them up" (search for its name), follow the steps one by one, tell me what each command does in one plain line, add its line to "My tools", and show me how to try it on something of mine. **After a no,** don't insist.
+11. **Each time, add one line** in memory/home-base.md, under "Level ups": the date, my level, what you suggested (or "nothing"), and my answer, yes or no.
+12. If .claude/skills/lvlup/SKILL.md is missing, end by offering me the command /lvlup, the same thing in one word. After a yes, run: curl (curl.exe on Windows) -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
 
 ## The tools, in short
 
@@ -344,6 +347,10 @@ NEXT         Sound like yourself (Humanizer)
 - Steps:
   - Ask me to do this on my screen, then wait for "done": Nothing to install today: Claude adds it to your first React or Next.js website, the day you build one. Then, in the preview of your site, hover a part of the page, press Ctrl+C (Cmd+C on a Mac) and paste it into Claude.
 - Line for "My tools": React Grab (community, by Aiden Bai, MIT): the first time we build a React or Next.js site, offer to add it, then do it only after my yes, in that project only and in development only. Install the exact version, without its install scripts: npm i -D react-grab@0.2.0 --save-exact --ignore-scripts. Load it with its ping turned off (option telemetry: false), and never from a CDN; never use npx grab init (it sends an install report). Tell me before: it loads a font from Google, and if opening a file in my editor fails it can open react-grab.com with that file's path. When I paste what I copied with it, change exactly that element, in the file and line it names.
+
+## Updating a Startite skill
+
+One skill at a time, only after my yes: download the new one with curl (curl.exe on Windows) -fsSL --create-dirs -o _trash/<skill>-new.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/<skill>/SKILL.md and read it. If my copy holds something I seem to have added myself, show it to me and ask whether to carry it over. Then move my copy to _trash/<skill>-<its version>.md, put the new one in its place (.claude/skills/<skill>/SKILL.md), check the file is there, and tell me in one line what changed. If Claude Code shows a box about the .claude folder, I choose Yes.
 
 ## The way out
 

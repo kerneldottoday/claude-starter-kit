@@ -36,6 +36,10 @@ On day one, nobody knows what they will need. So Startite begins with a few tool
 
 Your notes stay on your computer: Claude only downloads `LEVEL-UP.md`, the list in this folder, which is generated from the Startite catalog. A line marked NEW is a recent tool we tried ourselves; after 60 days without a new check, Claude skips it. (`UPGRADE.md` only points to it: the word had that name for a few hours.)
 
+## New versions
+
+A skill is a file on your computer: it never changes behind your back. Each one carries its version at the top. When you type `/lvlup` (or use "Set up with Startite before" on the site), Claude compares yours with today's, tells you what changed, and asks. After your yes, the old file goes to `_trash/`. The method and the list behind `/lvlup` are read online each time, so those are always up to date.
+
 ## Where they come from
 
 `grill-me` and `show-me` are adapted from skills written by Melvyn Malherbe, `teach` from the one by [Matt Pocock](https://github.com/mattpocock/skills). These three are published under the MIT licence (see `LICENSE`). `lvlup` was written for Startite. The Startite versions are shorter, use plain words, and need no other tool.
