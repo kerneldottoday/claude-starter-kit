@@ -350,7 +350,7 @@ NEXT         Sound like yourself (Humanizer)
 
 ## Updating a Startite skill
 
-One skill at a time, only after my yes: download the new one with curl (curl.exe on Windows) -fsSL --create-dirs -o _trash/<skill>-new.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/<skill>/SKILL.md and read it. If my copy holds something I seem to have added myself, show it to me and ask whether to carry it over. Then move my copy to _trash/<skill>-<its version>.md, put the new one in its place (.claude/skills/<skill>/SKILL.md), check the file is there, and tell me in one line what changed. If Claude Code shows a box about the .claude folder, I choose Yes.
+One skill at a time, only after my yes: download the new one with curl (curl.exe on Windows) -fsSL --create-dirs -o _trash/<skill>-new.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/teach/SKILL.md (that is the address for teach: put the skill's own name in its place) and read it. If my copy holds something I seem to have added myself, show it to me and ask whether to carry it over. Then move my copy to _trash/<skill>-<its version>.md, put the new one in its place (.claude/skills/<skill>/SKILL.md), check the file is there, and tell me in one line what changed. If Claude Code shows a box about the .claude folder, I choose Yes.
 
 ## The way out
 
