@@ -9,7 +9,6 @@ import { tokensIn, weigh } from "@/engine/weight";
 import { formatDay } from "@/i18n/dates";
 import type { AppText } from "@/i18n/en/app";
 import { localUrl } from "@/i18n/langs";
-import { rain } from "./fx";
 import { GithubMark } from "./GithubMark";
 import { Rich } from "./Rich";
 import { useSite } from "./TextProvider";
@@ -67,9 +66,6 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
     onToggle(id);
   };
   const choose = (id: ArchetypeId) => {
-    const on = archetypes.includes(id);
-    if (id === "neo" && on) whisper(text.eggs.cypher);
-    if (id === "neo" && !on && !full) rain();
     onArchetype(id);
     buddy.greet();
   };
@@ -87,7 +83,6 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
               aria-pressed={on}
               aria-disabled={full && !on}
               title={a.tagline}
-              data-neo={a.id === "neo" ? "" : undefined}
               onClick={() => choose(a.id)}
             >
               {a.name}

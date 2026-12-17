@@ -93,17 +93,6 @@ export const ARCHETYPES: readonly Archetype[] = [
       "My first PDF: a clean report, with its sources",
     ],
   },
-  {
-    id: "neo",
-    name: "Neo",
-    tagline: "You want to understand the machine, not just use it. All the way down the rabbit hole.",
-    picks: ["show-me", "teach", "skill-maker"],
-    missions: [
-      "Understand 5 terminal commands, one at a time, by trying them",
-      "My first skill, made by me with Claude (the day I know kung fu)",
-      "See what Claude is allowed to touch on my computer, and change one setting myself",
-    ],
-  },
 ];
 
 export const GENERIC_MISSIONS: readonly [string, string, string] = [

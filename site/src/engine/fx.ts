@@ -1,7 +1,7 @@
 import type { Rand } from "./sparks";
 
 /**
- * What flies over the page for two seconds: petals when a prompt is copied, a gust for /clear, pink characters for Neo.
+ * What flies over the page for two seconds: petals when a prompt is copied, a gust for /clear, pink characters for someone who knows the terminal.
  * Positions in pixels, speeds in pixels per second. Pure functions, a random passed in for tests; components/fx.ts draws them.
  */
 export interface Petal {

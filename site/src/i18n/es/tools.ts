@@ -83,15 +83,6 @@ export const ES_PROFILES: Readonly<Record<ArchetypeId, ProfileWords>> = {
       "Mi primer PDF: un trabajo bien presentado, con sus fuentes",
     ],
   },
-  neo: {
-    name: "Neo",
-    tagline: "Quieres entender la máquina, no solo usarla. Hasta el fondo de la madriguera.",
-    missions: [
-      "Entender 5 comandos del terminal, uno a uno, probándolos",
-      "Mi primer skill, hecho con Claude (el día que sé kung-fu)",
-      "Ver qué puede tocar Claude en mi ordenador, y cambiar un ajuste por mi cuenta",
-    ],
-  },
 };
 
 export const ES_TOOLS: Readonly<Record<string, ToolWords>> = {

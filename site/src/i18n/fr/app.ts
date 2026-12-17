@@ -233,7 +233,7 @@ export const FR_APP: AppText = {
     resumed: "Et nous revoilà. C'est exactement ce que fait RESUME.",
     switched: "Bonjour ! Même cristal, autres mots.",
     heavy: "Et c'est moi qui porte tout ça ?",
-    cypher: "Comme tu veux, Cypher. Le steak est bon ?",
+    realWorld: "Bienvenue dans le monde réel.",
     console: "Tu as ouvert la console ? Alors le terminal ne te fera pas peur.",
   },
   secret: {

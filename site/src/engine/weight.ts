@@ -6,7 +6,7 @@ import type { CatalogItem } from "./types";
  * What a setup weighs BEFORE the first message: the tokens Claude Code loads at the start of every session.
  *
  * Measured on 15/12/2026 with Claude Code 2.1.347 (`claude -p /context`, Sonnet, Windows), on an empty configuration,
- * one tool at a time, then the first eight profiles as a whole: adding the parts up gives each measured total within 200 tokens.
+ * one tool at a time, then the eight profiles as a whole: adding the parts up gives each measured total within 200 tokens.
  * Tools that need an account were measured with the tool names Claude's directory lists for them: their figure is a minimum.
  * By default only the NAMES of a tool's functions are loaded (code.claude.com/docs/en/mcp, "tool search"):
  * that is why a tool with 25 functions can weigh 400 tokens. To measure again: see weight.test.ts.

@@ -82,7 +82,7 @@ export function gust(): void {
   fly(gustPetals(window.innerWidth, window.innerHeight, seeded(Date.now())), 0);
 }
 
-/** Pink characters, for Neo. A dark veil keeps them readable over the page; it comes and goes once, without a flash. */
+/** Pink characters, for someone who knows the terminal. A dark veil keeps them readable over the page; it comes and goes once, without a flash. */
 export function rain(): void {
   let drops = rainDrops(Math.ceil(window.innerWidth / CELL.w), seeded(Date.now()));
   overlay(RAIN_S, (ctx, dt, age) => {

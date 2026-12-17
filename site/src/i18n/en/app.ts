@@ -202,7 +202,7 @@ const EN_UI = {
     resumed: "And we're back. That is exactly what RESUME does.",
     switched: "Hello! Same crystal, other words.",
     heavy: "So I'm the one carrying all this?",
-    cypher: "As you wish, Cypher. How's the steak?",
+    realWorld: "Welcome to the real world.",
     console: "You opened the console? Then the terminal won't scare you.",
   },
   secret: {

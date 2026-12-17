@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { LANGUAGE_LABEL, LANGUAGES } from "@/i18n/langs";
+import { rain } from "./fx";
 import { useText } from "./TextProvider";
+import { whisper } from "./whisper";
 import type { Settings } from "./useConfigurator";
 import styles from "./Configurator.module.css";
 import css from "./Extras.module.css";
@@ -47,7 +49,7 @@ interface AboutYouProps {
 /** Step 1. Five choices everyone makes; the two with a safe default sit under "More options". */
 export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps) {
   const [open, setOpen] = useState(false);
-  const t = useText().about;
+  const { about: t, eggs } = useText();
 
   /** Opens by itself, never closes by itself: picking the default again must not fold the box under the pointer. */
   useEffect(() => {
@@ -131,7 +133,14 @@ export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps)
               { value: "new", label: t.levelNew },
               { value: "some", label: t.levelSome },
             ]}
-            onChange={(v) => onChange("level", v)}
+            onChange={(v) => {
+              // Someone who knows the terminal: the page shows them the characters behind it.
+              if (v === "some") {
+                rain();
+                whisper(eggs.realWorld);
+              }
+              onChange("level", v);
+            }}
           />
         </div>
       </details>

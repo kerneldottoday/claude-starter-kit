@@ -80,10 +80,3 @@ describe("what flies over the page", () => {
   });
 });
 
-describe("Neo", () => {
-  it("is the last profile, and only lights tools that teach how things work", () => {
-    const neo = ARCHETYPES.at(-1);
-    expect(neo?.id).toBe("neo");
-    expect(neo?.picks).toEqual(["show-me", "teach", "skill-maker"]);
-  });
-});
