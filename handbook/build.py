@@ -1,4 +1,4 @@
-"""Build the Handbook for New Claude Users (Mac, Windows and Linux) from guide.html.
+"""Build the Startite Handbook (one PDF for Mac, Windows and Linux) from guide.html.
 
 Usage:
   python fetch_images.py                       # once: downloads the photos into img/
@@ -21,12 +21,12 @@ from pypdf import PdfWriter
 
 HERE = pathlib.Path(__file__).resolve().parent
 KIT_URL = "github.com/kerneldottoday/startite"
-EDITIONS = {"mac": "Mac", "win": "Windows", "linux": "Linux"}
+TITLE = "The Startite Handbook"
 REQUIRED_KEYS = ("name", "hello", "dedication", "contact", "replace")
 PAPER_RGB = (0xF5 / 255, 0xEF / 255, 0xE2 / 255)
 
 HEADER = ('<div style="width:100%;font-family:Georgia,serif;font-size:7px;letter-spacing:2px;color:#9a8672;'
-          'text-transform:uppercase;text-align:center;padding-top:0.32in">Handbook for New Claude Users</div>')
+          'text-transform:uppercase;text-align:center;padding-top:0.32in">The Startite Handbook</div>')
 FOOTER = ('<div style="width:100%;font-family:Georgia,serif;font-size:8px;color:#7a6656;text-align:center;'
           'padding-bottom:0.3in">– <span class="pageNumber"></span> –</div>')
 
@@ -60,12 +60,9 @@ def personalise(template: str, replacements: list) -> str:
     return template
 
 
-def fill(template: str, os_key: str, edition: dict) -> str:
+def fill(template: str, edition: dict) -> str:
     values = {
-        "{{OS}}": os_key,
-        "{{FLAVOUR}}": "personal" if edition["name"] else "public",
         "{{HELLO}}": edition["hello"],
-        "{{EDITION}}": EDITIONS[os_key],
         "{{DEDICATION}}": edition["dedication"],
         "{{CONTACT}}": edition["contact"],
         "{{KIT_URL}}": KIT_URL,
@@ -97,14 +94,14 @@ def render(page, html_path: pathlib.Path, pdf_path: pathlib.Path, with_chrome: b
     page.pdf(**opts)
 
 
-def build_one(page, os_key: str, edition: dict, out: pathlib.Path) -> None:
+def build_book(page, edition: dict, out: pathlib.Path) -> None:
     tmp = HERE / "_build"
     tmp.mkdir(exist_ok=True)
-    body_html = HERE / f"_body_{os_key}.html"
-    cover_html = HERE / f"_cover_{os_key}.html"
+    body_html = HERE / "_body.html"
+    cover_html = HERE / "_cover.html"
     guide = personalise((HERE / "guide.html").read_text(encoding="utf-8"), edition["replace"])
-    body_html.write_text(fill(guide, os_key, edition), encoding="utf-8")
-    cover_html.write_text(fill((HERE / "cover.html").read_text(encoding="utf-8"), os_key, edition), encoding="utf-8")
+    body_html.write_text(fill(guide, edition), encoding="utf-8")
+    cover_html.write_text(fill((HERE / "cover.html").read_text(encoding="utf-8"), edition), encoding="utf-8")
     try:
         render(page, cover_html, tmp / "cover.pdf", with_chrome=False)
         render(page, body_html, tmp / "body.pdf", with_chrome=True)
@@ -115,7 +112,7 @@ def build_one(page, os_key: str, edition: dict, out: pathlib.Path) -> None:
     writer = PdfWriter()
     for part in ("cover.pdf", "body.pdf"):
         writer.append(str(tmp / part))
-    writer.add_metadata({"/Title": f"Handbook for New Claude Users ({EDITIONS[os_key]})", "/Author": "Yankel"})
+    writer.add_metadata({"/Title": TITLE, "/Author": "Yankel"})
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("wb") as fh:
         writer.write(fh)
@@ -138,8 +135,7 @@ def main() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()
-        for os_key, label in EDITIONS.items():
-            build_one(page, os_key, edition, args.out / f"Handbook-Claude-Code-{label}{suffix}.pdf")
+        build_book(page, edition, args.out / f"Startite-Handbook{suffix}.pdf")
         browser.close()
 
 

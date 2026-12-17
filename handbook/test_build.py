@@ -14,6 +14,7 @@ from playwright.sync_api import Error as PlaywrightError
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 GUIDE = (HERE / "guide.html").read_text(encoding="utf-8")
+COVER = (HERE / "cover.html").read_text(encoding="utf-8")
 TEXT_SUFFIXES = {".md", ".html", ".json", ".py"}
 
 
@@ -37,9 +38,15 @@ def test_public_edition_is_generic() -> None:
 def test_every_edition_applies_cleanly(path: pathlib.Path) -> None:
     edition = build.load_edition(path)
     personal = build.personalise(GUIDE, edition["replace"])
-    for os_key in build.EDITIONS:
-        page = build.fill(personal, os_key, edition)
-        assert "{{" not in page, "a placeholder was left unfilled"
+    for template in (personal, COVER):
+        assert "{{" not in build.fill(template, edition), "a placeholder was left unfilled"
+
+
+def test_links_inside_the_book_lead_somewhere() -> None:
+    targets = re.findall(r'href="#([^"]+)"', GUIDE)
+    assert targets
+    for target in targets:
+        assert f'id="{target}"' in GUIDE, f"the contents page links to a missing part: {target}"
 
 
 def test_personalise_refuses_text_that_is_missing() -> None:
@@ -101,7 +108,7 @@ def test_no_invisible_control_characters(path: pathlib.Path) -> None:
 
 
 @pytest.mark.skipif(not (HERE / "img" / "cover.jpg").exists(), reason="photos not downloaded (python fetch_images.py)")
-def test_full_build_produces_every_edition(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_full_build_produces_the_book(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:
     pymupdf = pytest.importorskip("pymupdf")
     monkeypatch.setattr("sys.argv", ["build.py", "--edition", str(HERE / "editions" / "example-sam.json"),
                                      "--out", str(tmp_path)])
@@ -109,11 +116,9 @@ def test_full_build_produces_every_edition(tmp_path: pathlib.Path, monkeypatch: 
         build.main()
     except PlaywrightError as exc:  # Chromium not installed on this machine
         pytest.skip(f"cannot render here: {exc}")
-    for label in build.EDITIONS.values():
-        pdf = tmp_path / f"Handbook-Claude-Code-{label}-Sam.pdf"
-        text = " ".join(page.get_text() for page in pymupdf.open(pdf))
-        assert "For Sam" in text
-        assert "Lisbon" in text
+    text = " ".join(page.get_text() for page in pymupdf.open(tmp_path / "Startite-Handbook-Sam.pdf"))
+    assert "For Sam" in text
+    assert "Lisbon" in text
 
 
 def test_build_refuses_to_run_without_photos(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -18,10 +18,6 @@ body {
   color: var(--ink); font-size: 9.3pt; line-height: 1.5;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-/* A passage tagged for one or two systems is hidden everywhere else. */
-body.mac :is(.win, .linux):not(.mac), body.win :is(.mac, .linux):not(.win), body.linux :is(.mac, .win):not(.linux) { display: none !important; }
-/* The hidden twin before it must not indent it like a second paragraph. */
-p.mac, p.win, p.linux { text-indent: 0; }
 
 .page { page-break-before: always; }
 .page:first-child { page-break-before: auto; }
@@ -74,6 +70,7 @@ td { border-bottom: 1px solid #dccdb4; padding: 0.3em 0.4em; vertical-align: top
 td code { white-space: nowrap; }
 
 .dedication { text-align: center; padding-top: 2.4in; font-style: italic; font-size: 11pt; color: var(--soft); }
+.dedication p { text-align: center; text-indent: 0; }
 .toc { list-style: none; margin: 0; padding: 0; }
 .toc li { display: flex; gap: 0.5em; border-bottom: 1px dotted #c8b79c; padding: 0.35em 0; }
 .toc li span:first-child { min-width: 4.6em; color: var(--soft); font-size: 8.5pt; padding-top: 0.15em; }
@@ -84,6 +81,10 @@ td code { white-space: nowrap; }
 .cassette div:nth-child(odd) { font-weight: 700; color: var(--red); }
 .gloss dt { font-weight: 700; margin-top: 0.55em; }
 .gloss dd { margin: 0 0 0 1em; font-size: 9pt; }
+.gloss.two { columns: 2; column-gap: 0.3in; }
+.gloss.two dt { break-after: avoid; font-size: 8.8pt; margin-top: 0.3em; }
+.gloss.two dd { break-before: avoid; break-inside: avoid; font-size: 7.9pt; line-height: 1.32; }
+.day { white-space: nowrap; }
 .cheat h2 { margin-top: 0.8em; }
 .cheat table { font-size: 7.8pt; }
 .stamp { display: inline-block; border: 1.5px solid var(--red); color: var(--red); padding: 0.05em 0.5em;
