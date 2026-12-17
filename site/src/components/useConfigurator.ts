@@ -7,11 +7,13 @@ import type { Device } from "@/engine/device";
 import { buildPrompt } from "@/engine/prompt";
 import { scoreQuiz, sanitizeName, type QuizAnswers } from "@/engine/quiz";
 import { handPicked, initialPicks, normalizePicks, toggleArchetype, toggleByHand } from "@/engine/selection";
-import { encodeShare, SHARE_PREFIX } from "@/engine/share";
+import { encodeShare, isSwitch, SHARE_PREFIX } from "@/engine/share";
 import { startFrom, type Start } from "@/engine/start";
 import { planSummary } from "@/engine/summary";
 import type { ArchetypeId, Caution, Language, Level, Os, Plan, Profile, Shareable, Situation } from "@/engine/types";
+import { pathOf } from "@/i18n/langs";
 import { SITE_URL } from "@/site";
+import { useSite } from "./TextProvider";
 
 export interface Settings {
   readonly os: Os;
@@ -33,13 +35,15 @@ interface State {
   readonly osKnown: boolean;
 }
 
-const INITIAL: State = {
-  settings: { os: "windows", plan: "pro", language: "en", caution: "careful", level: "new", situation: "fresh", name: "" },
+/** Claude talks in the language of the page until the person says otherwise. */
+const initial = (language: Language): State => ({
+  settings: { os: "windows", plan: "pro", language, caution: "careful", level: "new", situation: "fresh", name: "" },
   archetypes: [],
   picks: initialPicks(CATALOG),
   byHand: [],
   osKnown: true,
-};
+});
+const DEFAULTS = initial("en").settings;
 
 function toShareable(state: State): Shareable {
   const { os, plan, language, caution, level, situation } = state.settings;
@@ -53,27 +57,30 @@ function toState(start: Start): State {
   return { settings: { ...settings, name: "" }, archetypes, picks, byHand, osKnown: start.osKnown };
 }
 
-function readBrowser(): Start {
+function readBrowser(language: Language): Start {
   const browser = { hash: window.location.hash, userAgent: navigator.userAgent, touchPoints: navigator.maxTouchPoints };
-  return startFrom(browser, CATALOG, ARCHETYPES, toShareable(INITIAL));
+  return startFrom(browser, CATALOG, ARCHETYPES, toShareable(initial(language)));
 }
 
 /** All the page state. Everything derived (profile, prompt, summary, link) comes from the pure engine. */
 export function useConfigurator() {
-  const [state, setState] = useState<State>(INITIAL);
+  const { t, catalog, archetypes } = useSite();
+  const { lang } = t;
+  const [state, setState] = useState<State>(() => initial(lang));
   const [device, setDevice] = useState<Device>("computer");
   const [touched, setTouched] = useState(false);
   const [fromLink, setFromLink] = useState(false);
-  const [base, setBase] = useState(`${SITE_URL}/`);
+  const [base, setBase] = useState(`${SITE_URL}${pathOf(lang)}`);
 
   useEffect(() => {
-    const start = readBrowser();
+    const start = readBrowser(lang);
+    const own = isSwitch(window.location.hash);
     setDevice(start.device);
     setBase(`${window.location.origin}${window.location.pathname}`);
     setState(toState(start));
-    setFromLink(start.fromLink);
+    setFromLink(start.fromLink && !own);
     setTouched(start.fromLink);
-  }, []);
+  }, [lang]);
 
   const share = useMemo(() => encodeShare(toShareable(state), CATALOG, state.osKnown), [state]);
 
@@ -86,7 +93,7 @@ export function useConfigurator() {
   useEffect(() => {
     const onHashChange = () => {
       if (window.location.hash.startsWith(SHARE_PREFIX)) {
-        setState(toState(readBrowser()));
+        setState(toState(readBrowser(lang)));
         setFromLink(true);
         setTouched(true);
       } else if (touched) {
@@ -95,7 +102,7 @@ export function useConfigurator() {
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
-  }, [touched, share]);
+  }, [touched, share, lang]);
 
   const profile = useMemo<Profile>(
     () => ({
@@ -107,7 +114,7 @@ export function useConfigurator() {
     [state],
   );
   const prompt = useMemo(() => buildPrompt(profile, CATALOG, ARCHETYPES), [profile]);
-  const summary = useMemo(() => planSummary(profile, CATALOG, ARCHETYPES), [profile]);
+  const summary = useMemo(() => planSummary(profile, catalog, archetypes, t.summary), [profile, catalog, archetypes, t]);
 
   const change = (update: (s: State) => State) => {
     setTouched(true);
@@ -129,7 +136,7 @@ export function useConfigurator() {
     });
 
   /** true = the plan or the experience is not the default one: the folded "More options" must be shown. */
-  const extras = state.settings.plan !== INITIAL.settings.plan || state.settings.level !== INITIAL.settings.level;
+  const extras = state.settings.plan !== DEFAULTS.plan || state.settings.level !== DEFAULTS.level;
 
   return { state, profile, prompt, summary, device, fromLink, extras, shareUrl: `${base}${share}`, setSetting, chooseArchetype, toggle, applyQuiz };
 }

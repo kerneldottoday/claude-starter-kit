@@ -30,12 +30,14 @@ const RAMP = ".:-=+*#%@";
 const GLOW_FROM = 0.8;
 const GLOW_RAMP = "*#%@";
 
-export type Mood = "idle" | "happy" | "dizzy";
+export type Mood = "idle" | "happy" | "dizzy" | "asleep" | "startled";
 /** The face for each mood: with its cursor on, then off. */
 const FACES: Readonly<Record<Mood, readonly [string, string]>> = {
   idle: [">_", "> "],
   happy: ["^_^", "^_^"],
   dizzy: ["@_@", "@_@"],
+  asleep: ["-_-", "-_-"],
+  startled: ["O_O", "O_O"],
 };
 
 export interface Scene {

@@ -52,7 +52,7 @@ describe("catalog data", () => {
 
   it("archetypes reference existing, non-locked items", () => {
     expect(() => validateArchetypes(ARCHETYPES, CATALOG)).not.toThrow();
-    expect(ARCHETYPES).toHaveLength(8);
+    expect(ARCHETYPES).toHaveLength(9);
   });
 
   it("says who makes every tool", () => {

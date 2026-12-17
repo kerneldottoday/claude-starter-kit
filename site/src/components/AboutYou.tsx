@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { LANGUAGE_LABEL, LANGUAGES } from "@/i18n/langs";
+import { useText } from "./TextProvider";
 import type { Settings } from "./useConfigurator";
 import styles from "./Configurator.module.css";
 import css from "./Extras.module.css";
@@ -45,6 +47,7 @@ interface AboutYouProps {
 /** Step 1. Five choices everyone makes; the two with a safe default sit under "More options". */
 export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps) {
   const [open, setOpen] = useState(false);
+  const t = useText().about;
 
   /** Opens by itself, never closes by itself: picking the default again must not fold the box under the pointer. */
   useEffect(() => {
@@ -54,7 +57,7 @@ export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps)
   return (
     <div className={styles.about}>
       <Segmented
-        legend={onPhone ? "Your computer (not this device)" : "Your computer"}
+        legend={onPhone ? t.computerPhone : t.computer}
         name="os"
         value={settings.os}
         choices={[
@@ -65,41 +68,36 @@ export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps)
         onChange={(v) => onChange("os", v)}
       />
       <Segmented
-        legend="Claude Code on that computer"
+        legend={t.situation}
         name="situation"
         value={settings.situation}
         choices={[
-          { value: "fresh", label: "Not installed yet" },
-          { value: "installed", label: "Already installed" },
-          { value: "update", label: "Set up with Startite before" },
+          { value: "fresh", label: t.fresh },
+          { value: "installed", label: t.installed },
+          { value: "update", label: t.update },
         ]}
         onChange={(v) => onChange("situation", v)}
       />
       <Segmented
-        legend="Claude talks to you in"
+        legend={t.language}
         name="language"
         value={settings.language}
-        choices={[
-          { value: "en", label: "English" },
-          { value: "fr", label: "Français" },
-          { value: "es", label: "Español" },
-          { value: "de", label: "Deutsch" },
-        ]}
+        choices={LANGUAGES.map((value) => ({ value, label: LANGUAGE_LABEL[value] }))}
         onChange={(v) => onChange("language", v)}
       />
       <Segmented
-        legend="How careful should Claude be?"
+        legend={t.caution}
         name="caution"
         value={settings.caution}
         choices={[
-          { value: "careful", label: "Ask before every action" },
-          { value: "relaxed", label: "Auto, with a safety checker" },
+          { value: "careful", label: t.careful },
+          { value: "relaxed", label: t.relaxed },
         ]}
         onChange={(v) => onChange("caution", v)}
       />
       <div className={styles.fieldset}>
         <label className={styles.legend} htmlFor="name">
-          What should Claude call you? <span className="muted">(optional, stays here)</span>
+          {t.name} <span className="muted">{t.nameNote}</span>
         </label>
         <input
           id="name"
@@ -112,10 +110,10 @@ export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps)
         />
       </div>
       <details className={css.more} open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
-        <summary>More options: your Claude plan, your experience</summary>
+        <summary>{t.more}</summary>
         <div className={css.moreGrid}>
           <Segmented
-            legend="Your Claude plan"
+            legend={t.plan}
             name="plan"
             value={settings.plan}
             choices={[
@@ -126,12 +124,12 @@ export function AboutYou({ settings, onPhone, extras, onChange }: AboutYouProps)
             onChange={(v) => onChange("plan", v)}
           />
           <Segmented
-            legend="Ever used a terminal?"
+            legend={t.level}
             name="level"
             value={settings.level}
             choices={[
-              { value: "new", label: "Never" },
-              { value: "some", label: "A few times" },
+              { value: "new", label: t.levelNew },
+              { value: "some", label: t.levelSome },
             ]}
             onChange={(v) => onChange("level", v)}
           />

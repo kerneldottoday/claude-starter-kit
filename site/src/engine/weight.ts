@@ -1,11 +1,12 @@
 import { PACKS } from "./catalogSkills";
+import { fill } from "./text";
 import type { CatalogItem } from "./types";
 
 /**
  * What a setup weighs BEFORE the first message: the tokens Claude Code loads at the start of every session.
  *
  * Measured on 15/12/2026 with Claude Code 2.1.347 (`claude -p /context`, Sonnet, Windows), on an empty configuration,
- * one tool at a time, then the eight profiles as a whole: adding the parts up gives each measured total within 200 tokens.
+ * one tool at a time, then the first eight profiles as a whole: adding the parts up gives each measured total within 200 tokens.
  * Tools that need an account were measured with the tool names Claude's directory lists for them: their figure is a minimum.
  * By default only the NAMES of a tool's functions are loaded (code.claude.com/docs/en/mcp, "tool search"):
  * that is why a tool with 25 functions can weigh 400 tokens. To measure again: see weight.test.ts.
@@ -93,7 +94,7 @@ function levelOf(total: number): Level {
 }
 
 /** The weight of the ticked tools. Essentials are in HOUSE_RULES; the members of a pack count as one part. */
-export function weigh(catalog: readonly CatalogItem[], picks: readonly string[]): Weight {
+export function weigh(catalog: readonly CatalogItem[], picks: readonly string[], packNames: Readonly<Record<string, string>> = {}): Weight {
   const picked = catalog.filter((i) => !i.locked && picks.includes(i.id));
   const tools = picked
     .filter((i) => i.pack === undefined)
@@ -102,7 +103,7 @@ export function weigh(catalog: readonly CatalogItem[], picks: readonly string[])
     const members = picked.filter((i) => i.pack === pack.id);
     if (members.length === 0) return [];
     const lines = members.reduce((sum, m) => sum + ruleLine(m), 0);
-    return [{ id: pack.id, name: pack.name, tokens: (PACK_STARTUP[pack.id] ?? 0) + lines }];
+    return [{ id: pack.id, name: packNames[pack.id] ?? pack.name, tokens: (PACK_STARTUP[pack.id] ?? 0) + lines }];
   });
   const all = [...tools, ...packs];
   const total = round(all.reduce((sum, p) => sum + p.tokens, HOUSE_RULES));
@@ -119,16 +120,26 @@ export function shortTokens(tokens: number): string {
   return `${(tokens / 1000).toFixed(1).replace(/\.0$/, "")}k`;
 }
 
-const FEEL: Readonly<Record<Level, string>> = {
+/** The same figure with the decimal mark of the page: "4,2k" in French. */
+export function tokensIn(tokens: number, decimal: string): string {
+  return shortTokens(tokens).replace(".", decimal);
+}
+
+export const SPEECH_EN = {
+  start: "Your setup adds about {tokens} tokens before you say a word.",
   light: "That's light.",
   fair: "Still fine, but it adds up.",
   heavy: "That's a lot to carry every day.",
+  chats: "Long chats cost far more than tools.",
+  heaviest: "The heaviest is {name}: keep it only if you'll use it this week.",
+  decimal: ".",
 };
+export type SpeechWords = Readonly<typeof SPEECH_EN>;
 
 /** What the crystal says about the current choice: one fact, one thing to do. */
-export function speech(weight: Weight): string {
+export function speech(weight: Weight, w: SpeechWords = SPEECH_EN): string {
   const heaviest = weight.parts[0];
-  const start = `Your setup adds about ${shortTokens(weight.total)} tokens before you say a word. ${FEEL[weight.level]}`;
-  if (weight.level === "light" || !heaviest) return `${start} Long chats cost far more than tools.`;
-  return `${start} The heaviest is ${heaviest.name}: keep it only if you'll use it this week.`;
+  const start = `${fill(w.start, { tokens: tokensIn(weight.total, w.decimal) })} ${w[weight.level]}`;
+  if (weight.level === "light" || !heaviest) return `${start} ${w.chats}`;
+  return `${start} ${fill(w.heaviest, { name: heaviest.name })}`;
 }

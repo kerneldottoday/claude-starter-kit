@@ -1,14 +1,22 @@
 import { useRef } from "react";
-import { ARCHETYPES, chosenArchetypes, MAX_ARCHETYPES } from "@/engine/archetypes";
-import { CATALOG, CATEGORIES, DIRECTORY_URL } from "@/engine/catalog";
-import { WHY_FEW } from "@/engine/content";
+import { chosenArchetypes, MAX_ARCHETYPES } from "@/engine/archetypes";
+import { CATALOG, DIRECTORY_URL } from "@/engine/catalog";
 import { OS_NAME } from "@/engine/install";
 import { makerColor } from "@/engine/makerColors";
-import { shortTokens, weigh } from "@/engine/weight";
+import { tipsTheScale } from "@/engine/eggs";
+import { fill } from "@/engine/text";
+import { tokensIn, weigh } from "@/engine/weight";
+import { formatDay } from "@/i18n/dates";
+import type { AppText } from "@/i18n/en/app";
+import { localUrl } from "@/i18n/langs";
+import { rain } from "./fx";
 import { GithubMark } from "./GithubMark";
+import { Rich } from "./Rich";
+import { useSite } from "./TextProvider";
 import { TokenBuddy } from "./TokenBuddy";
 import { useBuddy } from "./useBuddy";
-import type { ArchetypeId, CatalogItem, Os } from "@/engine/types";
+import { whisper } from "./whisper";
+import type { ArchetypeId, CatalogItem, Language, Os } from "@/engine/types";
 import styles from "./Configurator.module.css";
 
 interface ToolPickerProps {
@@ -19,18 +27,19 @@ interface ToolPickerProps {
   readonly onToggle: (id: string) => void;
 }
 
-function shortDate(iso: string | null): string {
-  if (!iso) return "not verified yet";
-  const d = new Date(`${iso}T12:00:00Z`);
-  return `verified ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}`;
+function checkedOn(iso: string | null, t: AppText): string {
+  return iso ? fill(t.picker.verified, { date: formatDay(iso, t.dates) }) : t.picker.notVerified;
 }
 
 /** Who makes the tool, in two or three words, shown on every card. */
-function originLabel(item: CatalogItem): string {
-  if (item.origin === "anthropic") return "By Anthropic";
-  if (item.origin === "startite") return "By Startite";
-  return item.origin === "maker" ? `By ${item.by}` : `Community · ${item.by}`;
+function originLabel(item: CatalogItem, t: AppText["picker"]): string {
+  if (item.origin === "community") return fill(t.byCommunity, { maker: item.by ?? "" });
+  const maker = item.origin === "anthropic" ? "Anthropic" : item.origin === "startite" ? "Startite" : (item.by ?? "");
+  return fill(t.by, { maker });
 }
+
+/** French puts a space before the colon. */
+const colon = (label: string, lang: Language): string => `${label}${lang === "fr" ? "\u00a0" : ""}:`;
 
 /** The maker's colour as a small dot; a hollow ring for a community tool. Decoration only: the words say who makes it. */
 function MakerDot({ color }: { readonly color: string | null }) {
@@ -42,23 +51,33 @@ function MakerDot({ color }: { readonly color: string | null }) {
 }
 
 export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: ToolPickerProps) {
-  const missing = CATALOG.filter((i) => !i.os.includes(os));
-  const chosen = chosenArchetypes(archetypes, ARCHETYPES);
+  const { t: text, catalog, archetypes: profiles, categories } = useSite();
+  const t = text.picker;
+  const missing = catalog.filter((i) => !i.os.includes(os));
+  const chosen = chosenArchetypes(archetypes, profiles);
   const full = chosen.length >= MAX_ARCHETYPES;
   const wanted = chosen.flatMap((a) => a.suggests ?? []);
-  const suggested = CATALOG.filter((i) => wanted.includes(i.id) && i.os.includes(os) && !picks.includes(i.id));
+  const suggested = catalog.filter((i) => wanted.includes(i.id) && i.os.includes(os) && !picks.includes(i.id));
   const root = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const buddy = useBuddy(root, row);
   const toggle = (id: string) => {
     buddy.fold();
+    if (!picks.includes(id) && tipsTheScale(picks.length, catalog.length - missing.length)) whisper(text.eggs.heavy);
     onToggle(id);
+  };
+  const choose = (id: ArchetypeId) => {
+    const on = archetypes.includes(id);
+    if (id === "neo" && on) whisper(text.eggs.cypher);
+    if (id === "neo" && !on && !full) rain();
+    onArchetype(id);
+    buddy.greet();
   };
   return (
     <div ref={root} className={buddy.shown ? styles.withBuddy : undefined}>
-      <div ref={row} className={styles.archetypes} role="group" aria-label="Start from one or more profiles">
-        <span className="muted">Start from one or more profiles:</span>
-        {ARCHETYPES.map((a) => {
+      <div ref={row} className={styles.archetypes} role="group" aria-label={t.profiles}>
+        <span className="muted">{colon(t.profiles, text.lang)}</span>
+        {profiles.map((a) => {
           const on = archetypes.includes(a.id);
           return (
             <button
@@ -68,10 +87,8 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
               aria-pressed={on}
               aria-disabled={full && !on}
               title={a.tagline}
-              onClick={() => {
-                onArchetype(a.id);
-                buddy.greet();
-              }}
+              data-neo={a.id === "neo" ? "" : undefined}
+              onClick={() => choose(a.id)}
             >
               {a.name}
             </button>
@@ -79,19 +96,19 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
         })}
       </div>
       <p className={styles.tagline} aria-live="polite">
-        {chosen.length === 0 ? `Pick up to ${MAX_ARCHETYPES}: their tools add up. Click one again to turn it off.` : null}
+        {chosen.length === 0 ? fill(t.upTo, { n: MAX_ARCHETYPES }) : null}
         {chosen.map((a) => (
           <span key={a.id} className={styles.taglineLine}>
             <strong>{a.name}.</strong> {a.tagline}
           </span>
         ))}
-        {full ? <span className={styles.taglineLine}>That is {MAX_ARCHETYPES} profiles, the most you can light. Turn one off to choose another.</span> : null}
+        {full ? <span className={styles.taglineLine}>{fill(t.full, { n: MAX_ARCHETYPES })}</span> : null}
       </p>
       {chosen.length > 0 && !buddy.open ? (
         <p className={styles.suggest}>
-          Your setup adds about {shortTokens(weigh(CATALOG, picks).total)} tokens to each session.{" "}
+          {fill(t.weight, { tokens: tokensIn(weigh(CATALOG, picks).total, text.speech.decimal) })}{" "}
           <button type="button" className={styles.linkButton} onClick={buddy.call}>
-            What does that mean?
+            {t.weightAsk}
           </button>
         </p>
       ) : null}
@@ -107,26 +124,26 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
         /> : null}
       {suggested.map((item) => (
         <p key={item.id} className={styles.suggest}>
-          Goes well with what you chose: {item.name}, a community tool by {item.by}. It is yours to choose.{" "}
+          {fill(t.suggest, { name: item.name, by: item.by ?? "" })}{" "}
           <button type="button" className={styles.linkButton} onClick={() => toggle(item.id)}>
-            Add {item.name}
+            {fill(t.add, { name: item.name })}
           </button>
         </p>
       ))}
 
       <p className={styles.whyFew}>
-        <strong>{WHY_FEW.title}</strong> {WHY_FEW.body}
+        <strong>{t.whyFew.title}</strong> {t.whyFew.body}
       </p>
       <div className={styles.grid}>
-        {CATEGORIES.map((cat) => {
-          const items = CATALOG.filter((i) => i.category === cat.id && i.os.includes(os));
+        {categories.map((cat) => {
+          const items = catalog.filter((i) => i.category === cat.id && i.os.includes(os));
           if (items.length === 0) return null;
           return (
             <fieldset key={cat.id} className={styles.category}>
               <legend className={styles.catTitle}>{cat.title}</legend>
               {cat.id === "community" ? (
                 <p className={styles.catNote}>
-                  Made by independent authors, not by Anthropic. We read each one and date the check. Never ticked for you.
+                  {t.community}
                 </p>
               ) : null}
               {items.map((item) => (
@@ -141,23 +158,23 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
                   <span>
                     <span className={styles.toolName}>
                       {item.name}
-                      {item.locked ? <span className={styles.always}>🔒 always included</span> : null}
+                      {item.locked ? <span className={styles.always}>🔒 {t.always}</span> : null}
                     </span>
                     <span className={styles.toolBlurb}>{item.blurb}</span>
                     <span className={styles.toolMeta}>
                       <span className={item.origin === "community" ? styles.originCommunity : styles.origin}>
                         {item.repo ? (
-                          <a className={styles.repoMark} href={item.repo} aria-label={`${item.by} on GitHub`}>
+                          <a className={styles.repoMark} href={item.repo} aria-label={fill(t.onGithub, { maker: item.by ?? "" })}>
                             <GithubMark size={12} />
                           </a>
                         ) : (
                           <MakerDot color={makerColor(item)} />
                         )}
-                        {originLabel(item)}
+                        {originLabel(item, t)}
                       </span>
-                      {item.kind === "skill" ? <span className={styles.kind}>Skill</span> : null}
+                      {item.kind === "skill" ? <span className={styles.kind}>{t.skill}</span> : null}
                       {item.needsAccount ? `${item.needsAccount} · ` : ""}
-                      <a href={item.source}>{shortDate(item.verifiedAt)}</a>
+                      <a href={item.source}>{checkedOn(item.verifiedAt, text)}</a>
                     </span>
                   </span>
                 </label>
@@ -168,20 +185,18 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
       </div>
       <div className={styles.findMore}>
         <p>
-          <strong>Looking for another app?</strong> <a href={DIRECTORY_URL}>Claude&apos;s own directory</a> lists more than a thousand
-          connectors. Before you add one, check three things on its page:
+          <strong>{t.otherTitle}</strong> <Rich text={t.other} links={{ directory: localUrl(DIRECTORY_URL, text.lang) }} />
         </p>
         <ol>
-          <li>Who makes it: &ldquo;Made by&rdquo; should name the company behind the app, one you already know.</li>
-          <li>What it asks for: a sign-in to an account you already have, with a free plan that covers it.</li>
-          <li>What it can do: read its list of tools, and skip it if it can do more than you need.</li>
+          {t.checks.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
         </ol>
-        <p>Anthropic lists them but says it cannot verify that each one works as intended: only add connectors from makers you trust.</p>
+        <p>{t.otherEnd}</p>
       </div>
       {missing.length > 0 ? (
         <p className={styles.notHere}>
-          Not on {OS_NAME[os]} yet: {missing.map((i) => i.name).join(", ")}. There, they need an administrator password, or a tool that
-          does, and Claude can&apos;t type it for you.
+          {fill(t.missing, { os: OS_NAME[os], list: missing.map((i) => i.name).join(", ") })}
         </p>
       ) : null}
     </div>

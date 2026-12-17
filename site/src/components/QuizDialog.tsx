@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { QUESTIONS, type QuizAnswers } from "@/engine/quiz";
+import { fill } from "@/engine/text";
+import { useText } from "./TextProvider";
 import styles from "./Configurator.module.css";
 
 interface QuizDialogProps {
@@ -16,6 +18,7 @@ const START: QuizAnswers = { goals: [], tools: [] };
 export function QuizDialog({ open, onClose, onDone }: QuizDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
+  const t = useText().quiz;
   const [answers, setAnswers] = useState<QuizAnswers>(START);
 
   useEffect(() => {
@@ -33,6 +36,7 @@ export function QuizDialog({ open, onClose, onDone }: QuizDialogProps) {
   if (!q) return null;
   const isLast = index === QUESTIONS.length - 1;
   const chosen = answers[q.id];
+  const words = t[q.id];
 
   const toggle = (v: string) =>
     setAnswers((a) => {
@@ -43,10 +47,10 @@ export function QuizDialog({ open, onClose, onDone }: QuizDialogProps) {
   return (
     <dialog ref={ref} className={styles.dialog} onClose={onClose} aria-labelledby="quiz-q">
       <p className="muted">
-        Question {index + 1} of {QUESTIONS.length}
+        {fill(t.count, { n: index + 1, total: QUESTIONS.length })}
       </p>
       <h3 id="quiz-q" className={styles.quizQ}>
-        {q.title}
+        {words.title}
       </h3>
       <div className={styles.quizOptions} role="group" aria-labelledby="quiz-q">
         {q.options.map((o) => {
@@ -54,17 +58,17 @@ export function QuizDialog({ open, onClose, onDone }: QuizDialogProps) {
           return (
             <label key={o.value} className={checked ? styles.optOn : styles.opt}>
               <input type="checkbox" name={`quiz-${q.id}`} checked={checked} onChange={() => toggle(o.value)} />
-              {o.label}
+              {words.options[o.value]}
             </label>
           );
         })}
       </div>
       <div className={styles.quizNav}>
         <button type="button" className="btn-ghost" onClick={() => (index === 0 ? onClose() : setIndex(index - 1))}>
-          {index === 0 ? "Cancel" : "Back"}
+          {index === 0 ? t.cancel : t.back}
         </button>
         <button type="button" className="btn-primary" onClick={() => (isLast ? onDone(answers) : setIndex(index + 1))}>
-          {isLast ? "See my setup" : "Next"}
+          {isLast ? t.done : t.next}
         </button>
       </div>
     </dialog>

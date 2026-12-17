@@ -1,6 +1,6 @@
 import { chosenArchetypes } from "./archetypes";
 import { normalizePicks } from "./selection";
-import type { Archetype, ArchetypeId, CatalogItem, Os, Shareable } from "./types";
+import type { Archetype, ArchetypeId, CatalogItem, Language, Os, Shareable } from "./types";
 
 /**
  * A setup written in the page address, after the "#". That part of an address is never sent
@@ -10,7 +10,8 @@ export const SHARE_PREFIX = "#my?";
 
 const OSES = ["mac", "windows", "linux"] as const;
 const PLANS = ["pro", "max", "ultra"] as const;
-const LANGUAGES = ["en", "fr", "es", "de"] as const;
+/** The languages of the page, and the ones Claude can be asked to speak. */
+export const LANGUAGES = ["en", "fr", "es", "de"] as const;
 const LEVELS = ["new", "some"] as const;
 const CAUTIONS = ["careful", "relaxed"] as const;
 const SITUATIONS = ["fresh", "installed", "update"] as const;
@@ -79,4 +80,23 @@ export function decodeShare(
     archetypes: profilesOf(params.get("profile"), archetypes),
     picks: normalizePicks(catalog, tools, os),
   };
+}
+
+const SWITCH = "switch";
+
+/**
+ * The end of the address when the person changes the language of the page: their choices come along.
+ * Claude's own language follows, unless they had picked another one than the page's. A plain anchor (#faq) stays.
+ */
+export function switchHash(hash: string, from: Language, to: Language): string {
+  const params = paramsOf(hash);
+  if (!params) return hash;
+  if (params.get("lang") === from) params.set("lang", to);
+  params.set(SWITCH, "1");
+  return `${SHARE_PREFIX}${params.toString()}`;
+}
+
+/** true = the person just changed the language: the choices in the address are their own, not a link someone sent. */
+export function isSwitch(hash: string): boolean {
+  return paramsOf(hash)?.get(SWITCH) === "1";
 }

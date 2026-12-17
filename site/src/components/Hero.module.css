@@ -55,6 +55,13 @@
   text-wrap: balance;
 }
 
+/* "con un solo prompt" is longer than "in one prompt": it must still fit on one line of a phone. */
+@media (max-width: 480px) {
+  .title:not(:lang(en)) {
+    font-size: clamp(28px, 9.6vw, 46px);
+  }
+}
+
 .line {
   display: block;
 }

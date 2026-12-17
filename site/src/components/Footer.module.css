@@ -126,7 +126,8 @@
 
 .legal {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 10px 28px;
 }
 
 .legal a {

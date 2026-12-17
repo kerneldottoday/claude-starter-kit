@@ -5,6 +5,9 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
+- **Site, a ninth profile: Neo**, for people who want to understand the machine, not just use it: diagrams, short lessons, and making your own skills. It comes with a few seconds of pink rain.
+- **Site, small surprises**: the words `save`, `RESUME` and `/clear` answer when you type them on the page. The crystal falls asleep, stays up late and has opinions. There is an old code to find, too. Nothing is stored or sent, and nothing moves when animations are paused.
+- **Site, four languages**: a flag in the header opens the site in English, French, Spanish or German (startite.com, /fr, /es, /de), with the legal page and the lost page too. Your choices come along when you change, and Claude talks to you in the language of the page unless you picked another one. The prompt itself stays in English: it is the one that is tested, and a line says so.
 - **startite.com**: the site has its own address, and help is now at contact@startite.com. The old address, startite.pages.dev, still works. The three PDFs are rebuilt.
 - **Site, a page for lost pages**: a wrong address now opens a night scene in pink lines, with a small game: the crystal catches the petals the wind takes. Mouse, finger or arrow keys. Nothing moves with animations paused, until you press the button.
 - **Site, Legal & privacy**: one page says who makes Startite, what happens to your data (no account, no cookies, no tracking) and the terms of use. Linked at the bottom of every page.

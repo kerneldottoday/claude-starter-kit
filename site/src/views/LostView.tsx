@@ -1,21 +1,16 @@
-import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PetalGame } from "@/components/PetalGame";
+import type { Language } from "@/engine/types";
 
-export const metadata: Metadata = {
-  title: "Page not found · Startite",
-  robots: { index: false },
-};
-
-export default function NotFound() {
+export function LostView({ lang }: { readonly lang: Language }) {
   return (
     <>
-      <Header />
+      <Header lang={lang} />
       <main id="setup">
         <PetalGame />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </>
   );
 }

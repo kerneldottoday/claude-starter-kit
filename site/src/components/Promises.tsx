@@ -1,27 +1,28 @@
-import { PROMISES } from "@/engine/content";
+import type { PageText } from "@/i18n/en/page";
 import { CONTACT_EMAIL, SUGGEST_URL } from "@/site";
+import { Rich } from "./Rich";
 import { SectionHead } from "./SectionHead";
 import styles from "./Sections.module.css";
 
-export function Promises() {
+export function Promises({ t }: { readonly t: PageText["promises"] }) {
   return (
     <section className="section" aria-labelledby="promises-title">
       <div className="wrap">
-        <SectionHead id="promises-title" eyebrow="What you can count on" title="Startite will" />
+        <SectionHead id="promises-title" eyebrow={t.eyebrow} title={t.title} />
         <div className={styles.promisesGrid}>
           <ul className={styles.promises}>
-            {PROMISES.map((p) => (
+            {t.list.map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>
           <div className={styles.card}>
-            <h3>Suggest a tool</h3>
-            <p>We add tools that are useful to beginners, free to start, and made by someone we can name. Community tools get their own shelf.</p>
-            <a className={`go-link ${styles.suggest}`} href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("A tool for Startite")}`}>
-              Suggest one by email <span aria-hidden="true">→</span>
+            <h3>{t.suggestTitle}</h3>
+            <p>{t.suggestBody}</p>
+            <a className={`go-link ${styles.suggest}`} href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.suggestSubject)}`}>
+              {t.suggestMail} <span aria-hidden="true">→</span>
             </a>
             <p>
-              Have a GitHub account? <a href={SUGGEST_URL}>Open an issue</a> instead.
+              <Rich text={t.suggestIssue} links={{ issue: SUGGEST_URL }} />
             </p>
           </div>
         </div>

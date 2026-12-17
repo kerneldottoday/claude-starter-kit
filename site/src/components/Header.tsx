@@ -1,5 +1,9 @@
+import type { Language } from "@/engine/types";
+import { pathOf, type PagePath } from "@/i18n/langs";
+import { TEXTS } from "@/i18n/texts";
 import { HANDBOOK_URL, REPO_URL } from "@/site";
 import { GithubMark } from "./GithubMark";
+import { LangMenu } from "./LangMenu";
 import { Mascot } from "./Mascot";
 import styles from "./Header.module.css";
 
@@ -7,29 +11,37 @@ export function Logo() {
   return <Mascot size={26} />;
 }
 
-export function Header() {
+interface HeaderProps {
+  readonly lang: Language;
+  readonly page?: PagePath;
+}
+
+export function Header({ lang, page = "" }: HeaderProps) {
+  const t = TEXTS[lang].page.header;
+  const home = pathOf(lang);
   return (
     <header className={styles.header}>
       <a className={styles.skip} href="#setup">
-        Skip to the setup
+        {t.skip}
       </a>
       <div className={`wrap ${styles.inner}`}>
-        <a href="/" className={styles.brand} aria-label="Startite, home">
+        <a href={home} className={styles.brand} aria-label={t.home}>
           <Logo />
           <span>Startite</span>
         </a>
-        <nav aria-label="Main" className={styles.nav}>
-          <a href="/#understand">How it works</a>
-          <a href="/#faq">FAQ</a>
-          <a href={HANDBOOK_URL}>Handbook</a>
+        <nav aria-label={t.nav} className={styles.nav}>
+          <a href={`${home}#understand`}>{t.how}</a>
+          <a href={`${home}#faq`}>{t.faq}</a>
+          <a href={HANDBOOK_URL}>{t.handbook}</a>
         </nav>
         <div className={styles.end}>
-          <a className={`btn-secondary ${styles.small}`} href={REPO_URL}>
+          <LangMenu lang={lang} page={page} label={t.language} />
+          <a className={`btn-secondary ${styles.small} ${styles.github}`} href={REPO_URL} aria-label="GitHub">
             <GithubMark size={16} />
-            GitHub
+            <span>GitHub</span>
           </a>
-          <a className={`btn-primary ${styles.small} ${styles.wide}`} href="/#setup">
-            Start my setup
+          <a className={`btn-primary ${styles.small} ${styles.wide}`} href={`${home}#setup`}>
+            {t.start}
           </a>
         </div>
       </div>

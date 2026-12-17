@@ -93,6 +93,17 @@ export const ARCHETYPES: readonly Archetype[] = [
       "My first PDF: a clean report, with its sources",
     ],
   },
+  {
+    id: "neo",
+    name: "Neo",
+    tagline: "You want to understand the machine, not just use it. All the way down the rabbit hole.",
+    picks: ["show-me", "teach", "skill-maker"],
+    missions: [
+      "Understand 5 terminal commands, one at a time, by trying them",
+      "My first skill, made by me with Claude (the day I know kung fu)",
+      "See what Claude is allowed to touch on my computer, and change one setting myself",
+    ],
+  },
 ];
 
 export const GENERIC_MISSIONS: readonly [string, string, string] = [
@@ -114,9 +125,9 @@ export function chosenArchetypes(ids: readonly ArchetypeId[], archetypes: readon
  * Three missions, dealt in turn: each chosen profile gives its next mission that is not already taken.
  * One profile = its three missions. Two = first of each, then the second of the first. Three = one each.
  */
-export function missionsFor(ids: readonly ArchetypeId[], archetypes: readonly Archetype[]): readonly string[] {
+export function missionsFor(ids: readonly ArchetypeId[], archetypes: readonly Archetype[], generic: readonly string[] = GENERIC_MISSIONS): readonly string[] {
   const chosen = chosenArchetypes(ids, archetypes);
-  if (chosen.length === 0) return GENERIC_MISSIONS;
+  if (chosen.length === 0) return generic;
   const rounds = [0, 1, 2].flatMap((round) => chosen.flatMap((a) => a.missions[round] ?? []));
   return rounds.filter((m, n) => rounds.indexOf(m) === n).slice(0, 3);
 }

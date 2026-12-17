@@ -12,8 +12,9 @@ const profile = (id: ArchetypeId) => weigh(CATALOG, applyArchetype(CATALOG, ARCH
  * Each profile measured as a whole on 15/12/2026 (Claude Code 2.1.347, Sonnet, Windows), minus Claude Code alone:
  * `claude -p /context --setting-sources project --strict-mcp-config --mcp-config <its servers> --plugin-dir <its skills>`
  * with its CLAUDE.md. When a profile or a tool changes, measure again and change both tables.
+ * Neo (17/12/2026) was not measured as a whole: its weight on the page is the sum of its three tools, measured one by one.
  */
-const MEASURED: Readonly<Record<ArchetypeId, number>> = {
+const MEASURED: Readonly<Record<Exclude<ArchetypeId, "neo">, number>> = {
   writer: 4400,
   organizer: 5700,
   builder: 2800,

@@ -1,13 +1,16 @@
 import { CATALOG } from "@/engine/catalog";
 import type { Device } from "@/engine/device";
 import { installSteps, returnCommand, SHELL_NAME } from "@/engine/install";
-import { MEMORY_IMPORT_PROMPT } from "@/engine/memoryPrompt";
 import { needsGit } from "@/engine/selection";
-import type { InstallStep, Os, Profile, Situation } from "@/engine/types";
+import { fill } from "@/engine/text";
+import type { InstallStep, Os, Profile } from "@/engine/types";
+import { localUrl } from "@/i18n/langs";
 import { CONTACT_EMAIL, OFFICIAL } from "@/site";
 import { SendLink } from "./BeforeStart";
 import { CopyBlock } from "./CopyBlock";
 import { HelpLink } from "./HelpLink";
+import { Rich } from "./Rich";
+import { useText } from "./TextProvider";
 import styles from "./Configurator.module.css";
 import extras from "./Extras.module.css";
 
@@ -26,13 +29,13 @@ interface InstallProps {
   readonly os: Os;
 }
 
-const INSTALL_TITLE: Readonly<Record<Situation, string>> = {
-  fresh: "Install Claude Code",
-  installed: "Update Claude Code, then make your Claude folder",
-  update: "Update Claude Code, then open your Claude folder",
-};
-
 function Install({ steps, shell, title, os }: InstallProps) {
+  const { lang, result: t } = useText();
+  const links = {
+    terminal: localUrl(OFFICIAL.terminalGuide, lang),
+    troubleshoot: localUrl(OFFICIAL.troubleshoot, lang),
+    mail: `mailto:${CONTACT_EMAIL}`,
+  };
   return (
     <article className={styles.part}>
       <h3 className={styles.partTitle}>
@@ -43,11 +46,11 @@ function Install({ steps, shell, title, os }: InstallProps) {
         {steps.map((s) => (
           <li key={s.title} className={s.optional ? styles.optional : undefined}>
             <strong>{s.title}</strong>
-            {s.optional ? <span className={styles.badge}>optional</span> : null}
+            {s.optional ? <span className={styles.badge}>{t.optional}</span> : null}
             <p className="muted">{s.note}</p>
             {s.command ? <CopyBlock label={shell} text={s.command} /> : null}
             <p className={extras.expect}>
-              <span>You should see</span>
+              <span>{t.expect}</span>
               {s.expect}
             </p>
             <HelpLink os={os} step={s} />
@@ -55,71 +58,64 @@ function Install({ steps, shell, title, os }: InstallProps) {
         ))}
       </ol>
       <p className={extras.help}>
-        Something looks different? Read Anthropic&apos;s <a href={OFFICIAL.terminalGuide}>terminal guide for beginners</a> and its{" "}
-        <a href={OFFICIAL.troubleshoot}>install troubleshooting</a>, or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        <Rich text={t.different.replace("{mail}", CONTACT_EMAIL)} links={links} />
       </p>
     </article>
   );
 }
 
 export function Result({ profile, prompt, summary, device, shareUrl }: ResultProps) {
-  const steps = installSteps(profile.os, needsGit(CATALOG, profile.picks), profile.situation);
+  const { result: t, install, memoryPrompt } = useText();
+  const steps = installSteps(profile.os, needsGit(CATALOG, profile.picks), profile.situation, install);
   const updating = profile.situation === "update";
   const shell = SHELL_NAME[profile.os];
   return (
     <div className={styles.result}>
       {device === "phone" ? (
         <article className={styles.part}>
-          <h3 className={styles.partTitle}>First, send this to your computer</h3>
-          <SendLink url={shareUrl} lead="The steps below are done on your computer. This link reopens the page there, with your choices." />
+          <h3 className={styles.partTitle}>{t.sendTitle}</h3>
+          <SendLink url={shareUrl} lead={t.sendLead} />
         </article>
       ) : null}
 
-      <Install steps={steps} shell={shell} title={INSTALL_TITLE[profile.situation]} os={profile.os} />
+      <Install steps={steps} shell={shell} title={t.installTitle[profile.situation]} os={profile.os} />
 
       <article className={styles.part}>
         <h3 className={styles.partTitle}>
-          <span className="step-num">B</span>Paste this into Claude
+          <span className="step-num">B</span>
+          {t.pasteTitle}
         </h3>
-        <p>
-          Claude is open in your Claude folder (step A): the top of Claude shows a folder ending with Claude. Paste this first, before
-          anything else, press Enter, and follow along.
-        </p>
-        <CopyBlock label="Claude Code" text={prompt} tall />
+        <p>{t.paste}</p>
+        {t.promptNote ? <p className="muted">{t.promptNote}</p> : null}
+        <CopyBlock label="Claude Code" text={prompt} tall petals />
       </article>
 
       {updating ? null : (
         <article className={styles.part}>
           <h3 className={styles.partTitle}>
-            <span className="step-num">C</span>Optional: when Claude asks for your profile
+            <span className="step-num">C</span>
+            {t.memoryTitle}
           </h3>
-          <p>
-            While Claude builds your folder, paste this into ChatGPT (or Gemini). Read the answer, delete anything private, and keep it in
-            a note. Don&apos;t paste it into Claude yet: after a few minutes, Claude asks for your profile. Paste it then.
-          </p>
-          <CopyBlock label="ChatGPT or Gemini" text={MEMORY_IMPORT_PROMPT} />
+          <p>{t.memory}</p>
+          <CopyBlock label={t.memoryLabel} text={memoryPrompt} />
         </article>
       )}
 
       <article className={styles.part}>
-        <h3 className={styles.partTitle}>What Claude will do</h3>
+        <h3 className={styles.partTitle}>{t.doTitle}</h3>
         <ol className={styles.summary}>
           {summary.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ol>
         <p className="muted">
-          It explains each step in one line before doing it.{" "}
-          {updating ? "Nothing in your folder is replaced without your yes." : "Plan about half an hour, questions included."}
+          {t.explains} {updating ? t.keeps : t.halfHour}
         </p>
       </article>
 
       <article className={styles.part}>
-        <h3 className={styles.partTitle}>Coming back another day</h3>
-        <p>
-          Open {shell}, paste this line and press Enter. Then type RESUME HOME-BASE. It is also written in START-HERE.txt, in your Claude
-          folder.
-        </p>
+        <h3 className={styles.partTitle}>{t.backTitle}</h3>
+        <p>{fill(t.back, { shell })}</p>
         <CopyBlock label={shell} text={returnCommand(profile.os)} />
       </article>
     </div>

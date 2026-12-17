@@ -179,6 +179,13 @@
   box-shadow: none;
 }
 
+/* Neo: a dashed pink edge and the typewriter face, to make people wonder. */
+.chip[data-neo],
+.chipOn[data-neo] {
+  border: 1px dashed var(--accent-ink);
+  font-family: var(--mono);
+}
+
 /* Three profiles are lit: the others wait, still readable, until one is turned off. */
 .chipOff {
   color: var(--muted);

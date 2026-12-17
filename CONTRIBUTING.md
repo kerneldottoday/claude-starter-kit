@@ -31,7 +31,9 @@ Rules of the house:
 
 ## Translations
 
-Copy `handbook/guide.html` to `handbook/guide.<lang>.html`, translate, and open a pull request even if it's half done. French is next on the list.
+**The site** speaks English, French, Spanish and German. Its words live in `site/src/i18n/<lang>/`, and English is the source: for tools, profiles, questions and install steps, it is read straight from `site/src/engine/`. When you change an English sentence, change it in the three other languages in the same commit. A test fails if a sentence, a tool, a `{value}` or a link is missing, but not if a translation has become out of date: that part is on you. The prompt stays in English in every language.
+
+**The handbook**: Copy `handbook/guide.html` to `handbook/guide.<lang>.html`, translate, and open a pull request even if it's half done. French is next on the list.
 
 ## Prompts and missions
 

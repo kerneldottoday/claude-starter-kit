@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MASCOT_DIZZY, MASCOT_HELLO } from "@/engine/content";
 import { COLS, ROWS, STILL, render, type Mood } from "@/engine/crystal3d";
-import { nextTip, TIPS } from "@/engine/tips";
+import { isLate } from "@/engine/eggs";
+import { nextTip } from "@/engine/tips";
 import { burst, seeded, step, trail, type Spark } from "@/engine/sparks";
 import { onMotion, wantsStill, watchInView } from "./motion";
+import { useText } from "./TextProvider";
 import styles from "./CrystalStage.module.css";
 
 /** Radians per second: how fast it turns by itself, and above which it gets dizzy (then calms down). */
@@ -15,6 +16,9 @@ const DIZZY_UNTIL = 3;
 /** A press that moves less than this many pixels is a click, not a drag. */
 const CLICK_SLOP = 6;
 const FRAME_MS = 30;
+/** Seconds on screen with nobody moving before it falls asleep, and how slowly it turns then. */
+const SLEEP_AFTER = 60;
+const SLEEP_CRUISE = 0.12;
 const TYPE_SPEED = 32;
 const STILL_FRAME = render(STILL);
 
@@ -33,6 +37,11 @@ interface Live {
   happyUntil: number;
   sparks: readonly Spark[];
   text: string;
+  /** What it says when spun too fast, in the language of the page. */
+  readonly dizzyLine: string;
+  readonly sleepLine: string;
+  /** The last sign of life: a move, a key, a scroll. */
+  activeAt: number;
   typed: number;
   drag: { x: number; moved: number } | null;
   lastTrail: { x: number; y: number };
@@ -50,7 +59,7 @@ function say(live: Live, text: string): void {
 /** One step of time: the spin slows back to its cruise, the face follows the pointer, moods come and go. */
 function advance(live: Live, dt: number): void {
   live.time += dt;
-  live.spin = ease(live.spin, CRUISE * (live.spin < 0 ? -1 : 1), 1.5, dt);
+  live.spin = ease(live.spin, (live.mood === "asleep" ? SLEEP_CRUISE : CRUISE) * (live.spin < 0 ? -1 : 1), 1.5, dt);
   live.yaw += live.spin * dt;
   live.pitch = ease(live.pitch, STILL.pitch + live.aimY * 0.42, 5, dt);
   live.lookX = ease(live.lookX, clamp(live.aimX * 2.6, -2, 2), 9, dt);
@@ -60,10 +69,13 @@ function advance(live: Live, dt: number): void {
   const speed = Math.abs(live.spin);
   if (live.mood !== "dizzy" && speed > DIZZY_FROM) {
     live.mood = "dizzy";
-    say(live, MASCOT_DIZZY);
+    say(live, live.dizzyLine);
   } else if (live.mood === "dizzy" && speed < DIZZY_UNTIL) {
     live.mood = "idle";
-  } else if (live.mood === "happy" && live.time > live.happyUntil) {
+  } else if (live.mood === "idle" && live.time - live.activeAt > SLEEP_AFTER) {
+    live.mood = "asleep";
+    say(live, live.sleepLine);
+  } else if ((live.mood === "happy" || live.mood === "startled") && live.time > live.happyUntil) {
     live.mood = "idle";
   }
 }
@@ -74,6 +86,7 @@ function advance(live: Live, dt: number): void {
  * Runs only while on screen. With reduced motion, paused animations or no script it is a still drawing.
  */
 export function CrystalStage({ className }: { readonly className?: string | undefined }) {
+  const { crystal, tips } = useText();
   const stage = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLPreElement>(null);
   const edges = useRef<HTMLPreElement>(null);
@@ -92,9 +105,10 @@ export function CrystalStage({ className }: { readonly className?: string | unde
     const el = stage.current;
     if (!el) return;
     const rand = seeded(Date.now());
+    const greeting = isLate(new Date().getHours()) ? crystal.late : crystal.hello;
     const live: Live = {
       yaw: STILL.yaw, pitch: STILL.pitch, spin: CRUISE, time: 0, lookX: 0, lookY: 0, aimX: 0, aimY: 0,
-      mood: "idle", happyUntil: 0, sparks: [], text: MASCOT_HELLO, typed: 0, drag: null, lastTrail: { x: 0, y: 0 },
+      mood: "idle", happyUntil: 0, sparks: [], text: greeting, dizzyLine: crystal.dizzy, sleepLine: crystal.asleep, activeAt: 0, typed: 0, drag: null, lastTrail: { x: 0, y: 0 },
     };
     let running = false;
     let raf = 0;
@@ -119,7 +133,7 @@ export function CrystalStage({ className }: { readonly className?: string | unde
     };
     giveTip.current = () => {
       tip.current = nextTip(tip.current);
-      const text = TIPS[tip.current] ?? MASCOT_HELLO;
+      const text = tips.list[tip.current] ?? crystal.hello;
       say(live, text);
       setSpoken(text);
       if (live.mood !== "dizzy") {
@@ -188,6 +202,21 @@ export function CrystalStage({ className }: { readonly className?: string | unde
       live.aimY = 0;
     };
 
+    /** Anything the person does anywhere on the page. If it was asleep, it jumps. */
+    const onLife = () => {
+      live.activeAt = live.time;
+      if (live.mood !== "asleep") return;
+      live.mood = "startled";
+      live.happyUntil = live.time + 1.6;
+      say(live, crystal.awake);
+    };
+    const LIFE = ["pointermove", "pointerdown", "keydown", "scroll"] as const;
+    for (const type of LIFE) window.addEventListener(type, onLife, { passive: true });
+    if (wantsStill()) {
+      live.typed = live.text.length;
+      paintLine();
+    }
+
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerdown", onDown);
     el.addEventListener("pointerup", onUp);
@@ -210,13 +239,14 @@ export function CrystalStage({ className }: { readonly className?: string | unde
       unwatch();
       unlisten();
       setRunning(false);
+      for (const type of LIFE) window.removeEventListener(type, onLife);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onLeave);
       el.removeEventListener("pointerleave", onLeave);
     };
-  }, []);
+  }, [crystal, tips]);
 
   return (
     <div className={`${styles.wrap} ${className ?? ""}`}>
@@ -225,7 +255,7 @@ export function CrystalStage({ className }: { readonly className?: string | unde
         className={styles.stage}
         data-alive={alive}
         role="img"
-        aria-label="The Startite crystal, drawn in text characters. It turns, and its face follows the pointer."
+        aria-label={crystal.label}
       >
         <pre ref={body} className={styles.body} aria-hidden="true">{STILL_FRAME.body}</pre>
         <pre ref={edges} className={styles.edges} aria-hidden="true">{STILL_FRAME.edges}</pre>
@@ -233,7 +263,7 @@ export function CrystalStage({ className }: { readonly className?: string | unde
         <pre ref={face} className={styles.face} aria-hidden="true">{STILL_FRAME.face}</pre>
       </div>
       <p className={styles.caption} aria-hidden="true">
-        <span className={styles.prompt}>&gt;</span> <span ref={caption}>{MASCOT_HELLO}</span>
+        <span className={styles.prompt}>&gt;</span> <span ref={caption}>{crystal.hello}</span>
         <span className={styles.caret} />
         <span ref={rest} className={styles.rest} />
       </p>
@@ -241,7 +271,7 @@ export function CrystalStage({ className }: { readonly className?: string | unde
         {spoken}
       </p>
       <button type="button" className={styles.tipButton} onClick={() => giveTip.current()}>
-        {spoken ? "Another tip" : "Give me a tip"}
+        {spoken ? tips.another : tips.give}
       </button>
     </div>
   );

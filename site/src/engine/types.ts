@@ -20,7 +20,7 @@ export type CategoryId =
   | "automate"
   | "community";
 
-export type ArchetypeId = "writer" | "organizer" | "builder" | "analyst" | "automator" | "marketer" | "creator" | "student";
+export type ArchetypeId = "writer" | "organizer" | "builder" | "analyst" | "automator" | "marketer" | "creator" | "student" | "neo";
 
 /** Who makes a tool: Anthropic, Startite, the company behind the app, or an independent author. */
 export type Origin = "anthropic" | "startite" | "maker" | "community";

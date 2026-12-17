@@ -2,21 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { ARCHETYPES } from "@/engine/archetypes";
-import { CATALOG } from "@/engine/catalog";
+import { fill } from "@/engine/text";
 import { useStill } from "./motion";
+import { useSite } from "./TextProvider";
 import styles from "./TerminalDemo.module.css";
 
-const EXAMPLE = ARCHETYPES.find((a) => a.id === "organizer");
-const ROW_IDS = ["home-base", "status-bar", ...(EXAMPLE?.picks ?? [])];
 /** The demo plays a real profile from the catalog, so it never shows a tool Startite doesn't set up. */
-const ROWS = ROW_IDS.flatMap((id) => CATALOG.find((i) => i.id === id)?.name ?? []);
+const EXAMPLE_ID = "organizer";
+const ROWS = ["home-base", "status-bar", ...(ARCHETYPES.find((a) => a.id === EXAMPLE_ID)?.picks ?? [])];
 const TICK_MS = 900;
 
-type Status = "OK" | "Setting up" | "Waiting";
+type Status = "ok" | "busy" | "wait";
 
 function statusAt(row: number, tick: number): Status {
-  if (tick > row) return "OK";
-  return tick === row ? "Setting up" : "Waiting";
+  if (tick > row) return "ok";
+  return tick === row ? "busy" : "wait";
 }
 
 /** Fake Claude Code window, like Ninite's installer screenshot. Static when reduced motion is on or the animations are paused. */
@@ -24,6 +24,7 @@ export function TerminalDemo() {
   const [tick, setTick] = useState<number>(ROWS.length);
 
   const still = useStill();
+  const { t, catalog, archetypes } = useSite();
 
   useEffect(() => {
     if (still !== false) {
@@ -37,7 +38,7 @@ export function TerminalDemo() {
 
   const done = Math.min(tick, ROWS.length);
   return (
-    <figure className={styles.window} aria-label="Example: Claude setting itself up">
+    <figure className={styles.window} aria-label={t.demo.label}>
       <div className={styles.bar}>
         <span className={styles.dot} />
         <span className={styles.dot} />
@@ -46,7 +47,7 @@ export function TerminalDemo() {
       </div>
       <div className={styles.body}>
         <p className={styles.line}>
-          <span className={styles.prompt}>&gt;</span> Hi Claude. I set this up with Startite…
+          <span className={styles.prompt}>&gt;</span> {t.demo.hello}
         </p>
         <div className={styles.progress} aria-hidden="true">
           <span style={{ width: `${(done / ROWS.length) * 100}%` }} />
@@ -58,8 +59,8 @@ export function TerminalDemo() {
           </colgroup>
           <thead>
             <tr>
-              <th scope="col">Setting up</th>
-              <th scope="col">Status</th>
+              <th scope="col">{t.demo.settingUp}</th>
+              <th scope="col">{t.demo.status}</th>
             </tr>
           </thead>
           <tbody>
@@ -67,8 +68,8 @@ export function TerminalDemo() {
               const s = statusAt(i, tick);
               return (
                 <tr key={row}>
-                  <td>{row}</td>
-                  <td className={s === "OK" ? styles.ok : s === "Setting up" ? styles.busy : styles.wait}>{s}</td>
+                  <td>{catalog.find((item) => item.id === row)?.name}</td>
+                  <td className={styles[s]}>{t.demo[s]}</td>
                 </tr>
               );
             })}
@@ -76,7 +77,7 @@ export function TerminalDemo() {
         </table>
         <p className={styles.mode}>⏸ manual mode on</p>
       </div>
-      <figcaption className={styles.caption}>Example: {EXAMPLE?.name ?? "a profile"}, set up by Claude</figcaption>
+      <figcaption className={styles.caption}>{fill(t.demo.caption, { name: archetypes.find((a) => a.id === EXAMPLE_ID)?.name ?? "" })}</figcaption>
     </figure>
   );
 }

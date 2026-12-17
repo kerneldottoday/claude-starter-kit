@@ -1,3 +1,4 @@
+import { fill } from "./text";
 /**
  * The small game on the "page not found" screen: the crystal catches what the wind takes off the branch.
  * Pure functions, positions from 0 to 1 (x: left to right, y: top to ground), a random passed in for tests.
@@ -99,10 +100,22 @@ export function tick(game: Game, dt: number, aim: number, reach: number, rand: R
   return { game: next, hits };
 }
 
+export const VERDICT_EN = {
+  none: "The wind was faster. Try again?",
+  one: "1 point. Not bad for a lost page.",
+  few: "{n} points. Not bad for a lost page.",
+  some: "{n} points. The branch is impressed.",
+  many: "{n} points. Your setup will feel easy now.",
+  /** 42 exactly. */
+  answer: "42 points. The answer to everything, petals included.",
+};
+export type VerdictWords = Readonly<typeof VERDICT_EN>;
+
 /** The line shown when the round ends. */
-export function verdict(score: number): string {
-  if (score === 0) return "The wind was faster. Try again?";
-  if (score < 10) return `${score} ${score === 1 ? "point" : "points"}. Not bad for a lost page.`;
-  if (score < 30) return `${score} points. The branch is impressed.`;
-  return `${score} points. Your setup will feel easy now.`;
+export function verdict(score: number, w: VerdictWords = VERDICT_EN): string {
+  if (score === 0) return w.none;
+  if (score === 1) return w.one;
+  if (score === 42) return w.answer;
+  if (score < 10) return fill(w.few, { n: score });
+  return fill(score < 30 ? w.some : w.many, { n: score });
 }

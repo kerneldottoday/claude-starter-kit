@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { isPaused, onMotion, prefersStill, setPaused } from "./motion";
+import { useText } from "./TextProvider";
 import styles from "./MotionToggle.module.css";
 
 type State = "hidden" | "playing" | "paused";
@@ -12,6 +13,7 @@ type State = "hidden" | "playing" | "paused";
  */
 export function MotionToggle({ className }: { readonly className?: string | undefined }) {
   const [state, setState] = useState<State>("hidden");
+  const t = useText().motion;
 
   useEffect(() => {
     if (prefersStill()) return;
@@ -28,7 +30,7 @@ export function MotionToggle({ className }: { readonly className?: string | unde
       <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
         {paused ? <path d="M2.5 1.2v9.6L10.5 6z" fill="currentColor" /> : <path d="M2 1.5h3v9H2zM7 1.5h3v9H7z" fill="currentColor" />}
       </svg>
-      {paused ? "Play animations" : "Pause animations"}
+      {paused ? t.play : t.pause}
     </button>
   );
 }

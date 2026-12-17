@@ -1,0 +1,81 @@
+.menu {
+  position: relative;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.button::-webkit-details-marker {
+  display: none;
+}
+
+.button:hover,
+.menu[open] .button {
+  color: #fff;
+  border-color: var(--muted);
+}
+
+/* The thin edge keeps the dark half of a flag apart from the black header. */
+.flag {
+  flex: none;
+  width: 21px;
+  height: 14px;
+  outline: 1px solid rgba(255, 255, 255, 0.28);
+  outline-offset: -1px;
+}
+
+.arrow {
+  transition: transform 0.15s ease;
+}
+
+.menu[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 168px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--night-2);
+  border: 1px solid var(--line-strong);
+}
+
+.list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--text);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.list a:hover {
+  color: #fff;
+  background: var(--night-line);
+}
+
+.list a[aria-current] {
+  color: var(--accent-ink);
+}
+
+@media (pointer: coarse) {
+  .button {
+    min-height: 44px;
+  }
+}

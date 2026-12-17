@@ -5,7 +5,9 @@ import { begin, LIVES, NEW_GAME, tick, verdict, type Game, type Phase } from "@/
 import { seeded } from "@/engine/sparks";
 import { dispose, hexToRgb, onRestore, renderLines, setVisible } from "./linefield/engine";
 import { drawPetals, reachOf, type Flash } from "./linefield/petalScene";
+import { pathOf } from "@/i18n/langs";
 import { onMotion, wantsStill, watchInView } from "./motion";
+import { useText } from "./TextProvider";
 import styles from "./PetalGame.module.css";
 
 /** Width and height of a line cell: finer on a phone, so the crystal keeps its face. */
@@ -27,14 +29,20 @@ interface Hud {
 
 const HOME: Hud = { phase: "ready", score: 0, lives: LIVES };
 
+interface PetalGameProps {
+  /** Opened with the old code, over a page that is not lost: other words, and a button that closes it. */
+  readonly secret?: { readonly title: string; readonly text: string; readonly close: string; readonly label: string; readonly onClose: () => void };
+}
+
 /**
  * A night scene in pink lines, and a small game: the crystal catches the petals the wind takes.
  * Nothing falls before the person presses Play. With reduced motion or paused animations the scene is a still picture until then.
  */
-export function PetalGame() {
+export function PetalGame({ secret }: PetalGameProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const control = useRef<{ play: () => void; stop: () => void }>({ play: () => undefined, stop: () => undefined });
   const [hud, setHud] = useState<Hud>(HOME);
+  const { lang, game: t } = useText();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -116,7 +124,11 @@ export function PetalGame() {
     };
     const onKey = (e: KeyboardEvent): void => {
       if (game.phase !== "playing") return;
-      if (e.key === "Escape") control.current.stop();
+      if (e.key === "Escape") {
+        // In the secret game, the first Escape ends the round; only the next one closes the window.
+        e.preventDefault();
+        control.current.stop();
+      }
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
       if (e.type === "keydown") keys.add(e.key);
@@ -166,23 +178,30 @@ export function PetalGame() {
   const play = useCallback(() => control.current.play(), []);
   const playing = hud.phase === "playing";
   const over = hud.phase === "over";
+  const Title = secret ? "h2" : "h1";
 
   return (
-    <section className={styles.stage} data-phase={hud.phase} aria-label="Page not found">
+    <section className={styles.stage} data-petal-game="" data-phase={hud.phase} aria-label={secret?.label ?? t.label}>
       <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
       <div className={styles.intro} inert={playing}>
-        <p className={styles.code}>&gt; 404</p>
-        <h1 className={styles.title}>This page isn&apos;t here.</h1>
-        <p className={styles.text}>{over ? verdict(hud.score) : "The wind took it. Catch a few petals while you're here?"}</p>
+        <p className={styles.code}>&gt; {secret ? "↑↑↓↓←→←→BA" : "404"}</p>
+        <Title className={styles.title}>{secret?.title ?? t.title}</Title>
+        <p className={styles.text}>{over ? verdict(hud.score, t.verdict) : (secret?.text ?? t.text)}</p>
         <div className={styles.actions}>
           <button type="button" className="btn-primary" onClick={play}>
-            {over ? "Play again" : "Catch petals"}
+            {over ? t.again : t.play}
           </button>
-          <a className="btn-secondary" href="/">
-            Back to the setup
-          </a>
+          {secret ? (
+            <button type="button" className="btn-secondary" onClick={secret.onClose}>
+              {secret.close}
+            </button>
+          ) : (
+            <a className="btn-secondary" href={pathOf(lang)}>
+              {t.home}
+            </a>
+          )}
         </div>
-        <p className={styles.hint}>Mouse, finger or arrow keys. A page is worth five petals.</p>
+        <p className={styles.hint}>{t.hint}</p>
       </div>
       <div className={styles.hud} aria-hidden="true">
         <span>{String(hud.score).padStart(2, "0")}</span>
@@ -193,7 +212,7 @@ export function PetalGame() {
         </span>
       </div>
       <p className="visually-hidden" role="status">
-        {playing ? "The game started. Press Escape to stop." : over ? verdict(hud.score) : ""}
+        {playing ? t.started : over ? verdict(hud.score, t.verdict) : ""}
       </p>
     </section>
   );
