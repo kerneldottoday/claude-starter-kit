@@ -1,6 +1,6 @@
 # Step 2 — Build your home base (one prompt does it all)
 
-Before you paste this, you should be **inside your `Claude` folder** with Claude Code running (handbook, Part 4):
+Before you paste this, you should be **inside your `Claude` folder** with Claude Code running:
 
 - Mac: `mkdir -p ~/Claude && cd ~/Claude && claude`
 - Windows (PowerShell): `mkdir $HOME\Claude -Force; cd $HOME\Claude; claude`

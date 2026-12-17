@@ -1,6 +1,9 @@
 /** Site-wide constants. One place to change when the repo is renamed to kerneldottoday/startite. */
 export const REPO_URL = "https://github.com/kerneldottoday/startite";
-export const HANDBOOK_URL = `${REPO_URL}/tree/main/guide`;
+/** The book, served by the site itself. scripts/copy-handbook.mjs copies it from guide/ before each build. */
+export const HANDBOOK_URL = "/Startite-Handbook.pdf";
+/** The same setup by hand, for a browser without JavaScript. */
+export const BY_HAND_URL = `${REPO_URL}#order-of-play`;
 export const SUGGEST_URL = `${REPO_URL}/issues/new?template=idea.yml`;
 /** Public address, used for canonical, Open Graph and the sitemap. */
 export const SITE_URL = "https://startite.com";

@@ -61,7 +61,7 @@ export const ES_APP: AppText = {
     show: "Mostrar mi prompt",
     recap: "{n} herramientas · {os} · funciona con Claude Pro, Max y Ultra",
     noscript:
-      "Esta página construye tu prompt dentro de tu navegador, así que necesita JavaScript. Actívalo y recarga la página, o lee mejor la [guía (en inglés)](handbook).",
+      "Esta página construye tu prompt dentro de tu navegador, así que necesita JavaScript. Actívalo y recarga la página, o sigue los [pasos a mano en GitHub (en inglés)](hand).",
   },
   about: {
     computer: "Tu ordenador",
@@ -160,6 +160,10 @@ export const ES_APP: AppText = {
     paste:
       "Claude está abierto en tu carpeta Claude (paso A): arriba, Claude muestra una carpeta que termina en Claude. Pega esto lo primero, antes que nada, pulsa Intro y sigue las indicaciones.",
     promptNote: "Este texto está en inglés, es normal: va dirigido a Claude. Él te hablará en el idioma que elegiste en el paso 1.",
+    bookTitle: "Mientras Claude trabaja, abre tu libro",
+    book:
+      "The Startite Handbook empieza donde termina esta página: lo que Claude acaba de construir, cómo pedir lo que quieres, tu primera semana día a día y qué hacer cuando algo falla. Es gratis y, por ahora, está en inglés.",
+    bookOpen: "Abrir la guía (PDF, en inglés)",
     memoryTitle: "Opcional: cuando Claude pida tu perfil",
     memory:
       "Mientras Claude crea tu carpeta, pega esto en ChatGPT (o Gemini). Lee la respuesta, borra lo que sea privado y guárdala en una nota. No la pegues todavía en Claude: al cabo de unos minutos, Claude te pide tu perfil. Pégala entonces.",

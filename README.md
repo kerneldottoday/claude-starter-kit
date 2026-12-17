@@ -10,11 +10,9 @@
 
 ![A real Claude Code session, sped up: Claude builds a beginner's workspace from the Startite prompt](docs/setup.gif)
 
-The rest of this page is the kit that goes with the handbook.
+**Then read the book:** [The Startite Handbook](guide/Startite-Handbook.pdf) (PDF, one edition for Mac, Windows and Linux) starts where the site ends. What Claude just built, how to ask, your first week day by day, and what to do when something breaks.
 
-Everything you need to copy-paste while reading the **Handbook for New Claude Users**.
-
-The handbook explains. This page is where you **copy**. (Copying long prompts out of a PDF breaks line endings and quotes. Copying from here doesn't.)
+The rest of this page is the kit: the same setup **by hand**, one piece at a time, for people who like to see every piece. If you used the site, you already have most of it.
 
 ## What is GitHub, in three sentences
 
@@ -26,28 +24,30 @@ You don't need an account to read or copy anything here. You'll only need one la
 
 1. Click the file name below.
 2. Click the **Copy raw file** button (two overlapping squares, top right of the file).
-3. Paste it where the handbook tells you.
+3. Paste it where the file tells you.
 
 ## What's inside
 
 | Folder | What it's for | When |
 |---|---|---|
-| `guide/` | The handbook as PDF (Mac, Windows and Linux editions) | Start here |
-| `1-setup/` | The prompts that build your home base and teach Claude who you are | Part 4 |
-| `2-status-bar/` | The one-line command for your status bar | Part 5 |
-| `3-missions/` | Your first three missions | Part 6 |
-| `4-stacks/` | Which tools to add, depending on what you want to do | Part 6 |
+| `guide/` | The Startite Handbook (PDF) | Right after the setup |
+| `1-setup/` | The prompts that build your home base and teach Claude who you are | Setting up by hand |
+| `2-status-bar/` | The one-line command for your status bar | Setting up by hand (book: Part 5) |
+| `3-missions/` | Your first three missions | Your first week (book: Part 2) |
+| `4-stacks/` | Which tools to add, depending on what you want to do | Later (book: Part 6) |
 | `5-skills/` | Four small skills for beginners: questions before building, diagrams instead of long texts, short lessons to learn a subject, and `/lvlup`, a short check that suggests what to add | When you start a project |
 | `CHEATSHEET.md` | One page with everything that matters | Keep it open |
 | `handbook/` | The source of the book, to fix, translate or personalise it | Only if you're curious |
 
 ## Order of play
 
-1. Install Claude Code (handbook, Part 2). `claude` not found afterwards? → `1-setup/0-IF-CLAUDE-IS-NOT-FOUND.md`
+The site does steps 1 to 4 with you. By hand:
+
+1. Install Claude Code with Anthropic's [quickstart](https://code.claude.com/docs/en/quickstart). `claude` not found afterwards? → `1-setup/0-IF-CLAUDE-IS-NOT-FOUND.md`
 2. `1-setup/1-IMPORT-FROM-CHATGPT.md` → paste into ChatGPT or Gemini, copy the answer
 3. `1-setup/2-SETUP-PROMPT.md` → paste into Claude Code
 4. `2-status-bar/STATUS-BAR.md`
-5. Pick a mission in `3-missions/`
+5. Open [the handbook](guide/Startite-Handbook.pdf), then pick a mission in `3-missions/`
 
 ## Stuck?
 

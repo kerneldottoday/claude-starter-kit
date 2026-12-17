@@ -2,7 +2,7 @@
 
 ## Start a session
 Open the terminal, then:
-- Mac: `cd ~/Claude && claude`
+- Mac, Linux: `cd ~/Claude && claude`
 - Windows: `cd $HOME\Claude; claude`
 
 ## Magic words (your house rules)
@@ -11,7 +11,7 @@ Open the terminal, then:
 | `RESUME <NAME>` | Picks a project back up where you stopped |
 | `save` | Writes down where you are and what's next |
 | `new project <name>` | Creates a project, its folder and its notes |
-| `interview me again` | Claude re-learns who you are |
+| `interview me again` | Claude re-learns who you are (only if you set up by hand, with `1-setup/`) |
 | `CHECKUP` | After a long break: checks that Claude Code and your tools still work |
 | `LEVEL UP` or `/lvlup` | Once you have a few projects: your level, what you use, what sleeps, and at most one thing to add |
 
@@ -44,7 +44,7 @@ Open the terminal, then:
 ## Permission modes (`Shift` + `Tab`)
 | Mode | Claude… | When |
 |---|---|---|
-| **manual** | asks before every change | **Your first weeks.** (where Claude Code starts) |
+| **manual** | asks before every change | **Your first weeks.** |
 | **accept edits** | edits files freely, asks for the rest | When you trust it in a project folder |
 | **plan** | only reads and proposes a plan | Before a big change |
 | **auto** | does everything, with safety checks in the background | When you're comfortable |

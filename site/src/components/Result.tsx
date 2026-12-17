@@ -5,7 +5,7 @@ import { needsGit } from "@/engine/selection";
 import { fill } from "@/engine/text";
 import type { InstallStep, Os, Profile } from "@/engine/types";
 import { localUrl } from "@/i18n/langs";
-import { CONTACT_EMAIL, OFFICIAL } from "@/site";
+import { CONTACT_EMAIL, HANDBOOK_URL, OFFICIAL } from "@/site";
 import { SendLink } from "./BeforeStart";
 import { CopyBlock } from "./CopyBlock";
 import { HelpLink } from "./HelpLink";
@@ -88,6 +88,14 @@ export function Result({ profile, prompt, summary, device, shareUrl }: ResultPro
         <p>{t.paste}</p>
         {t.promptNote ? <p className="muted">{t.promptNote}</p> : null}
         <CopyBlock label="Claude Code" text={prompt} tall petals />
+      </article>
+
+      <article className={styles.part}>
+        <h3 className={styles.partTitle}>{t.bookTitle}</h3>
+        <p>{t.book}</p>
+        <a className="btn-secondary" href={HANDBOOK_URL} target="_blank" rel="noopener">
+          {t.bookOpen}
+        </a>
       </article>
 
       {updating ? null : (

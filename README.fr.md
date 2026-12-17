@@ -10,11 +10,9 @@
 
 ![Une vraie session de Claude Code, accélérée : Claude construit l'espace d'un débutant à partir du prompt Startite](docs/setup.gif)
 
-La suite de cette page est le kit qui accompagne le livre.
+**Ensuite, le livre :** [The Startite Handbook](guide/Startite-Handbook.pdf) (PDF, une seule édition pour Mac, Windows et Linux) commence là où le site s'arrête. Ce que Claude vient de construire, comment demander, votre première semaine jour par jour, et quoi faire quand ça coince.
 
-Tout ce qu'il faut copier-coller en lisant le **Handbook for New Claude Users**.
-
-Le livre explique. Cette page, c'est là où l'on **copie**. (Copier un long prompt depuis un PDF casse les retours à la ligne et les guillemets. Depuis ici, non.)
+La suite de cette page est le kit : la même installation **à la main**, morceau par morceau, pour ceux qui aiment tout voir. Si vous êtes passé par le site, vous en avez déjà l'essentiel.
 
 > Le livre et les prompts sont pour l'instant en anglais. La version française est la prochaine traduction prévue ([feuille de route](docs/ROADMAP.md)). Claude, lui, vous répondra en français si vous lui écrivez en français.
 
@@ -28,28 +26,30 @@ Pas besoin de compte pour lire ou copier quoi que ce soit ici. Il n'en faudra un
 
 1. Cliquez sur le nom du fichier ci-dessous.
 2. Cliquez sur le bouton **Copy raw file** (deux carrés superposés, en haut à droite du fichier).
-3. Collez-le là où le livre vous le dit.
+3. Collez-le là où le fichier vous le dit.
 
 ## Ce qu'il y a dedans
 
 | Dossier | À quoi ça sert | Quand |
 |---|---|---|
-| `guide/` | Le livre en PDF (éditions Mac, Windows et Linux) | Commencez ici |
-| `1-setup/` | Les prompts qui construisent votre base et apprennent à Claude qui vous êtes | Partie 4 |
-| `2-status-bar/` | La commande d'une ligne pour votre barre d'état | Partie 5 |
-| `3-missions/` | Vos trois premières missions | Partie 6 |
-| `4-stacks/` | Les outils à ajouter selon ce que vous voulez faire | Partie 6 |
+| `guide/` | The Startite Handbook (PDF, en anglais) | Juste après l'installation |
+| `1-setup/` | Les prompts qui construisent votre base et apprennent à Claude qui vous êtes | Installation à la main |
+| `2-status-bar/` | La commande d'une ligne pour votre barre d'état | Installation à la main (livre : partie 5) |
+| `3-missions/` | Vos trois premières missions | La première semaine (livre : partie 2) |
+| `4-stacks/` | Les outils à ajouter selon ce que vous voulez faire | Plus tard (livre : partie 6) |
 | `5-skills/` | Quatre petits skills pour débutants : des questions avant de construire, des schémas à la place des longs textes, des leçons courtes pour apprendre un sujet, et `/lvlup`, un petit bilan qui suggère quoi ajouter | Quand vous lancez un projet |
 | `CHEATSHEET.md` | Une page avec tout ce qui compte | À garder ouverte |
 | `handbook/` | La source du livre, pour le corriger, le traduire ou le personnaliser | Si vous êtes curieux |
 
 ## Dans quel ordre
 
-1. Installer Claude Code (livre, partie 2). `claude` introuvable ensuite ? → `1-setup/0-IF-CLAUDE-IS-NOT-FOUND.md`
+Le site fait les étapes 1 à 4 avec vous. À la main :
+
+1. Installer Claude Code avec le [guide de démarrage](https://code.claude.com/docs/en/quickstart) d'Anthropic. `claude` introuvable ensuite ? → `1-setup/0-IF-CLAUDE-IS-NOT-FOUND.md`
 2. `1-setup/1-IMPORT-FROM-CHATGPT.md` → à coller dans ChatGPT ou Gemini, copiez la réponse
 3. `1-setup/2-SETUP-PROMPT.md` → à coller dans Claude Code
 4. `2-status-bar/STATUS-BAR.md`
-5. Choisissez une mission dans `3-missions/`
+5. Ouvrez [le livre](guide/Startite-Handbook.pdf), puis choisissez une mission dans `3-missions/`
 
 ## Bloqué ?
 

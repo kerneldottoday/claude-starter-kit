@@ -82,7 +82,7 @@ const EN_UI = {
     show: "Show my prompt",
     recap: "{n} tools · {os} · works with Claude Pro, Max and Ultra",
     noscript:
-      "This page builds your prompt inside your browser, so it needs JavaScript. Turn JavaScript on and reload the page, or read the [handbook](handbook) instead.",
+      "This page builds your prompt inside your browser, so it needs JavaScript. Turn JavaScript on and reload the page, or follow the [steps by hand on GitHub](hand).",
   },
   about: {
     computer: "Your computer",
@@ -149,6 +149,10 @@ const EN_UI = {
       "Claude is open in your Claude folder (step A): the top of Claude shows a folder ending with Claude. Paste this first, before anything else, press Enter, and follow along.",
     /** Only on the translated pages: why the text to paste is in English. Empty = not shown. */
     promptNote: "",
+    bookTitle: "While Claude works, meet your book",
+    book:
+      "The Startite Handbook starts where this page ends: what Claude just built, how to ask for what you want, your first week day by day, and what to do when something breaks. It's free.",
+    bookOpen: "Open the handbook (PDF)",
     memoryTitle: "Optional: when Claude asks for your profile",
     memory:
       "While Claude builds your folder, paste this into ChatGPT (or Gemini). Read the answer, delete anything private, and keep it in a note. Don't paste it into Claude yet: after a few minutes, Claude asks for your profile. Paste it then.",

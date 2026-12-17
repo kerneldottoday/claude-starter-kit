@@ -2,6 +2,7 @@
 
 Run: python -m pytest handbook
 """
+import html
 import json
 import pathlib
 import re
@@ -119,6 +120,15 @@ def test_full_build_produces_the_book(tmp_path: pathlib.Path, monkeypatch: pytes
     text = " ".join(page.get_text() for page in pymupdf.open(tmp_path / "Startite-Handbook-Sam.pdf"))
     assert "For Sam" in text
     assert "Lisbon" in text
+
+
+def test_guide_holds_one_book_and_it_is_the_current_one() -> None:
+    pymupdf = pytest.importorskip("pymupdf")
+    assert [p.name for p in (ROOT / "guide").iterdir()] == ["Startite-Handbook.pdf"]
+    text = " ".join(" ".join(page.get_text() for page in pymupdf.open(ROOT / "guide" / "Startite-Handbook.pdf")).split())
+    titles = re.findall(r"<h1[^>]*>([^<]+)</h1>", (HERE / "guide.html").read_text(encoding="utf-8"))
+    missing = [t for t in titles if " ".join(html.unescape(t).split()) not in text]
+    assert titles and not missing, f"rebuild the PDF (python build.py): {missing}"
 
 
 def test_build_refuses_to_run_without_photos(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:

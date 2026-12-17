@@ -6,3 +6,5 @@ next-env.d.ts
 *.tsbuildinfo
 .jury
 .wrangler/
+# copied from guide/ before each build
+public/Startite-Handbook.pdf

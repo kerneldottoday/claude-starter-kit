@@ -17,15 +17,15 @@ cd handbook
 pip install pymupdf pypdf playwright pillow pytest
 playwright install chromium
 python fetch_images.py      # once: the photos (Unsplash, free license)
-python build.py             # rebuilds guide/*.pdf
+python build.py             # rebuilds guide/Startite-Handbook.pdf
 python -m pytest            # checks editions, placeholders, private details, links
 ```
 
 Rules of the house:
 - **Plain words.** If a word needs the glossary, it goes in the glossary.
 - **Check commands against the official docs** (code.claude.com/docs) before writing them. Claude Code changes fast; put the docs link in your pull request.
-- **Mac and Windows.** Text that differs uses `<span class="mac">` / `<span class="win">`.
-- **The PDFs follow the book.** Readers download `guide/*.pdf`, not the HTML. A change in `handbook/`, or on the site when the book talks about the same thing, ships with the three PDFs rebuilt, in the same commit.
+- **One book for every computer.** When Mac, Windows and Linux differ, say the three side by side. Installing is the site's job: the book starts after it, and gives no tool list, count or price, because those change on the site.
+- **The PDF follows the book.** Readers download `guide/Startite-Handbook.pdf` (the site serves a copy of it), not the HTML. A change in `handbook/`, or on the site when the book talks about the same thing, ships with the PDF rebuilt, in the same commit.
 - **A skill that changes gets a new version.** Raise `version` in its `SKILL.md` and in `site/src/engine/skillVersions.ts`, with a few plain words on what changed: that is how people hear about it. A test fails if you forget.
 - **No personal details** in the repo. Personal editions stay on your computer (`*.local.json` is ignored by git).
 

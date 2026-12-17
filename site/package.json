@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/copy-handbook.mjs",
     "dev": "next dev -p 5800",
+    "prebuild": "node scripts/copy-handbook.mjs",
     "build": "next build",
     "preview": "npx serve out -l 5801",
     "test": "vitest run",

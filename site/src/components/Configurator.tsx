@@ -2,7 +2,7 @@
 
 import { OS_NAME } from "@/engine/install";
 import { fill } from "@/engine/text";
-import { HANDBOOK_URL } from "@/site";
+import { BY_HAND_URL } from "@/site";
 import { useRef, useState } from "react";
 import { AboutYou } from "./AboutYou";
 import { BeforeStart } from "./BeforeStart";
@@ -71,7 +71,7 @@ export function Configurator() {
           </div>
           <noscript>
             <p className={styles.noscript}>
-              <Rich text={t.noscript} links={{ handbook: HANDBOOK_URL }} />
+              <Rich text={t.noscript} links={{ hand: BY_HAND_URL }} />
             </p>
           </noscript>
           {revealed ? (

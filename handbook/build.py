@@ -84,6 +84,20 @@ def paint_paper(pdf_path: pathlib.Path) -> None:
     tmp.replace(pdf_path)
 
 
+def lighten(pdf_path: pathlib.Path) -> None:
+    """Chromium stores the filtered cover photo as a heavy PNG: keep it as a JPEG instead."""
+    doc = pymupdf.open(pdf_path)
+    for pg in doc:
+        for image in pg.get_images():
+            photo = pymupdf.Pixmap(doc, image[0])
+            # Swapped in place: doc.rewrite_images() loses the dark veil drawn over the photo.
+            pg.replace_image(image[0], stream=photo.tobytes("jpeg", jpg_quality=88))
+    tmp = pdf_path.with_suffix(".light.pdf")
+    doc.save(tmp, garbage=3, deflate=True)
+    doc.close()
+    tmp.replace(pdf_path)
+
+
 def render(page, html_path: pathlib.Path, pdf_path: pathlib.Path, with_chrome: bool) -> None:
     page.goto(html_path.as_uri(), wait_until="networkidle")
     page.evaluate("document.fonts.ready")
@@ -109,6 +123,7 @@ def build_book(page, edition: dict, out: pathlib.Path) -> None:
         body_html.unlink()
         cover_html.unlink()
     paint_paper(tmp / "body.pdf")
+    lighten(tmp / "cover.pdf")
     writer = PdfWriter()
     for part in ("cover.pdf", "body.pdf"):
         writer.append(str(tmp / part))
