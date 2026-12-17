@@ -12,7 +12,7 @@ export const FR_APP: AppText = {
     day: "{d} {m}",
     dayYear: "{d} {m} {y}",
   },
-  start: "Commencer",
+  start: "Créer mon prompt",
   motion: { play: "Lancer les animations", pause: "Arrêter les animations" },
   copy: {
     copy: "Copier",

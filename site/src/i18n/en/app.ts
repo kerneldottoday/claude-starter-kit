@@ -47,7 +47,7 @@ const EN_UI = {
     day: "{d} {m}",
     dayYear: "{d} {m} {y}",
   },
-  start: "Start my setup",
+  start: "Create my prompt",
   motion: { play: "Play animations", pause: "Pause animations" },
   copy: {
     copy: "Copy",

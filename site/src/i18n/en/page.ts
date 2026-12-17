@@ -19,7 +19,7 @@ export const EN_PAGE = {
     how: "How it works",
     faq: "FAQ",
     handbook: "Handbook",
-    start: "Start my setup",
+    start: "Create my prompt",
     language: "Language",
   },
   hero: { ...HERO, how: "How it works", stepsLabel: "How it goes" },

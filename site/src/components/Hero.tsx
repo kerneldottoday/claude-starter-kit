@@ -55,8 +55,8 @@ function Intro({ t, start }: IntroProps) {
         <a className="btn-primary" href="#setup">
           {start} <span aria-hidden="true">↓</span>
         </a>
-        <a className="btn-secondary" href="#understand">
-          {t.how}
+        <a className={styles.how} href="#understand">
+          {t.how} <span aria-hidden="true">→</span>
         </a>
       </div>
       <p className={styles.proof}>{t.proof}</p>

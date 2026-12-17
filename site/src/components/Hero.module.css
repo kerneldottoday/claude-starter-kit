@@ -80,6 +80,32 @@
   gap: 12px;
 }
 
+/* The second way in, quieter than the first: a link, still 44 px tall for a finger. */
+.how {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: rgba(255, 255, 255, 0.78);
+  font: 400 15px/1 var(--sans);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.how:hover {
+  color: #fff;
+}
+
+.how span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.how:hover span {
+  transform: translateX(3px);
+}
+
 .proof {
   margin: 22px 0 0;
   color: rgba(255, 255, 255, 0.55);

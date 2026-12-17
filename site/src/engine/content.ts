@@ -13,11 +13,11 @@ export interface Card {
 export const HERO = {
   /** The two non-breaking spaces keep "in one prompt" on one line. */
   title: "Set up Claude for you, in\u00a0one\u00a0prompt",
-  subtitle: "No code to write. Pick what you want, paste one prompt, and go.",
+  subtitle: "No code, even if you've never opened a terminal. Pick what you want, paste one prompt, go.",
   /** The small line above the title: who this page is for. */
   eyebrow: "For your first day with Claude Code",
-  /** The line under the buttons: what the setup is made of. */
-  proof: "Every tool says who makes it, and is checked against its docs.",
+  /** The line under the buttons: the fear it lifts before the click. Both are true (see the legal page). */
+  proof: "No account. Nothing is sent.",
 } as const;
 
 /** The three steps, in the band under the hero. Same words as the three sections below. */
