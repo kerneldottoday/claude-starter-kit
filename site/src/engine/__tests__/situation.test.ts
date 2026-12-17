@@ -80,7 +80,7 @@ describe("the situation in a link", () => {
 
 describe("CHECKUP, for coming back after a long break", () => {
   it("is a magic word in CLAUDE.md and in START-HERE", () => {
-    expect(buildClaudeMd(profile("fresh"), CATALOG, ARCHETYPES)).toMatch(/"CHECKUP" →.*claude --version.*\/mcp/);
+    expect(buildClaudeMd(profile("fresh"), CATALOG, ARCHETYPES)).toMatch(/"CHECKUP" →.*claude update.*\/mcp/);
     for (const os of OSES) expect(buildStartHere(os)).toMatch(/CHECKUP/);
   });
 });

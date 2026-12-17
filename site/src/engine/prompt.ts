@@ -71,7 +71,7 @@ export function buildPrompt(profile: Profile, catalog: readonly CatalogItem[], a
     "STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I'll get, why it's useful to me, and the exact sentence I can type to start it:",
     ...missions,
     "",
-    'STEP 4 — Create memory/INDEX.md with a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.',
+    'STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.',
     "",
     'STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:',
     ...late,

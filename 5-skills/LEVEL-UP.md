@@ -4,7 +4,7 @@ This file is for Claude, when the person types /lvlup or LEVEL UP. "I" and "me" 
 
 ## How to choose
 
-1. **Read what is here:** "My tools" in CLAUDE.md, my notes in memory/, and the names in projects/ and .claude/skills/. My notes stay on this computer: never search the web with them.
+1. **Read what is here:** "My tools" in CLAUDE.md, my notes in memory/ (not startite-list.md: that is this list), and the names in projects/ and .claude/skills/. My notes stay on this computer: never search the web with them.
 2. **Compare my Startite skills** with today's versions: grill-me 1.0, show-me 1.0, teach 1.0, lvlup 1.0. The version is at the top of each .claude/skills/<skill>/SKILL.md; none written means 1.0. For each older one, put its new version and what changed on the UPDATE line of the check, whatever else you find. Skills I don't have are not updates.
 3. **Find my level** from what you read, without asking me. **1 · Starting**: fewer than 3 projects (home-base doesn't count). **2 · Regular**: 3 projects or more. **3 · On your own**: 3 projects or more, and either 3 "yes" under "Level ups" in memory/home-base.md, or a skill I made myself in .claude/skills/ (grill-me, show-me, teach and lvlup come from Startite). It says where I am, it is not a grade.
 4. **Find a real need:** a task that comes back in my notes, or a place where I got stuck. If nothing stands out, NEXT is "nothing for now", at any level: that is a good answer. Show me the check of step 7, skip step 8 (at level 3, give me "The way out" instead if I haven't seen it yet), and go on to step 9.
