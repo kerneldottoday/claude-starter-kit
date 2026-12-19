@@ -2,7 +2,7 @@ import { CATALOG } from "../catalog";
 import { ARCHETYPES } from "../archetypes";
 import { applyArchetype } from "../selection";
 import { installSteps, returnCommand } from "../install";
-import { buildClaudeMd } from "../claudeMd";
+import { buildClaudeMd, SETUP_NOTE } from "../claudeMd";
 import { buildPrompt } from "../prompt";
 import { buildStartHere } from "../startHere";
 import type { ArchetypeId, Os, Profile } from "../types";
@@ -128,7 +128,7 @@ describe("buildPrompt", () => {
       const p = profileFor(archetype, os);
       const prompt = buildPrompt(p, CATALOG, ARCHETYPES);
       expect(buildPrompt(p, CATALOG, ARCHETYPES)).toBe(prompt);
-      expect(prompt).toContain(buildClaudeMd(p, CATALOG, ARCHETYPES));
+      expect(prompt).toContain(buildClaudeMd(p, CATALOG, ARCHETYPES, true));
       for (const m of ARCHETYPES.find((a) => a.id === archetype)?.missions ?? []) expect(prompt).toContain(m);
       expect(prompt).toMatch(/first "save"/);
       expect(prompt).toContain(buildStartHere(os));
@@ -169,7 +169,7 @@ describe("buildPrompt", () => {
     const prompt = buildPrompt(profileFor("writer"), CATALOG, ARCHETYPES);
     expect(prompt).toMatch(/I press Shift\+Tab until it does/);
     expect(prompt).not.toMatch(/press Shift\+Tab once/);
-    expect(prompt).toMatch(/Don't ask me a second time in the chat/);
+    expect(prompt).toMatch(/That box is the question: don't ask me the same thing in the chat as well/);
     expect(prompt).not.toMatch(/Ask before creating files/);
   });
 
@@ -270,7 +270,17 @@ describe("buildPrompt", () => {
 
   it("ends the tools step by cleaning CLAUDE.md of anything left for later", () => {
     const prompt = buildPrompt(profileFor("organizer"), CATALOG, ARCHETYPES);
-    expect(prompt).toMatch(/remove from CLAUDE\.md the line of any tool that is not set up/);
+    expect(prompt).toMatch(/remove from CLAUDE\.md the line of any tool that is not set up and the "Setup not finished" line/);
+  });
+
+  it("never lets an interrupted setup pass for a finished one", () => {
+    for (const a of ARCHETYPES) {
+      const prompt = buildPrompt(profileFor(a.id, "windows"), CATALOG, ARCHETYPES);
+      expect(prompt, a.id).toContain(`## My tools\n${SETUP_NOTE}\n`);
+      expect(prompt, a.id).toContain('each tool of STEP 5 as "to do"');
+      const update = buildPrompt(profileFor(a.id, "windows", { situation: "update" }), CATALOG, ARCHETYPES);
+      expect(update, a.id).not.toContain(SETUP_NOTE);
+    }
   });
 
   it("translates the START-HERE note when the person does not read English", () => {

@@ -34,10 +34,22 @@ function safety(profile: Profile): string {
     : "- I use auto mode (⏵⏵ auto mode on): a safety checker reviews your actions. Still ask me before anything that sends a message, costs money or deletes something. Never suggest bypass mode.";
 }
 
-/** The CLAUDE.md written in the person's home base. Deterministic. */
 const COMPUTER: Readonly<Record<Profile["os"], string>> = { mac: "Mac", windows: "Windows PC", linux: "Linux computer" };
 
-export function buildClaudeMd(profile: Profile, catalog: readonly CatalogItem[], archetypes: readonly Archetype[]): string {
+/**
+ * First line of "My tools" during the first-day setup only. CLAUDE.md is written at STEP 1, the tools
+ * come at STEP 5: if the session stops in between, RESUME must not take them for connected.
+ */
+export const SETUP_NOTE =
+  '- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".';
+
+/** The CLAUDE.md written in the person's home base. Deterministic. */
+export function buildClaudeMd(
+  profile: Profile,
+  catalog: readonly CatalogItem[],
+  archetypes: readonly Archetype[],
+  settingUp = false,
+): string {
   const picks = normalizePicks(catalog, profile.picks, profile.os);
   const tools = catalog.filter((i) => picks.includes(i.id)).map((i) => `- ${i.forClaude}`);
   return [
@@ -66,6 +78,7 @@ export function buildClaudeMd(profile: Profile, catalog: readonly CatalogItem[],
     levelUpRule(profile.os),
     "",
     "## My tools",
+    ...(settingUp ? [SETUP_NOTE] : []),
     ...tools,
     "",
     "## Keep me safe and efficient",

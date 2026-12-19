@@ -8,7 +8,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -43,6 +43,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -98,7 +99,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A dashboard that updates from my files
   3. My first PDF report
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -124,7 +125,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: one line in Claude Code's own settings.
    - No account and no login. It is free for limited personal use: if it answers that the limit is reached, tell me and carry on without it.
    - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http wolfram https://agenttools.wolfram.com/mcp
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -137,7 +138,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -172,6 +173,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -227,7 +229,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A dashboard that updates from my files
   3. My first PDF report
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -253,7 +255,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: one line in Claude Code's own settings.
    - No account and no login. It is free for limited personal use: if it answers that the limit is reached, tell me and carry on without it.
    - Run this command yourself (Claude Code will ask me to allow it): claude mcp add --transport http wolfram https://agenttools.wolfram.com/mcp
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -266,7 +268,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -301,6 +303,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -355,7 +358,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A browser task Claude does for me, with my permission
   3. My personal organization system (a small app made just for me)
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -383,7 +386,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -396,7 +399,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -431,6 +434,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -485,7 +489,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A browser task Claude does for me, with my permission
   3. My personal organization system (a small app made just for me)
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -513,7 +517,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -526,7 +530,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -561,6 +565,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -616,7 +621,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A small app that solves one of my daily problems
   3. My first PDF: a one-page presentation of my project
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -650,7 +655,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Questions first (grill-me): Before building, Claude asks up to 10 short questions, each with the answer it suggests.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "grill-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /grill-me. If Claude Code does not know /grill-me yet, I type /reload-skills.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/grill-me/SKILL.md
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -663,7 +668,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -698,6 +703,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -753,7 +759,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A small app that solves one of my daily problems
   3. My first PDF: a one-page presentation of my project
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -785,7 +791,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Questions first (grill-me): Before building, Claude asks up to 10 short questions, each with the answer it suggests.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "grill-me" by Melvyn Malherbe (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /grill-me. If Claude Code does not know /grill-me yet, I type /reload-skills.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/grill-me/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/grill-me/SKILL.md
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -798,7 +804,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -833,6 +839,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -886,7 +893,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A one-page website that looks like me
   3. A set of matching visuals for my posts
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -910,7 +917,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -923,7 +930,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -958,6 +965,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -1011,7 +1019,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A one-page website that looks like me
   3. A set of matching visuals for my posts
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -1035,7 +1043,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -1048,7 +1056,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -1083,6 +1091,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -1138,7 +1147,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A page that presents my offer, with words that make people act
   3. A month of posts, written and ready to publish
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -1169,7 +1178,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -1182,7 +1191,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -1217,6 +1226,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -1272,7 +1282,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A page that presents my offer, with words that make people act
   3. A month of posts, written and ready to publish
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -1303,7 +1313,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -1316,7 +1326,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -1351,6 +1361,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -1405,7 +1416,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. My personal organization system (a small app made just for me)
   3. My first PDF: a tidy summary of my week
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -1430,7 +1441,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - If a server named notion is already listed in /mcp, skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install notion --marketplace anthropics/claude-plugins-official
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -1443,7 +1454,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -1478,6 +1489,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -1532,7 +1544,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. My personal organization system (a small app made just for me)
   3. My first PDF: a tidy summary of my week
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -1557,7 +1569,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - If a server named notion is already listed in /mcp, skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install notion --marketplace anthropics/claude-plugins-official
    - Ask me to do this in Claude, then wait until I say "done": Type /mcp, choose notion and log in to Notion when the browser opens.
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -1570,7 +1582,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -1605,6 +1617,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -1662,7 +1675,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A quiz that tests me on one chapter (a small app made just for me)
   3. My first PDF: a clean report, with its sources
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -1699,7 +1712,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Learn anything (teach): Claude teaches you a subject in short lessons, makes you practise, and remembers where you stopped.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "teach" by Matt Pocock (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /teach. If Claude Code does not know /teach yet, I type /reload-skills.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/teach/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/teach/SKILL.md
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -1712,7 +1725,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -1747,6 +1760,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -1804,7 +1818,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A quiz that tests me on one chapter (a small app made just for me)
   3. My first PDF: a clean report, with its sources
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -1841,7 +1855,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Learn anything (teach): Claude teaches you a subject in short lessons, makes you practise, and remembers where you stopped.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. It is a Startite skill, adapted from "teach" by Matt Pocock (MIT licence). Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived, then tell me I can type /teach. If Claude Code does not know /teach yet, I type /reload-skills.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/teach/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/teach/SKILL.md
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -1854,7 +1868,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir -p ~/Claude && cd ~/Claude && claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -1889,6 +1903,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -1943,7 +1958,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A writing helper that keeps my style and my drafts organized
   3. My first website to show my writing
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -1970,7 +1985,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd ~/Claude && claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;
@@ -1983,7 +1998,7 @@ Follow these steps exactly, don't improvise. If a step fails, explain it simply 
 FIRST — Check where we are. If the current folder is not named Claude, stop: tell me to type exit, then paste mkdir $HOME\\Claude -Force; cd $HOME\\Claude -ErrorAction Stop; claude and paste this prompt again. Create nothing before that.
 If I pasted something before this message (a profile from ChatGPT, for example), don't save it anywhere, not even in your automatic memory: keep it for STEP 2.
 
-STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don't ask me a second time in the chat.
+STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn't say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don't ask me the same thing in the chat as well.
 
 STEP 1 — Create this structure. Everything you create goes in this folder; the only exceptions are the tools of STEP 5, and you tell me each time:
   CLAUDE.md, START-HERE.txt, memory/me.md, memory/INDEX.md, memory/my-roadmap.md, projects/, inbox/, _trash/, .claude/settings.json
@@ -2018,6 +2033,7 @@ Write CLAUDE.md with exactly this content:
 - "LEVEL UP" → suggest one addition that fits what I really do: run curl.exe -fsSL -o memory/startite-list.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/LEVEL-UP.md, read the first 70 lines of that file and follow its "How to choose" part with my other notes in memory/. One suggestion at most, and nothing is installed before my yes.
 
 ## My tools
+- Setup not finished: while this line is here, a tool below is ready only if memory/home-base.md says "done".
 - Home base: CLAUDE.md, memory/, projects/, inbox/ and _trash/ in this folder. "save" and "RESUME" work as written above.
 - memory/me.md holds my profile. Keep it up to date when you learn something important about me.
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
@@ -2072,7 +2088,7 @@ STEP 3 — Write memory/my-roadmap.md with my 3 first missions. For each: what I
   2. A writing helper that keeps my style and my drafts organized
   3. My first website to show my writing
 
-STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
+STEP 4 — In memory/INDEX.md, add a first project called "home-base" (keyword: RESUME HOME-BASE). Explain "save" and "RESUME" in 3 short sentences, then do my first "save" together. In memory/home-base.md, list what is already set up as "done" and each tool of STEP 5 as "to do". Tell me that from now on nothing is lost: if anything goes wrong, I close Claude, open it again in this folder and type RESUME HOME-BASE.
 
 STEP 5 — Set up my tools, one at a time, in this order. After each one, tell me in one line what it lets me do, and note it in memory/home-base.md as "done" or "to do later". If I say "later", or a tool fails twice, note it and move on:
 - Status bar: One line at the bottom that shows how much room and allowance you have left.
@@ -2099,7 +2115,7 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Tell me that it comes as one pack of 12 skills made by Anthropic, and that I asked for the ones listed here. Before installing, look at the skills you already have: if the ones I asked for are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install example-skills --marketplace anthropics/skills
-When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up, and tell me which ones are left for later.
+When STEP 5 is over, remove from CLAUDE.md the line of any tool that is not set up and the "Setup not finished" line, and tell me which ones are left for later.
 
 Finish by showing me the folder tree you created, the line I paste to come back another day (cd $HOME\\Claude -ErrorAction Stop; claude, then RESUME HOME-BASE; it is also in START-HERE.txt), and which mission you recommend I start with, and why."
 `;

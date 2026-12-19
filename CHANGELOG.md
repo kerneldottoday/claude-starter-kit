@@ -43,6 +43,7 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 - Licenses: CC BY 4.0 for the handbook and prompts, MIT for the build scripts. Photos keep the Unsplash License.
 
 ### Fixed
+- **Site, a setup cut short**: the house rules list your tools before they are set up. If the session stops halfway, `RESUME` now knows which ones are ready. The sentence about permission boxes is clearer too.
 - **Site**: "We only add tools that are official" was no longer true since the community shelf. The page now says what is: useful to beginners, free to start, made by someone we can name.
 - **Roadmap**: it still ruled out a Linux edition, and planned a website that has been online since December.
 - **Handbook, Part 5**: the status bar example and its table now show `ctx 120k 30%` and `save 60%`, like the bar the kit's line builds today. The three PDFs are rebuilt.

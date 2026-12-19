@@ -100,7 +100,7 @@ export function toolBlocks(items: readonly CatalogItem[], profile: Profile): rea
 export function modeLines(profile: Profile): readonly string[] {
   return profile.caution === "careful"
     ? [
-        'STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn\'t say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. Don\'t ask me a second time in the chat.',
+        'STEP 0 — Before anything else, ask me to look at the line under the prompt. If it doesn\'t say "⏸ manual mode on", I press Shift+Tab until it does (usually once). From now on, each time you act, Claude Code shows me a box asking for permission: tell me that Enter means Yes, and that the arrow keys let me choose No. Warn me that the setup shows several of these boxes, and that it is normal. That box is the question: don\'t ask me the same thing in the chat as well.',
         "",
       ]
     : [
