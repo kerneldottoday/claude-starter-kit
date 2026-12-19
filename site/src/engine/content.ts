@@ -18,6 +18,9 @@ export const HERO = {
   eyebrow: "For your first day with Claude Code",
   /** The line under the buttons: the fear it lifts before the click. Both are true (see the legal page). */
   proof: "No account. Nothing is sent.",
+  /** For people who already chat in the Claude app and wonder why they would install anything else. Opens the FAQ answer. */
+  haveApp: "Already use the Claude app?",
+  haveAppLink: "See what the terminal adds",
 } as const;
 
 /** The three steps, in the band under the hero. Same words as the three sections below. */
@@ -117,6 +120,12 @@ export const HONEST: readonly string[] = [
   "Startite never asks for an API key or a credit card.",
 ];
 
+/** The question the hero links to. */
+export const HAVE_APP = "have-app";
+
+/** The address of one question on the page: following it opens the answer (see scroll.ts). */
+export const faqAnchor = (id: string): string => `faq-${id}`;
+
 export const FAQ: readonly Card[] = [
   {
     id: "terminal",
@@ -127,8 +136,14 @@ export const FAQ: readonly Card[] = [
   {
     id: "no-terminal",
     title: "Can I do this without a terminal?",
-    body: "Yes. Anthropic also makes a desktop app for Claude Code, with windows and buttons. Startite's steps are written for the terminal version, the one this page installs.",
+    body: "Yes. Anthropic also makes a desktop app for Claude Code, with windows and buttons. It's the same Claude Code: the app is nicer for looking at things and reviewing changes, the terminal goes further for automation. Startite's steps are written for the terminal version, the one this page installs.",
     link: { label: "Get the desktop app from Anthropic", href: OFFICIAL.desktopApp },
+  },
+  {
+    id: HAVE_APP,
+    title: "I already have the Claude app. Why the terminal?",
+    body: "If you use the app to chat, the real change is Claude Code: it works directly in your files, and with Startite it picks up your projects where you left them. The app has Claude Code too, in its Code tab: same engine, with windows and buttons. The terminal adds scripts that run Claude for you, and works almost anywhere, even on a server. Startite's steps are written for it. You can keep both.",
+    link: { label: "Compare the two in Anthropic's docs", href: OFFICIAL.desktopCompare },
   },
   {
     id: "safety",

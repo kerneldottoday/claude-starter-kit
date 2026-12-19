@@ -16,6 +16,19 @@ export function scrollToElement(el: HTMLElement): void {
   else el.scrollIntoView({ block: "start" });
 }
 
+/** A link to one question of the FAQ opens its answer: landing on a closed question would look broken. */
+export function openAnswer(hash: string): void {
+  if (hash.length < 2 || hash.includes("?")) return;
+  const target = document.getElementById(hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+
+/** Runs before the scroll, whatever the device and the motion settings, keyboard included. */
+export function openAnswerOnClick(event: MouseEvent): void {
+  const link = (event.target as Element | null)?.closest?.("a[href^='#']");
+  openAnswer(link?.getAttribute("href") ?? "");
+}
+
 /**
  * A mouse click on a link to a section of this page (#setup, #understand): the soft scroll takes it there.
  * Keyboard activation (detail 0, the skip link) and hash routes with no element (#my?os=...) stay native.

@@ -20,5 +20,6 @@ export const OFFICIAL = {
   dataUsage: "https://code.claude.com/docs/en/data-usage",
   pricing: "https://claude.com/pricing",
   desktopApp: "https://claude.com/download",
+  desktopCompare: "https://code.claude.com/docs/en/desktop#feature-comparison",
   marketplace: "https://claude.com/marketplace",
 } as const;

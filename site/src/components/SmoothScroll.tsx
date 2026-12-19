@@ -3,7 +3,7 @@
 import Lenis from "lenis";
 import { useEffect } from "react";
 import { onMotion, wantsStill } from "./motion";
-import { setSoftScroll, softAnchorClick } from "./scroll";
+import { openAnswer, openAnswerOnClick, setSoftScroll, softAnchorClick } from "./scroll";
 
 /** How fast the page catches up with the wheel: 0.1 settles in about a third of a second, soft without dragging. */
 const LERP = 0.1;
@@ -36,6 +36,8 @@ export function SmoothScroll() {
     const stopMotion = onMotion(sync);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     reduce.addEventListener("change", sync);
+    openAnswer(window.location.hash);
+    document.addEventListener("click", openAnswerOnClick);
     document.addEventListener("click", softAnchorClick);
     const onKey = (event: KeyboardEvent) => {
       if (!lenis || !SCROLL_KEYS.has(event.key) || lenis.isScrolling !== "smooth") return;
@@ -46,6 +48,7 @@ export function SmoothScroll() {
     return () => {
       stopMotion();
       reduce.removeEventListener("change", sync);
+      document.removeEventListener("click", openAnswerOnClick);
       document.removeEventListener("click", softAnchorClick);
       window.removeEventListener("keydown", onKey, true);
       lenis?.destroy();

@@ -1,5 +1,5 @@
 import { CATALOG } from "@/engine/catalog";
-import type { Card } from "@/engine/content";
+import { faqAnchor, HAVE_APP, type Card } from "@/engine/content";
 import { checkSpan } from "@/engine/freshness";
 import { fill } from "@/engine/text";
 import type { Language } from "@/engine/types";
@@ -60,6 +60,12 @@ function Intro({ t, start }: IntroProps) {
         </a>
       </div>
       <p className={styles.proof}>{t.proof}</p>
+      <p className={styles.haveApp}>
+        {t.haveApp}{" "}
+        <a className="go-link" href={`#${faqAnchor(HAVE_APP)}`}>
+          {t.haveAppLink} <span aria-hidden="true">→</span>
+        </a>
+      </p>
     </div>
   );
 }

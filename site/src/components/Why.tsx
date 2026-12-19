@@ -1,3 +1,4 @@
+import { faqAnchor } from "@/engine/content";
 import type { PageText } from "@/i18n/en/page";
 import { REPO_URL } from "@/site";
 import { SectionHead } from "./SectionHead";
@@ -20,7 +21,7 @@ export function Why({ t }: { readonly t: PageText["why"] }) {
           <div>
             <h3 className={styles.leftTitle}>{t.questions}</h3>
             {t.faq.map((f) => (
-              <details key={f.id} className={styles.faq}>
+              <details key={f.id} id={faqAnchor(f.id)} className={styles.faq}>
                 <summary>{f.title}</summary>
                 <p>{f.body}</p>
                 {f.link ? (

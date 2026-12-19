@@ -112,6 +112,27 @@
   font-size: 14px;
 }
 
+/* For people who already have the Claude app: smaller than the two ways in above, never a third button. */
+.haveApp {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 14px;
+}
+
+.haveApp a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (pointer: coarse) {
+  .haveApp a {
+    min-height: 44px;
+  }
+}
+
 /* Three steps in a band of hairlines, like a spec sheet. */
 .steps {
   display: grid;

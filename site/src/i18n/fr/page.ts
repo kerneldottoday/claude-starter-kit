@@ -28,6 +28,8 @@ export const FR_PAGE: PageText = {
     subtitle: "Aucun code, même si tu n'as jamais ouvert un terminal. Choisis, colle un prompt, c'est parti.",
     eyebrow: "Pour ton premier jour avec Claude Code",
     proof: "Sans compte. Rien n'est envoyé.",
+    haveApp: "Tu utilises déjà l'app Claude ?",
+    haveAppLink: "Vois ce que le terminal ajoute",
     how: "Comment ça marche",
     stepsLabel: "Le déroulé",
   },
@@ -129,8 +131,13 @@ export const FR_PAGE: PageText = {
         ],
         "no-terminal": [
           "Est-ce que je peux faire sans terminal ?",
-          "Oui. Anthropic propose aussi une application de bureau pour Claude Code, avec des fenêtres et des boutons. Les étapes de Startite sont écrites pour la version terminal, celle que cette page installe.",
+          "Oui. Anthropic propose aussi une application de bureau pour Claude Code, avec des fenêtres et des boutons. C'est le même Claude Code : l'application est plus agréable pour voir et relire, le terminal va plus loin pour automatiser. Les étapes de Startite sont écrites pour la version terminal, celle que cette page installe.",
           "Télécharger l'application de bureau d'Anthropic",
+        ],
+        "have-app": [
+          "J'ai déjà l'app Claude. Pourquoi le terminal ?",
+          "Si tu t'en sers pour discuter, la vraie différence, c'est Claude Code : il travaille directement dans tes fichiers, et avec Startite il reprend tes projets là où tu les as laissés. L'app a aussi Claude Code, dans son onglet Code : même moteur, avec des fenêtres et des boutons. Le terminal ajoute des scripts qui lancent Claude pour toi, et marche presque partout, même sur un serveur. Les étapes de Startite sont écrites pour lui. Tu peux garder les deux.",
+          "Comparer les deux dans la doc d'Anthropic",
         ],
         safety: [
           "Est-ce prudent de laisser une IA toucher à mon ordinateur ?",

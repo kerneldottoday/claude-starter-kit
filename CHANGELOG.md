@@ -5,6 +5,7 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 ## [Unreleased]
 
 ### Added
+- **Site, "Already use the Claude app?"**: one line at the top of the page, and a new question in the FAQ, say what the terminal adds and what the app does as well. In four languages.
 - **The Startite Handbook**: the book is now one PDF for Mac, Windows and Linux, and it starts where the site ends. New pages: what Claude just built, your house rules, coming back tomorrow, how to ask, a first week day by day, `/lvlup`. Installing left the book, because the site does it with you. The site opens the PDF directly, offers it right under the prompt to paste, and keeps the link in the menu on phones.
 - **Site, small surprises**: the words `save`, `RESUME` and `/clear` answer when you type them on the page. The crystal falls asleep, stays up late and has opinions. Say you have used a terminal before, and a few seconds of pink characters fall over the page. There is an old code to find, too. Nothing is stored or sent, and nothing moves when animations are paused.
 - **Site, four languages**: a flag in the header opens the site in English, French, Spanish or German (startite.com, /fr, /es, /de), with the legal page and the lost page too. Your choices come along when you change, and Claude talks to you in the language of the page unless you picked another one. The prompt itself stays in English: it is the one that is tested, and a line says so.
