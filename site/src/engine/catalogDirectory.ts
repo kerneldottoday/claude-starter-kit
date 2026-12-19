@@ -7,6 +7,8 @@ import type { CatalogItem } from "./types";
  * and whether it asks for a sign-in. The two with no sign-in were added and listed with
  * `claude mcp add` + `claude mcp list` (both "Connected", Claude Code 2.1.346).
  * Left out on purpose: Figma (its free plan allows 20 tool calls a month).
+ * Taken out on 19/12/2026: WordPress.com (Claude builds the site itself, and it weighed 5.4k), HubSpot (a customer
+ * list starts as a file), Quizlet (/teach and a quiz made by Claude do the same).
  * Firecrawl: docs.firecrawl.dev/mcp-server/keyless gives a server with "no account or key", limited per day
  * to Search, Scrape and Parse. Added and listed the same way ("Connected", Claude Code 2.1.346).
  */
@@ -36,38 +38,6 @@ export const DIRECTORY_ITEMS: readonly CatalogItem[] = [
     forClaude: "Todoist is connected. Ask me before deleting a task or a project.",
   },
   {
-    id: "hubspot",
-    name: "HubSpot",
-    blurb: "Your customer list: find and update contacts, deals and campaigns",
-    category: "organize",
-    kind: "connector",
-    os: ALL,
-    needsAccount: "HubSpot (free CRM)",
-    origin: "maker",
-    by: "HubSpot",
-    source: "https://knowledge.hubspot.com/integrations/set-up-and-use-the-hubspot-connector-for-claude",
-    verifiedAt: CHECKED,
-    connector: "HubSpot",
-    setup: [],
-    forClaude: "HubSpot is connected. Show me every change to a contact or a deal before you make it.",
-  },
-  {
-    id: "wordpress",
-    name: "WordPress.com",
-    blurb: "Build and run a WordPress.com site by talking to Claude, free sites included",
-    category: "website",
-    kind: "connector",
-    os: ALL,
-    needsAccount: "WordPress.com (free site)",
-    origin: "maker",
-    by: "Automattic",
-    source: "https://wordpress.com/support/mcp/",
-    verifiedAt: CHECKED,
-    connector: "WordPress",
-    setup: [],
-    forClaude: "WordPress.com is connected. Show me a page or a post before you publish it, and never delete anything without asking.",
-  },
-  {
     id: "claude-academy",
     name: "Claude Academy",
     blurb: "Anthropic's free lessons about Claude, found and read right in your conversation",
@@ -82,22 +52,6 @@ export const DIRECTORY_ITEMS: readonly CatalogItem[] = [
     forClaude: "Claude Academy is connected: when I ask how to do something with Claude, look there first and give me the lesson's link.",
     outside: SETTINGS_LINE,
     note: "No account and no login: it only reads Anthropic's public lessons.",
-  },
-  {
-    id: "quizlet",
-    name: "Quizlet",
-    blurb: "Turn your notes into flashcards and study them right in the conversation",
-    category: "learn",
-    kind: "connector",
-    os: ALL,
-    needsAccount: "Quizlet (free account)",
-    origin: "maker",
-    by: "Quizlet",
-    source: "https://help.quizlet.com/hc/en-us/articles/49258738112525-Create-flashcard-sets-directly-in-Claude",
-    verifiedAt: CHECKED,
-    connector: "Quizlet",
-    setup: [],
-    forClaude: "Quizlet is connected: offer flashcards when I am learning something.",
   },
   {
     id: "wolfram",

@@ -51,6 +51,12 @@ describe("encodeShare / decodeShare", () => {
     expect(decodeShare("", CATALOG, ARCHETYPES, fallback)).toBeNull();
   });
 
+  it("still opens an old link whose tools left the catalog", () => {
+    const got = decodeShare(`${SHARE_PREFIX}os=mac&tools=wordpress.hubspot.quizlet.todoist`, CATALOG, ARCHETYPES, fallback);
+    expect(got?.picks).toContain("todoist");
+    for (const gone of ["wordpress", "hubspot", "quizlet"]) expect(got?.picks).not.toContain(gone);
+  });
+
   it("falls back field by field on anything unknown, and always keeps the essentials", () => {
     const got = decodeShare(`${SHARE_PREFIX}os=amiga&lang=xx&mode=yolo&profile=wizard&tools=gmail.ghost.<script>`, CATALOG, ARCHETYPES, fallback);
     expect(got).toEqual({ ...fallback, picks: [...initialPicks(CATALOG), "gmail"] });

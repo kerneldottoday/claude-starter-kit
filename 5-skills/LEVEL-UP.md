@@ -40,10 +40,7 @@ NEXT         Sound like yourself (Humanizer)
 - **Zapier**: Connect thousands of apps and let Claude trigger simple automations. (Zapier · account: Zapier (free plan: each action uses 2 tasks of the monthly quota) · 1k tokens)
 - **Claude in Chrome**: Let Claude click and fill forms in your browser, with your permission. (Anthropic · no account · 2k tokens)
 - **Todoist**: Add, find and tick off your tasks, and plan your day around them. (Doist · account: Todoist (free Beginner plan) · 600 tokens)
-- **HubSpot**: Your customer list: find and update contacts, deals and campaigns. (HubSpot · account: HubSpot (free CRM) · 1.1k tokens)
-- **WordPress.com**: Build and run a WordPress.com site by talking to Claude, free sites included. (Automattic · account: WordPress.com (free site) · 5.4k tokens)
 - **Claude Academy**: Anthropic's free lessons about Claude, found and read right in your conversation. (Anthropic · no account · 500 tokens)
-- **Quizlet**: Turn your notes into flashcards and study them right in the conversation. (Quizlet · account: Quizlet (free account) · 100 tokens)
 - **Wolfram**: Exact maths, unit conversions and real-world figures, computed instead of guessed. (Wolfram Research · no account · 100 tokens)
 - **Firecrawl**: Search the web and read any page as clean text, free within a daily limit, with no account. (Firecrawl · no account · 6.3k tokens)
 - **Unsplash**: Find free photos for your website, your posts and your slides. (Unsplash · account: Unsplash (free account) · 600 tokens)
@@ -171,20 +168,6 @@ NEXT         Sound like yourself (Humanizer)
   - Then ask me to type /mcp: it should be listed.
 - Line for "My tools": Todoist is connected. Ask me before deleting a task or a project.
 
-### HubSpot
-
-- Steps:
-  - Ask me to do this in my web browser, then wait for "done": Go to claude.ai/customize/connectors, add HubSpot, and log in.
-  - Then ask me to type /mcp: it should be listed.
-- Line for "My tools": HubSpot is connected. Show me every change to a contact or a deal before you make it.
-
-### WordPress.com
-
-- Steps:
-  - Ask me to do this in my web browser, then wait for "done": Go to claude.ai/customize/connectors, add WordPress, and log in.
-  - Then ask me to type /mcp: it should be listed.
-- Line for "My tools": WordPress.com is connected. Show me a page or a post before you publish it, and never delete anything without asking.
-
 ### Claude Academy
 
 - Changes outside my Claude folder: one line in Claude Code's own settings
@@ -192,13 +175,6 @@ NEXT         Sound like yourself (Humanizer)
 - Steps:
   - Run: `claude mcp add --transport http claude-academy https://academy.claude.com/mcp`
 - Line for "My tools": Claude Academy is connected: when I ask how to do something with Claude, look there first and give me the lesson's link.
-
-### Quizlet
-
-- Steps:
-  - Ask me to do this in my web browser, then wait for "done": Go to claude.ai/customize/connectors, add Quizlet, and log in.
-  - Then ask me to type /mcp: it should be listed.
-- Line for "My tools": Quizlet is connected: offer flashcards when I am learning something.
 
 ### Wolfram
 

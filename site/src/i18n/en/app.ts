@@ -110,6 +110,7 @@ const EN_UI = {
     weight: "Your setup adds about {tokens} tokens to each session.",
     weightAsk: "What does that mean?",
     suggest: "Goes well with what you chose: {name}, a community tool by {by}. It is yours to choose.",
+    suggestMaker: "Goes well with what you chose: {name}, by {by}. It is yours to choose.",
     add: "Add {name}",
     whyFew: WHY_FEW,
     community: "Made by independent authors, not by Anthropic. We read each one and date the check. Never ticked for you.",

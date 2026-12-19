@@ -41,7 +41,7 @@ describe("toggleArchetype", () => {
     const one = light(light(EMPTY, "marketer", "creator"), "creator");
     expect(one.archetypes).toEqual(["marketer"]);
     expect(one.picks).not.toContain("posters");
-    for (const shared of ["web-design", "canva"]) expect(one.picks).toContain(shared);
+    expect(one.picks).toContain("web-design");
     expect(one.picks).toEqual(light(EMPTY, "marketer").picks);
   });
 
@@ -50,7 +50,7 @@ describe("toggleArchetype", () => {
     const back = light(light(byHand, "creator"), "creator");
     expect(back.archetypes).toEqual([]);
     expect(back.picks).toContain("posters");
-    expect(back.picks).not.toContain("canva");
+    expect(back.picks).not.toContain("web-design");
   });
 
   it("forgets a box unticked by hand", () => {

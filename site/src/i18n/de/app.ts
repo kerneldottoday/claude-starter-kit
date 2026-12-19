@@ -89,6 +89,7 @@ export const DE_APP: AppText = {
     weight: "Deine Einrichtung fügt jeder Sitzung etwa {tokens} Tokens hinzu.",
     weightAsk: "Was heißt das?",
     suggest: "Passt gut zu deiner Auswahl: {name}, ein Community-Tool von {by}. Du entscheidest.",
+    suggestMaker: "Passt gut zu deiner Auswahl: {name}, von {by}. Du entscheidest.",
     add: "{name} hinzufügen",
     whyFew: {
       title: "Warum klein anfangen?",

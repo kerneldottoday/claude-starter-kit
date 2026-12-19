@@ -4,6 +4,9 @@ All notable changes to the Claude Starter Kit. Dates are YYYY-MM-DD.
 
 ## [Unreleased]
 
+### Changed
+- **Site, a shorter list**: WordPress.com, HubSpot and Quizlet leave the catalog, which now holds 38 tools (38 at most). Claude builds your site itself, a customer list starts as a simple file, and `/teach` covers the studying. Links made with them still open. Canva and Zapier stay, but no profile ticks them for you any more: they need an account you may not have. The Builder is now offered Playwright, to test pages.
+
 ### Added
 - **Site, "Already use the Claude app?"**: one line at the top of the page, and a new question in the FAQ, say what the terminal adds and what the app does as well. In four languages.
 - **The Startite Handbook**: the book is now one PDF for Mac, Windows and Linux, and it starts where the site ends. New pages: what Claude just built, your house rules, coming back tomorrow, how to ask, a first week day by day, `/lvlup`. Installing left the book, because the site does it with you. The site opens the PDF directly, offers it right under the prompt to paste, and keeps the link in the menu on phones.

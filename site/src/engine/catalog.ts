@@ -7,7 +7,7 @@ export { DIRECTORY_URL } from "./catalogDirectory";
 export { PACKS } from "./catalogSkills";
 
 /**
- * The Startite catalog: 41 entries max, never an API key. Every entry says who makes it (origin).
+ * The Startite catalog: 38 entries max, never an API key. Every entry says who makes it (origin).
  * Community tools sit in their own category, are never ticked for the person and never part of a profile.
  * verifiedAt = date of the last manual check against the official docs (null = not verified yet).
  */

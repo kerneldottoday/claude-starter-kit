@@ -119,7 +119,7 @@ export function ToolPicker({ os, archetypes, picks, onArchetype, onToggle }: Too
         /> : null}
       {suggested.map((item) => (
         <p key={item.id} className={styles.suggest}>
-          {fill(t.suggest, { name: item.name, by: item.by ?? "" })}{" "}
+          {fill(item.origin === "community" ? t.suggest : t.suggestMaker, { name: item.name, by: item.by ?? "" })}{" "}
           <button type="button" className={styles.linkButton} onClick={() => toggle(item.id)}>
             {fill(t.add, { name: item.name })}
           </button>

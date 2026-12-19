@@ -92,7 +92,7 @@ export interface Archetype {
   readonly name: string;
   readonly tagline: string;
   readonly picks: readonly string[];
-  /** Community tools that fit the profile. Never ticked for the person: the page only offers them. */
+  /** Tools that fit the profile but are left to the person: community tools, or ones with more to install. Never ticked, only offered. */
   readonly suggests?: readonly string[];
   readonly missions: readonly [string, string, string];
 }

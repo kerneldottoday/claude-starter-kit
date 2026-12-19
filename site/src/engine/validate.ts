@@ -103,7 +103,9 @@ export function validateArchetypes(archetypes: readonly Archetype[], catalog: re
       if (item.origin === "community") throw new Error(`${a.id}: community pick ${pick} (a profile never ticks a community tool)`);
     }
     for (const id of a.suggests ?? []) {
-      if (byId.get(id)?.origin !== "community") throw new Error(`${a.id}: ${id} is not a community tool, tick it instead of suggesting it`);
+      const item = byId.get(id);
+      if (!item) throw new Error(`${a.id}: unknown suggestion ${id}`);
+      if (item.locked || a.picks.includes(id)) throw new Error(`${a.id}: ${id} is already included, don't suggest it too`);
     }
   }
 }

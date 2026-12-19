@@ -30,7 +30,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     name: "The Builder",
     tagline: "You want to make websites and small apps.",
     picks: ["github", "vercel", "web-research", "web-design", "grill-me"],
-    suggests: ["react-grab"],
+    suggests: ["playwright", "react-grab"],
     missions: [
       "My first website, online with a real link",
       "A small app that solves one of my daily problems",
@@ -52,7 +52,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "automator",
     name: "The Automator",
     tagline: "You want the boring, repetitive stuff done for you.",
-    picks: ["gmail", "zapier", "claude-in-chrome", "skill-maker"],
+    picks: ["gmail", "claude-in-chrome", "skill-maker"],
     missions: [
       "My first automation: a summary of my inbox, whenever I ask",
       "A browser task Claude does for me, with my permission",
@@ -63,7 +63,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "marketer",
     name: "The Marketer",
     tagline: "You have something to promote or sell, and you want people to notice.",
-    picks: ["documents", "web-research", "canva", "web-design", "marketing-anthropic"],
+    picks: ["documents", "web-research", "web-design", "marketing-anthropic"],
     suggests: ["marketing", "humanizer"],
     missions: [
       "My one-page marketing plan: who I talk to, and what I tell them",
@@ -75,7 +75,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     id: "creator",
     name: "The Creator",
     tagline: "You want posters, visuals and pages that look like you.",
-    picks: ["web-design", "canva", "posters"],
+    picks: ["web-design", "posters"],
     missions: [
       "My first poster, designed from one sentence",
       "A one-page website that looks like me",

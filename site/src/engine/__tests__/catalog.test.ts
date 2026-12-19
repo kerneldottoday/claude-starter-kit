@@ -11,8 +11,8 @@ describe("catalog data", () => {
     expect(() => validateCatalog(CATALOG, CATEGORIES)).not.toThrow();
   });
 
-  it("stays small: 41 entries max", () => {
-    expect(CATALOG.length).toBeLessThanOrEqual(41);
+  it("stays small: 38 entries max", () => {
+    expect(CATALOG.length).toBeLessThanOrEqual(38);
   });
 
   it("never needs an API key", () => {
@@ -97,13 +97,12 @@ describe("catalog data", () => {
     for (const id of ["gmail", "google-calendar", "google-drive"]) expect(makerOf(id), id).toBe("Google");
     expect(makerOf("microsoft-365")).toBe("anthropic");
     expect(makerOf("todoist")).toBe("Doist");
-    expect(makerOf("wordpress")).toBe("Automattic");
     expect(makerOf("wolfram")).toBe("Wolfram Research");
     expect(makerOf("claude-academy")).toBe("anthropic");
   });
 
   it("takes from Claude's directory only tools with a free way in, and says which", () => {
-    const added = ["todoist", "hubspot", "wordpress", "claude-academy", "quizlet", "wolfram", "unsplash", "marketing-anthropic"];
+    const added = ["todoist", "claude-academy", "wolfram", "unsplash", "marketing-anthropic"];
     for (const id of added) {
       const item = CATALOG.find((i) => i.id === id);
       expect(item, id).toBeDefined();
@@ -111,7 +110,7 @@ describe("catalog data", () => {
       expect(item?.needsAccount === null || /free/.test(item?.needsAccount ?? ""), id).toBe(true);
       expect(item?.origin, id).not.toBe("community");
     }
-    expect(CATALOG.some((i) => i.id === "figma")).toBe(false);
+    for (const id of ["figma", "wordpress", "hubspot", "quizlet"]) expect(CATALOG.some((i) => i.id === id), id).toBe(false);
     expect(DIRECTORY_URL).toBe("https://claude.com/connectors");
   });
 
@@ -219,6 +218,12 @@ describe("catalog data", () => {
     expect(playwright?.note).toMatch(/Node\.js 20 or newer/);
     expect(playwright?.forClaude).toMatch(/none of my logins/);
     for (const a of ARCHETYPES) expect(a.picks, a.id).not.toContain("playwright");
+    expect(ARCHETYPES.find((a) => a.id === "builder")?.suggests).toContain("playwright");
+  });
+
+  it("never ticks Canva or Zapier for the person: they need an account nobody asked about", () => {
+    for (const a of ARCHETYPES) for (const id of ["canva", "zapier"]) expect(a.picks, a.id).not.toContain(id);
+    for (const id of ["canva", "zapier"]) expect(CATALOG.some((i) => i.id === id), id).toBe(true);
   });
 });
 
@@ -333,9 +338,11 @@ describe("validateArchetypes", () => {
     expect(() => validateArchetypes([{ ...first, picks: ["marketing"] }], CATALOG)).toThrow(/community pick marketing/);
   });
 
-  it("rejects a suggestion that is not a community tool", () => {
+  it("rejects a suggestion that is unknown, or already included", () => {
     const [first] = ARCHETYPES;
     if (!first) throw new Error("no archetypes");
-    expect(() => validateArchetypes([{ ...first, suggests: ["canva"] }], CATALOG)).toThrow(/canva is not a community tool/);
+    expect(() => validateArchetypes([{ ...first, suggests: ["wordpress"] }], CATALOG)).toThrow(/unknown suggestion wordpress/);
+    expect(() => validateArchetypes([{ ...first, suggests: ["documents"] }], CATALOG)).toThrow(/documents is already included/);
+    expect(() => validateArchetypes([{ ...first, suggests: ["status-bar"] }], CATALOG)).toThrow(/status-bar is already included/);
   });
 });

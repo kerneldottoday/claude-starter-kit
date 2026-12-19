@@ -11,16 +11,17 @@ const profile = (id: ArchetypeId) => weigh(CATALOG, applyArchetype(CATALOG, ARCH
 /**
  * Each profile measured as a whole on 15/12/2026 (Claude Code 2.1.347, Sonnet, Windows), minus Claude Code alone:
  * `claude -p /context --setting-sources project --strict-mcp-config --mcp-config <its servers> --plugin-dir <its skills>`
- * with its CLAUDE.md. When a profile or a tool changes, measure again and change both tables.
+ * with its CLAUDE.md. On 19/12/2026 Zapier left the Automator, and Canva the Marketer and the Creator: their measured
+ * weight was taken off these three, not measured again as a whole. When a profile or a tool changes, measure again and change both tables.
  */
 const MEASURED: Readonly<Record<ArchetypeId, number>> = {
   writer: 4400,
   organizer: 5700,
   builder: 2800,
   analyst: 3300,
-  automator: 6200,
-  marketer: 4900,
-  creator: 2900,
+  automator: 5200,
+  marketer: 4500,
+  creator: 2500,
   student: 4300,
 };
 
@@ -56,7 +57,7 @@ describe("weigh", () => {
   it("calls every single profile light, three heavy tools fair or more, and everything heavy", () => {
     for (const a of ARCHETYPES) expect(profile(a.id).level, a.id).toBe("light");
     expect(weigh(CATALOG, ["marketing"]).level).toBe("fair");
-    expect(weigh(CATALOG, ["marketing", "firecrawl", "wordpress"]).level).toBe("heavy");
+    expect(weigh(CATALOG, ["marketing", "firecrawl", "notion"]).level).toBe("heavy");
     expect(weigh(CATALOG, ALL).level).toBe("heavy");
   });
 

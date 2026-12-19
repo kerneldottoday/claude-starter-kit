@@ -50,7 +50,8 @@ describe("scoreQuiz", () => {
   it("lights every profile that got an answer, and their boxes add up", () => {
     const both = score({ goals: ["market", "create"], tools: [] });
     expect(both.archetypes).toEqual(["marketer", "creator"]);
-    expect(both.picks).toEqual(expect.arrayContaining(["documents", "web-research", "web-design", "canva", "posters"]));
+    expect(both.picks).toEqual(expect.arrayContaining(["documents", "web-research", "web-design", "posters"]));
+    expect(both.picks).not.toContain("canva");
   });
 
   it("lights three profiles at most: the most voted, then the order of the list", () => {

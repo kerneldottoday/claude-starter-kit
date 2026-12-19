@@ -310,7 +310,6 @@ Write CLAUDE.md with exactly this content:
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
 - I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - Gmail is connected. Never send an email without showing me the draft first.
-- Zapier is connected. Describe each automation in one line and ask before turning it on.
 - Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
 - I have the skill-creator skill: when I do the same task for the third time, offer to turn it into a skill.
 
@@ -372,11 +371,10 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
-- Connectors (Gmail and Zapier): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+- Connectors (Gmail): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
    · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   · Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and Zapier, and log in to each one to allow access.
-   - Then ask me to type /mcp here: they should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail, and log in to each one to allow access.
+   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
 - Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
    - Tell me first that this one changes something outside my Claude folder: an extension in my web browser.
    - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
@@ -441,7 +439,6 @@ Write CLAUDE.md with exactly this content:
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
 - I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - Gmail is connected. Never send an email without showing me the draft first.
-- Zapier is connected. Describe each automation in one line and ask before turning it on.
 - Claude in Chrome is set up. Never buy, send or delete anything in the browser without asking me.
 - I have the skill-creator skill: when I do the same task for the third time, offer to turn it into a skill.
 
@@ -503,11 +500,10 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
-- Connectors (Gmail and Zapier): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
+- Connectors (Gmail): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
    · Gmail: Read, sort and draft emails (Claude asks before sending anything). Needs an account: Google.
-   · Zapier: Connect thousands of apps and let Claude trigger simple automations. Needs an account: Zapier (free plan: each action uses 2 tasks of the monthly quota).
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail and Zapier, and log in to each one to allow access.
-   - Then ask me to type /mcp here: they should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
+   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Gmail, and log in to each one to allow access.
+   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
 - Claude in Chrome: Let Claude click and fill forms in your browser, with your permission.
    - Tell me first that this one changes something outside my Claude folder: an extension in my web browser.
    - Ask me to do this in my web browser, then wait until I say "done": In Chrome or Edge, install the Claude extension from https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn and log in with the same Claude account.
@@ -845,7 +841,6 @@ Write CLAUDE.md with exactly this content:
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
 - I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
-- Canva is connected: use it for visuals, posters and social posts.
 - I have the frontend-design skill: use it each time you build or restyle a web page for me.
 - I have the canvas-design skill: use it when I ask for a poster, a cover or a visual.
 
@@ -907,10 +902,6 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
    - Run this command yourself (Claude Code will ask me to allow it): curl -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
-- Connectors (Canva): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
-   · Canva: Create and edit Canva designs from Claude. Needs an account: Canva.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Canva, and log in to each one to allow access.
-   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
 - Anthropic's creative skills (for Better-looking websites and Posters & visuals): one install brings them all.
    · Better-looking websites: Pages with real design choices (type, colour, layout) instead of the usual template look.
    · Posters & visuals: A poster, a cover or a visual made from one sentence, saved as an image or a PDF.
@@ -971,7 +962,6 @@ Write CLAUDE.md with exactly this content:
 - My status bar shows "save" in %: when it is near 100%, remind me to save, /clear and RESUME. If the bar is gone, the line that rebuilds it is at the bottom of START-HERE.txt.
 - A sound plays when you finish and when a box waits for me: two hooks in .claude/settings.json of this folder. If I say "no sound", remove them; if I say "sound back", put them back.
 - I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
-- Canva is connected: use it for visuals, posters and social posts.
 - I have the frontend-design skill: use it each time you build or restyle a web page for me.
 - I have the canvas-design skill: use it when I ask for a poster, a cover or a visual.
 
@@ -1033,10 +1023,6 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
 - Level up (/lvlup): For later: a short check of how you use Claude, and at most one thing to add.
    - It is one small text file, downloaded from the Startite kit into the .claude/skills folder of this folder: nothing is installed, and nothing changes outside this folder. Tell me beforehand that Claude Code may show a box asking to change a file in this folder's .claude folder, and that I choose Yes. Afterwards, read the file to check that it arrived. Don't run it today: tell me in one line that /lvlup is for when I have a few projects.
    - Run this command yourself (Claude Code will ask me to allow it): curl.exe -fsSL --create-dirs -o .claude/skills/lvlup/SKILL.md https://raw.githubusercontent.com/kerneldottoday/startite/main/5-skills/lvlup/SKILL.md
-- Connectors (Canva): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
-   · Canva: Create and edit Canva designs from Claude. Needs an account: Canva.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Canva, and log in to each one to allow access.
-   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
 - Anthropic's creative skills (for Better-looking websites and Posters & visuals): one install brings them all.
    · Better-looking websites: Pages with real design choices (type, colour, layout) instead of the usual template look.
    · Posters & visuals: A poster, a cover or a visual made from one sentence, saved as an image or a PDF.
@@ -1099,7 +1085,6 @@ Write CLAUDE.md with exactly this content:
 - I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - When I ask a question about the world, search the web and always give me your sources as links.
-- Canva is connected: use it for visuals, posters and social posts.
 - I have Anthropic's marketing plugin: use its skills for campaign plans, content, email sequences, SEO audits and brand reviews. Its app connectors stay off unless I ask for one.
 - I have the frontend-design skill: use it each time you build or restyle a web page for me.
 
@@ -1165,10 +1150,6 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install document-skills --marketplace anthropics/skills
-- Connectors (Canva): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
-   · Canva: Create and edit Canva designs from Claude. Needs an account: Canva.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Canva, and log in to each one to allow access.
-   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
 - Marketing toolkit: 8 skills by Anthropic: campaign plan, content, email sequence, SEO audit, brand review.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - It also lists connectors for apps I may not use: in /mcp they show as needing a login. That is normal. Never ask me to log in to one unless I ask for that app. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
@@ -1234,7 +1215,6 @@ Write CLAUDE.md with exactly this content:
 - I have the /lvlup skill in this folder: only I can start it. It does the same as LEVEL UP.
 - I have the official document skills: use them for PDF, Word, Excel and PowerPoint files.
 - When I ask a question about the world, search the web and always give me your sources as links.
-- Canva is connected: use it for visuals, posters and social posts.
 - I have Anthropic's marketing plugin: use its skills for campaign plans, content, email sequences, SEO audits and brand reviews. Its app connectors stay off unless I ask for one.
 - I have the frontend-design skill: use it each time you build or restyle a web page for me.
 
@@ -1300,10 +1280,6 @@ STEP 5 — Set up my tools, one at a time, in this order. After each one, tell m
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - Before installing, look at the skills you already have: if pdf, docx, xlsx and pptx are there (they can come with my Claude account), skip the install and tell me. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
    - Run this command yourself (Claude Code will ask me to allow it): claude plugin install document-skills --marketplace anthropics/skills
-- Connectors (Canva): one trip to my web browser for all of them. They live in my Claude account, not on my computer.
-   · Canva: Create and edit Canva designs from Claude. Needs an account: Canva.
-   - Ask me to do this in my web browser, then wait until I say "done": Go to claude.ai/customize/connectors, add Canva, and log in to each one to allow access.
-   - Then ask me to type /mcp here: it should be listed, marked as coming from claude.ai. If one is missing, I close Claude, open it again in this folder and type RESUME HOME-BASE: we carry on from there.
 - Marketing toolkit: 8 skills by Anthropic: campaign plan, content, email sequence, SEO audit, brand review.
    - Tell me first that this one changes something outside my Claude folder: a plugin kept in Claude Code's own folder.
    - It also lists connectors for apps I may not use: in /mcp they show as needing a login. That is normal. Never ask me to log in to one unless I ask for that app. After an install, check yourself that the skills are listed. Only if they are not, ask me to type /reload-plugins; otherwise don't mention it. If the install says git is missing: on a Mac, run git --version, have me click Install in the box that opens, then try again; on Linux, have me install git with my system's own installer, then try again.
